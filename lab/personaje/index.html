@@ -28,8 +28,8 @@
   <button type="button" data-g="quejoso" aria-label="Se queja"></button>
   <button type="button" data-g="cuenta" aria-label="Cuenta"></button>
 </nav>
-<script src="lapiz.js?v=5"></script>
-<script src="personaje.js?v=5"></script>
+<script src="lapiz.js?v=6"></script>
+<script src="personaje.js?v=6"></script>
 <script>
 'use strict';
 // Prueba de estilo: no es la app. Todo el dibujo sale de lapiz.js y personaje.js, sin imágenes.
@@ -38,7 +38,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const DICE = { duerme: 'Duerme y respira despacio.', despierta: 'Se despereza y cabecea.', quejoso: 'Cinco minutos más...', cuenta: 'Soñé que era una nube.' };
 const POSE = { duerme: 1.8, despierta: 2.8, quejoso: 5.3, cuenta: 1.5 }; // el momento que se ve con "reducir movimiento"
 const VUELTA = [0, 2, 1, 3, 1, 2, 0, 3], actor = new Personaje.Actor();
-const pedido = new URLSearchParams(location.search).get('gesto');
+const pide = new URLSearchParams(location.search), pedido = pide.get('gesto'), medir = pide.has('medir');
 let gesto = Personaje.GESTOS[pedido] ? pedido : 'duerme', hoja, esc, w, h, escala, tope = 3, t = 0, t0 = 0, antes = 0, reloj = 0, costo = 0, cuadros = 0;
 const granos = {}, imagen = c => (a, b) => c.createImageData(a, b);
 
@@ -74,6 +74,7 @@ function cuadro() {
   const ya = performance.now(), dt = Math.min(.12, (ya - antes) / 1000 || 0); antes = ya; t += dt;
   actor.avanzar(dt, t); pintar();
   const c = performance.now() - ya; costo = cuadros++ ? costo * .9 + c * .1 : c;
+  if (medir && cuadros % 24 === 0) document.title = `${gesto} ${costo.toFixed(1)} ms por dibujo, escala ${escala}`; // con ?medir
   if (cuadros > 24 && costo > 34 && tope > 2 && escala > 2) { tope = 2; armar(); } // teléfono lento: menos resolución antes que menos fluidez
   seguir();
 }
