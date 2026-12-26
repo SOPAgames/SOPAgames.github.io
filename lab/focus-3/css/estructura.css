@@ -25,8 +25,8 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 .punto { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-block; }
 .boton { width: 100%; max-width: 340px; min-height: 58px; padding: 8px 20px; flex: none; }
 .enlace { min-height: 44px; padding: 0 12px; flex: none; }
-.abajo { flex: none; min-height: 44px; margin: 4px 0 6px; display: flex; justify-content: center; } #segunda:empty { display: none; }
-#paginas { width: 100%; display: flex; justify-content: center; } .pagina { flex: 0 1 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; }
+.abajo { flex: none; width: 100%; min-height: 44px; margin: 4px 0 6px; display: flex; justify-content: center; } #segunda:empty { display: none; }
+#paginas { display: flex; justify-content: center; } .pagina { flex: 0 1 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; }
 
 #registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
 .tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
