@@ -26,7 +26,7 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 .boton { width: 100%; max-width: 340px; min-height: 58px; padding: 8px 20px; flex: none; }
 .enlace { min-height: 44px; padding: 0 12px; flex: none; }
 .abajo { flex: none; min-height: 44px; margin: 4px 0 6px; display: flex; justify-content: center; } #segunda:empty { display: none; }
-#paginas { display: flex; justify-content: center; } .pagina { flex: 0 1 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; }
+#paginas { width: 100%; display: flex; justify-content: center; } .pagina { flex: 0 1 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; }
 
 #registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
 .tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
@@ -54,7 +54,7 @@ dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; wid
 .colores { display: flex; justify-content: space-between; padding: 10px 14px; } .colores button { width: 40px; height: 40px; border-radius: 50%; }
 .llave { appearance: none; -webkit-appearance: none; width: 51px; height: 31px; border-radius: 16px; margin: 0; position: relative; flex: none; } .llave::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; } .llave:checked::after { left: 22px; }
 .muestra { display: block; width: min(100%, 38dvh); margin: 4px auto 14px; aspect-ratio: 4 / 5; }
-#nota { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
+#nota { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
 
 @media (max-height: 600px) { #globo { min-height: 1.35em; } .pastillas { margin-top: 10px; padding-bottom: 10px; } .boton { min-height: 50px; } .abajo { margin: 0; } nav button { min-height: 48px; } }
 @media (max-height: 460px) { #reloj .escenario, #globo { display: none; } #reloj { justify-content: center; } }
