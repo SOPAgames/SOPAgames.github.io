@@ -10,7 +10,7 @@ export default {
   libreDice: 'Cuenta hacia arriba hasta que lo frenes.',
   etiqueta: 'Etiqueta', nueva: 'Nueva etiqueta', editar: 'Editar', nombre: 'Nombre', color: 'Color', guardar: 'Guardar', archivar: 'Archivar', archivada: 'Archivada', recuperar: 'Recuperar', archivaDice: 'Lo que anotaste con ella no se borra.',
   sonido: 'Sonido', silencio: 'Sin sonido', ruido: 'Ruido blanco', olas: 'Olas', tormenta: 'Tormenta', viento: 'Viento', musica: 'Música tranquila', volumen: 'Volumen', campana: 'Sonar al terminar',
-  dia: 'Día', semana: 'Semana', mes: 'Mes', hoy: 'Hoy', ayer: 'Ayer', anterior: 'Anterior', siguiente: 'Siguiente', vacio: 'Todavía no hay nada anotado', agregar: 'Agregar una sesión', exportar: 'Exportar todo a una planilla', archivo: 'mi-tiempo',
+  dia: 'Día', semana: 'Semana', mes: 'Mes', hoy: 'Hoy', ayer: 'Ayer', anterior: 'Anterior', siguiente: 'Siguiente', vacio: 'Nada anotado', agregar: 'Agregar una sesión', exportar: 'Exportar todo a una planilla', archivo: 'mi-tiempo',
   sesion: 'Sesión', empezo: 'Empezó', duracion: 'Duración (minutos)', borrar: 'Borrar', borrada: 'Sesión borrada', deshacer: 'Deshacer', futuro: 'Esa sesión terminaría en el futuro', rango: 'La duración va de 1 a 1440 minutos', faltaFecha: 'Falta la hora de inicio',
   olvidada: '¿Seguías concentrado?', olvidadaDice: 'El reloj quedó corriendo: van {t}.', sigo: 'Sí, sigo', corregir: 'No, corregir el tiempo',
   compartir: 'Compartir', bajar: 'Guardar imagen', conEtiqueta: 'Mostrar la etiqueta', tarjeta: 'de concentración', imagen: 'mi-tiempo',

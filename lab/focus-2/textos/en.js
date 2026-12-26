@@ -10,7 +10,7 @@ export default {
   libreDice: 'Counts up until you stop it.',
   etiqueta: 'Tag', nueva: 'New tag', editar: 'Edit', nombre: 'Name', color: 'Color', guardar: 'Save', archivar: 'Archive', archivada: 'Archived', recuperar: 'Restore', archivaDice: 'Time saved with it stays.',
   sonido: 'Sound', silencio: 'No sound', ruido: 'White noise', olas: 'Waves', tormenta: 'Storm', viento: 'Wind', musica: 'Calm music', volumen: 'Volume', campana: 'Chime at the end',
-  dia: 'Day', semana: 'Week', mes: 'Month', hoy: 'Today', ayer: 'Yesterday', anterior: 'Previous', siguiente: 'Next', vacio: 'Nothing here yet', agregar: 'Add a session', exportar: 'Export everything to a spreadsheet', archivo: 'my-time',
+  dia: 'Day', semana: 'Week', mes: 'Month', hoy: 'Today', ayer: 'Yesterday', anterior: 'Previous', siguiente: 'Next', vacio: 'Nothing saved', agregar: 'Add a session', exportar: 'Export everything to a spreadsheet', archivo: 'my-time',
   sesion: 'Session', empezo: 'Started', duracion: 'Length (minutes)', borrar: 'Delete', borrada: 'Session deleted', deshacer: 'Undo', futuro: 'That session would end in the future', rango: 'Length goes from 1 to 1440 minutes', faltaFecha: 'Add a start time',
   olvidada: 'Were you still focusing?', olvidadaDice: 'The timer kept running: {t} so far.', sigo: 'Yes, keep going', corregir: 'No, fix the time',
   compartir: 'Share', bajar: 'Save image', conEtiqueta: 'Show the tag', tarjeta: 'of focus', imagen: 'my-time',

@@ -19,6 +19,7 @@ export function escenaPara(w, h, conNube) {
   return { w, h, cx: w / 2, base, k, nube: { x: w / 2 - 4 * k, y: base - 296 * k * .84 - 60 * k - 64 * k, rx: 140 * k, ry: 64 * k } };
 }
 const hojaNueva = (w, h, s, papel) => new Lapiz.Hoja(w, h, s, { papel, grain: granos[s] ||= Lapiz.makeGrain(Lapiz.G, s), imageData: (a, b) => new ImageData(a, b) });
+// Papel oscuro: el contorno y las zetas se pierden, porque la tinta es negra. Se resuelve cuando se elija el estilo.
 export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); new ResizeObserver(medir).observe(cv.parentElement); }
 export function papelDe(rgb) { papel = rgb; w = 0; medir(); texturaDelFondo(); }
 function texturaDelFondo() { // el mismo papel del dibujo, repetido en toda la app: si no, se ve el rectángulo donde está el personaje
@@ -35,6 +36,7 @@ function medir() {
 function pintar() {
   const g = POSES[pose][0]; hoja.variant = [0, 3, 1, 4, 2, 5][vuelta % 6];
   Personaje.dibujar(hoja, actor.p, escenaPara(w, h, g === 'cuenta'), t, g, 99);
+  if (papel[0] < 128) { const b = hoja.w; for (let i = 0; i < b.length; i++) if (b[i]) b[i] = b[i] > .7 ? 1.2 : b[i] * 1.2; } // sobre oscuro, el blanco tiene que tapar del todo o se ve sucio
   const d = hoja.revelar(); if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
 }
 export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si no, cambia por corte
