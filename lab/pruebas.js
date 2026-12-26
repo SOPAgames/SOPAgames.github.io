@@ -1,7 +1,8 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
-  { id: 'focus-1', serie: 'app', nombre: 'Focus Pomodoro 1', fecha: '26 de diciembre, 18:54', nota: 'La app andando: reloj, pomodoro y lo que se anota. Aspecto y personaje provisorios.' },
+  { id: 'focus-2', serie: 'app', nombre: 'Focus Pomodoro 2', fecha: '26 de diciembre, 19:05', nota: 'Todo lo de la primera tanda: etiquetas, estadísticas, sonidos, tarjeta y el personaje que duerme. Aspecto y personaje provisorios.' },
+  { id: 'focus-1', serie: 'app', nombre: 'Focus Pomodoro 1', fecha: '26 de diciembre, 18:54', nota: 'La primera que anduvo. La 2 la reemplaza.' },
   { id: 'personaje-3-acciones', corto: 'acciones', serie: 'acciones', nombre: 'Acciones, en tinta y color', fecha: '26 de diciembre, 18:55', nota: 'Camina en un bosque, anda en bici y se baña en el mar. De costado y en bucle.' },
   { id: 'personaje-2-tinta', corto: 'tinta', serie: 'personaje', nombre: 'Tinta y color', fecha: '26 de diciembre, 17:53', nota: 'Borde más negro, color aguado y cambios de pose por corte.' },
   { id: 'personaje-1-lapiz', corto: 'lápiz', serie: 'personaje', nombre: 'Lápiz', fecha: '26 de diciembre, 17:39', nota: 'Trazo gris con grano, rayado y poses que se transforman.' },
