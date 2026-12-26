@@ -24,7 +24,7 @@ export function ver(volverAHoy) {
     const n = r.porDia.get(d), b = el('b'); b.style.height = n / tope * 100 + '%'; const rotulo = vista === 'semana' ? fecha(d, { weekday: 'narrow' }) : i % 7 === 0 ? String(i + 1) : ''; const texto = `${fecha(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${duracion(n)}`;
     return el('button', { type: 'button', title: texto, 'aria-label': texto, onclick: () => { vista = 'dia'; dia = d; ver(); } }, b, el('small', { textContent: rotulo })); })]));
   $('reparto').replaceChildren(...(r.porEtiqueta.length > 1 || (hay && vista !== 'dia') ? r.porEtiqueta : []).map(([id, n]) => el('li', {}, punto(id), el('span', { textContent: nombre(id) }), el('em', { textContent: duracion(n) }))));
-  $('lista').replaceChildren(...(vista === 'dia' ? r.lista : []).map(s => el('li', {}, el('button', { type: 'button', onclick: () => H.sesion(s, refrescar) }, el('time', { textContent: fecha(new Date(s.inicio - s.zona * 60000), { hour: '2-digit', minute: '2-digit' }) }), punto(s.etiqueta), el('span', { textContent: nombre(s.etiqueta) }), el('em', { textContent: duracion(s.dur) })))));
+  $('lista').replaceChildren(...(vista === 'dia' ? r.lista : []).map(s => el('li', {}, el('button', { type: 'button', onclick: () => H.sesion(s, refrescar) }, el('time', { textContent: fecha(new Date(s.inicio - s.zona * 60000), { timeStyle: 'short' }) }), punto(s.etiqueta), el('span', { textContent: nombre(s.etiqueta) }), el('em', { textContent: duracion(s.dur) })))));
   $('agregar').hidden = vista !== 'dia'; $('compartirPeriodo').hidden = !hay || vista === 'dia'; $('exportar').hidden = !D.historial.size;
 }
 const refrescar = () => { cambiado(); ver(); };
