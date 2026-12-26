@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Visor de pantallas</title>
+<style>
+  body { margin: 0; padding: 12px; background: #333; color: #eee; font: 13px system-ui, sans-serif; display: flex; gap: 16px; align-items: flex-start; }
+  figure { margin: 0; } figcaption { padding: 0 0 6px; } iframe { border: 0; background: #fff; display: block; border-radius: 12px; }
+</style>
+</head>
+<body>
+<script>
+  // Muestra una app de lab/ en varios tamaños de celular: /lab/visor/?app=prueba
+  const app = (new URLSearchParams(location.search).get('app') || 'prueba').replace(/[^a-z0-9-]/g, '');
+  for (const [nombre, w, h] of [['chico', 320, 568], ['iPhone SE', 375, 667], ['iPhone 15', 393, 852], ['con teclado abierto', 393, 430]]) {
+    const f = document.createElement('figure'), c = document.createElement('figcaption'), m = document.createElement('iframe');
+    c.textContent = `${nombre} · ${w}×${h}`; m.width = w; m.height = h; m.title = nombre; m.src = `/lab/${app}/`;
+    f.append(c, m); document.body.append(f);
+  }
+</script>
+</body>
+</html>
