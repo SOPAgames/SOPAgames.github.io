@@ -1,0 +1,10 @@
+id,tipo,tono,texto,cuando,serie,parte,estado
+1,inicio,relleno,Lock the phone and I'll nap.,arranca,,,relleno
+2,queja,relleno,Five more minutes...,poco,,,relleno
+3,queja,relleno,I had just dozed off.,poco,,,relleno
+4,queja,relleno,Already? I didn't dream a thing.,poco,,,relleno
+5,sueno,relleno,I dreamed I was a cloud.,bien,,,relleno
+6,sueno,relleno,I dreamed I was floating and nobody called.,bien,,,relleno
+7,sueno,relleno,I dreamed of the sky. It was all mine for a while.,bien,,,relleno
+8,vacio,relleno,Finish a session and you'll see it here.,vacio,,,relleno
+9,vacio,relleno,Nothing here. I must have been asleep.,periodo vacio,,,relleno
