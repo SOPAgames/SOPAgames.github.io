@@ -69,6 +69,7 @@ function curve(pts, closed, step) { // Catmull-Rom centrípeta
 
 // ---------- la hoja ----------
 const TONO = new Float32Array(1024); for (let i = 0; i < 1024; i++) TONO[i] = 1 - Math.exp(-(i + .5) / 128 * 1.15);
+const EXPT = new Float32Array(1024); for (let i = 0; i < 1024; i++) EXPT[i] = Math.exp(-i / 256); const MENOS = v => EXPT[v > 3.99 ? 1023 : (v * 256) | 0];
 const G = 512; // lado del mosaico de grano
 class Hoja {
   // w,h en px de pantalla; s = pixeles reales por px
@@ -78,12 +79,12 @@ class Hoja {
     const N = this.W * this.H;
     this.opaque = opt.opaque !== false;
     this.g = new Float32Array(N);                       // grafito
-    if (this.opaque) { this.c = new Float32Array(N); this.b = new Float32Array(N); this.w = new Float32Array(N); } // coral, azul, blanco
+    if (this.opaque) { this.r = new Float32Array(N); this.v = new Float32Array(N); this.z = new Float32Array(N); this.w = new Float32Array(N); } // acuarela (cuánto rojo, verde y azul se come) y blanco
     this.grain = opt.grain || makeGrain(G, s);
     this.img = opt.imageData(this.W, this.H);
-    this.papel = opt.papel || [236, 226, 208];
-    this.grafito = opt.grafito || [52, 47, 50];
-    this.coral = [226, 116, 96]; this.azul = [92, 128, 178]; this.blanco = [255, 253, 247];
+    this.papel = opt.papel || [246, 241, 230];
+    this.grafito = opt.grafito || [30, 27, 31];
+    this.blanco = [255, 254, 251];
     this.variant = 0; this.amp = 1.9;
     this.px = new Uint32Array(this.img.data.buffer, this.img.data.byteOffset, N);
     if (this.opaque) { // papel y blanco ya resueltos, para no recalcular lo que no tiene lápiz
@@ -104,7 +105,7 @@ class Hoja {
 
   /* Un trazo. pts en px de pantalla.
      w: ancho; p: presión; wob: temblor de la mano; tin/tout: largo en que apoya y levanta;
-     buf: 'g' grafito, 'c' coral, 'b' azul; weight(t,nx,ny): modula grosor según la zona */
+     cortes: de 0 a 1, cuánto levanta la mano; weight(t,nx,ny): modula grosor según la zona */
   trazo(pts, o) {
     const s = this.s, buf = this[o.buf || 'g'], W = this.W, H = this.H;
     if (!buf || pts.length < 2) return;
@@ -125,6 +126,7 @@ class Hoja {
       const off = wob * (noise(d / 58, seed) * 1.0 + noise(d / 19, seed + 1) * 0.32 + noise(d / 5, seed + 2) * 0.07);
       const x = (a[0] + (b[0] - a[0]) * f - ty * off + ox) * s, y = (a[1] + (b[1] - a[1]) * f + tx * off + oy) * s;
       let pr = 1; if (d < tin) pr *= smooth(-0.15, 1, d / tin); if (L - d < tout) pr *= smooth(-0.08, 1, (L - d) / tout);
+      if (o.cortes) { pr *= smooth(-.02, .10, noise(d / 41, seed + 11) + 1 - o.cortes); if (pr < .03) continue; } // la mano levanta apenas
       const m = 1 + 0.17 * noise(d / 33, seed + 3) + 0.09 * noise(d / 8, seed + 4);
       const wg = o.weight ? o.weight(d / L, -ty, tx) : 1;
       const r = Math.max(0.55, w * 0.5 * s * (0.55 + 0.45 * pr) * m * wg + 0.35);
@@ -153,16 +155,16 @@ class Hoja {
       const f = Math.max(0, Math.ceil((a[1] - y0 + 0.5) * SS - 0.5)), l = Math.min(rows - 1, Math.ceil((b[1] - y0 + 0.5) * SS - 0.5) - 1), m = (b[0] - a[0]) / (b[1] - a[1]);
       for (let r = f; r <= l; r++) (cr[r] || (cr[r] = [])).push([a[0] + (y0 + (r + 0.5) / SS - 0.5 - a[1]) * m, dir]);
     }
-    const { g, c: co, b: az, w: bl } = this, wt = o.white || 0, add = o.add || 0;
+    const { g, r: aR, v: aV, z: aZ, w: bl } = this, ag = o.agua, kR = ag && -Math.log(ag[0] / 255) , kV = ag && -Math.log(ag[1] / 255), kZ = ag && -Math.log(ag[2] / 255), wt = o.white || 0, add = o.add || 0;
     for (let y = y0; y <= y1; y++) {
       let lo = 1e9, hi = -1;
       const r0 = cr[(y - y0) * SS], r1 = cr[(y - y0) * SS + 1], r2 = cr[(y - y0) * SS + 2];
-      if (r0 && r1 && r2 && r0.length === 2 && r1.length === 2 && r2.length === 2) { // renglón simple: el medio va de una
+      if (!ag && !o.f && r0 && r1 && r2 && r0.length === 2 && r1.length === 2 && r2.length === 2) { // renglón simple: el medio va de una
         for (const xs of [r0, r1, r2]) if (xs[0][0] > xs[1][0]) { const q = xs[0]; xs[0] = xs[1]; xs[1] = q; }
         const ma = Math.max(r0[0][0], r1[0][0], r2[0][0], 0), mb = Math.min(r0[1][0], r1[1][0], r2[1][0], W - 1), ia = Math.ceil(ma), ib = Math.floor(mb);
         if (ib - ia > 24) {
           const f = y * W + ia, l = y * W + ib; this.touch(X0, y, X1 + 1, y + 1);
-          if (o.tapa) { g.fill(0, f, l); co.fill(0, f, l); az.fill(0, f, l); bl.fill(0, f, l); }
+          if (o.tapa) { g.fill(0, f, l); aR.fill(0, f, l); aV.fill(0, f, l); aZ.fill(0, f, l); bl.fill(0, f, l); }
           if (wt) bl.fill(wt, f, l);
           if (target) for (let j = f; j < l; j++) target[j] += add;
           for (const [pa, pb, izq] of [[0, ia, true], [ib, W, false]]) for (const xs of [r0, r1, r2]) {
@@ -171,7 +173,7 @@ class Hoja {
           }
           for (const [a, b] of [[Math.floor(Math.max(0, Math.min(r0[0][0], r1[0][0], r2[0][0]))), ia], [ib, Math.min(W, Math.ceil(Math.max(r0[1][0], r1[1][0], r2[1][0])) + 1)]]) for (let x = a, j = y * W + a; x < b; x++, j++) {
             let c = cov[x]; cov[x] = 0; if (c <= 0) continue; if (c > 0.999) c = 1;
-            if (o.tapa) { const k = 1 - c; g[j] *= k; co[j] *= k; az[j] *= k; bl[j] *= k; }
+            if (o.tapa) { const k = 1 - c; g[j] *= k; aR[j] *= k; aV[j] *= k; aZ[j] *= k; bl[j] *= k; }
             if (wt) bl[j] += (wt - bl[j]) * c; if (target) target[j] += add * c;
           }
           continue;
@@ -189,9 +191,19 @@ class Hoja {
         }
       }
       if (hi >= 0) this.touch(lo, y, Math.min(W, hi + 1), y + 1);
-      for (let x = lo, j = y * W + lo; x <= hi; x++, j++) {
-        let c = cov[x]; cov[x] = 0; if (c <= 0) continue; if (c > 0.999) c = 1; if (x >= W) continue;
-        if (o.tapa) { const k = 1 - c; g[j] *= k; co[j] *= k; az[j] *= k; bl[j] *= k; }
+      if (ag) { // color aguado: o.f da la densidad en cada punto, y el grano la deja despareja
+        const Q = 8, gr = this.grain, prow = (y & 511) * G, F = x => { const X = x / s, Y = y / s, d = o.f(X, Y); return d > 0 ? d * (1 + .20 * noise(X / 27 + .8 * noise(Y / 21, 3), 5 + this.variant) + .17 * noise(Y / 24 + .8 * noise(X / 19, 4), 6 + this.variant)) : 0; }; let a = 0, b = F(lo);
+        for (let x = lo, j = y * W + lo, i = 0; x <= hi && x < W; x++, j++, i++) {
+          if (i % Q === 0) { a = b; b = F(x + Q); }
+          let c = cov[x]; cov[x] = 0; if (c <= 0) continue; if (c > 1) c = 1;
+          const dn = (a + (b - a) * (i % Q) / Q) * c * (.66 + .66 * gr[prow + (x & 511)]); if (dn <= 0) continue;
+          aR[j] += dn * kR; aV[j] += dn * kV; aZ[j] += dn * kZ;
+        }
+        cov[hi] = 0; continue;
+      }
+      for (let x = lo, j = y * W + lo, i = 0, fa = 0; x <= hi; x++, j++, i++) {
+        let c = cov[x]; cov[x] = 0; if (o.f) { if (i % 6 === 0) fa = o.f((x + 3) / s, y / s); c *= fa; } if (c <= 0) continue; if (c > 0.999) c = 1; if (x >= W) continue;
+        if (o.tapa) { const k = 1 - c; g[j] *= k; aR[j] *= k; aV[j] *= k; aZ[j] *= k; bl[j] *= k; }
         if (wt) bl[j] += (wt - bl[j]) * c;
         if (target) target[j] += add * c;
       }
@@ -204,27 +216,26 @@ class Hoja {
     if (r[0] >= r[2]) r = [0, 0, 0, 0];
     const p = this.prev, d = p && p[2] > p[0] ? (r[2] > r[0] ? [Math.min(r[0], p[0]), Math.min(r[1], p[1]), Math.max(r[2], p[2]), Math.max(r[3], p[3])] : p) : r;
     const W = this.W, data = this.img.data, gr = this.grain, v = this.variant, gx = (v * 137) & 511, gy = (v * 211) & 511;
-    const { g, c, b, w, px, t0, t1 } = this, K = this.grafito, C = this.coral, B = this.azul, Wh = this.blanco, Pp = this.papel;
+    const { g, r: aR, v: aV, z: aZ, w, px, t0, t1 } = this, K = this.grafito, Wh = this.blanco, Pp = this.papel;
     for (let y = d[1]; y < d[3]; y++) {
       const row = ((y + gy) & 511) * G, prow = (y & 511) * G, xa = Math.min(this.r0[y], this.q0[y]), xb = Math.min(W, Math.max(this.r1[y], this.q1[y]));
       this.q0[y] = this.r0[y]; this.q1[y] = this.r1[y]; this.r0[y] = W; this.r1[y] = 0; if (xa >= xb) continue;
       for (let x = xa, j = y * W + xa, o = j * 4; x < xb; x++, j++, o += 4) {
         const e = g[j];
-        if (this.opaque) { if (e < 0.004 && c[j] < 0.004 && b[j] < 0.004) { const q = w[j]; if (q === 0) { px[j] = t0[prow + (x & 511)]; continue; } if (q === 1) { px[j] = t1[prow + (x & 511)]; continue; } } }
+        if (this.opaque) { if (e < 0.004 && aR[j] + aV[j] + aZ[j] < 0.004) { const q = w[j]; if (q === 0) { px[j] = t0[prow + (x & 511)]; continue; } if (q === 1) { px[j] = t1[prow + (x & 511)]; continue; } } }
         else if (e < 0.004) { px[j] = 0; continue; }
         const h = gr[row + ((x + gx) & 511)];
         let a = 0;
-        if (e > 0.004) { const t = e > 7.9 ? 1 : TONO[(e * 128) | 0]; let q = (t * 1.5 - h) * 1.9; q = q < 0 ? 0 : q > 1 ? 1 : q; a = q * (0.36 + 0.62 * t); }
+        if (e > 0.004) { const t = e > 7.9 ? 1 : TONO[(e * 128) | 0]; let q = (t * 1.72 - h * .92) * 2.3; q = q < 0 ? 0 : q > 1 ? 1 : q; a = q * (0.42 + 0.58 * t); }
         if (!this.opaque) { data[o] = K[0]; data[o + 1] = K[1]; data[o + 2] = K[2]; data[o + 3] = a * 255; continue; }
         const ph = gr[prow + (x & 511)], pt = (ph - 0.5) * 6.5;
         let R = Pp[0] + pt, Gn = Pp[1] + pt, Bl = Pp[2] + pt * 1.1;
         const ww = w[j]; if (ww > 0) { let q = ww * (0.90 + 0.13 * ph); if (q > 1) q = 1; const z = (ph - 0.5) * 3; R += (Wh[0] + z - R) * q; Gn += (Wh[1] + z - Gn) * q; Bl += (Wh[2] + z - Bl) * q; }
-        const ec = c[j]; if (ec > 0.004) { const t = 1 - Math.exp(-ec); let q = (t * 1.35 - h) * 1.7; q = q < 0 ? 0 : q > 1 ? 1 : q; q *= 0.3 + 0.6 * t; R += (C[0] - R) * q; Gn += (C[1] - Gn) * q; Bl += (C[2] - Bl) * q; }
-        const eb = b[j]; if (eb > 0.004) { const t = 1 - Math.exp(-eb); let q = (t * 1.35 - h) * 1.7; q = q < 0 ? 0 : q > 1 ? 1 : q; q *= 0.3 + 0.6 * t; R += (B[0] - R) * q; Gn += (B[1] - Gn) * q; Bl += (B[2] - Bl) * q; }
+        if (aR[j] + aV[j] + aZ[j] > 0.003) { R *= MENOS(aR[j]); Gn *= MENOS(aV[j]); Bl *= MENOS(aZ[j]); }
         if (a > 0) { R += (K[0] - R) * a; Gn += (K[1] - Gn) * a; Bl += (K[2] - Bl) * a; }
         data[o] = R; data[o + 1] = Gn; data[o + 2] = Bl; data[o + 3] = 255;
       }
-      const f = y * W + xa, l = y * W + xb; g.fill(0, f, l); if (this.opaque) { c.fill(0, f, l); b.fill(0, f, l); w.fill(0, f, l); }
+      const f = y * W + xa, l = y * W + xb; g.fill(0, f, l); if (this.opaque) { aR.fill(0, f, l); aV.fill(0, f, l); aZ.fill(0, f, l); w.fill(0, f, l); }
     }
     this.prev = r; this.reset();
     return d;

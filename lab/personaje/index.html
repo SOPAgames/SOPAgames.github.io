@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ece2d0">
+<meta name="theme-color" content="#f6f1e6">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Prueba del personaje</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; background: #ece2d0; overflow: hidden; overscroll-behavior: none; }
+  html, body { margin: 0; height: 100%; background: #f6f1e6; overflow: hidden; overscroll-behavior: none; }
   #hoja { position: fixed; left: 0; top: 0; display: block; }
   nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 0 10px calc(14px + env(safe-area-inset-bottom)); touch-action: manipulation; }
   button { flex: 0 0 auto; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; opacity: .74; transition: opacity .2s; }
@@ -33,8 +33,8 @@
   <button type="button" data-g="quejoso" aria-label="Se queja"></button>
   <button type="button" data-g="cuenta" aria-label="Cuenta"></button>
 </nav>
-<script src="lapiz.js?v=9"></script>
-<script src="personaje.js?v=9"></script>
+<script src="lapiz.js?v=10"></script>
+<script src="personaje.js?v=10"></script>
 <script>
 'use strict';
 // Prueba de estilo: no es la app. Todo el dibujo sale de lapiz.js y personaje.js, sin imágenes.
@@ -91,7 +91,7 @@ function cuadro() {
   if (!quieto.matches) { t += dt; actor.avanzar(dt, t); } pintar(); // con "reducir movimiento" se queda en la pose, pero el trazo sigue vivo
   const c = performance.now() - ya; costo = cuadros++ ? costo * .9 + c * .1 : c;
   if (medir && cuadros % 24 === 0) document.title = `${gesto} ${costo.toFixed(1)} ms por dibujo, escala ${escala}`; // con ?medir
-  if (cuadros > 24 && costo > 34 && tope > 2 && escala > 2) { tope = 2; armar(); } // teléfono lento: menos resolución antes que menos fluidez
+  if (cuadros > 24 && costo > 42 && tope > 2 && escala > 2) { tope = 2; armar(); } // teléfono lento: menos resolución antes que menos fluidez
   seguir();
 }
 function seguir() { // pocos cuadros por segundo a propósito: es animación dibujada, y cuida la batería
@@ -99,7 +99,8 @@ function seguir() { // pocos cuadros por segundo a propósito: es animación dib
   const fps = quieto.matches ? 8 : t - t0 < 1.3 ? 18 : gesto === 'duerme' ? 10 : 12;
   reloj = setTimeout(() => requestAnimationFrame(cuadro), Math.max(4, 1000 / fps - costo - 8));
 }
-function elegir(g) { gesto = g; t0 = t; actor.gesto(g, t); rotulos(); document.getElementById('dice').textContent = DICE[g]; arrancar(); }
+const SIGUE = { 'duerme>despierta': 1, 'despierta>duerme': 1 }; // estos pasan de una pose a la otra; los demás cambian por corte
+function elegir(g) { const paso = gesto + '>' + g; gesto = g; t0 = t; if (SIGUE[paso]) actor.gesto(g, t); else actor.corte(g, t); rotulos(); document.getElementById('dice').textContent = DICE[g]; arrancar(); }
 function arrancar() {
   if (quieto.matches) { clearTimeout(reloj); reloj = 0; actor.gesto(gesto, 0); t = POSE[gesto]; t0 = 0; actor.asentar(t); pintar(); seguir(); return; }
   antes = performance.now(); seguir();

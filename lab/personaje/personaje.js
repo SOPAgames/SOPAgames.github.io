@@ -16,7 +16,7 @@ const BASE = {
   brow: 0, browY: 0, browT: 0, blush: .55, cheek: 0,
   aLx: -128, aLy: 72, aLm: 26, aRx: 128, aRy: 72, aRm: 26, dedos: 1, hoS: 140, hoX: 108,
   tuD: 0, tuL: 0, tuS: 1, pie: 0, pies: 1,
-  zz: 0, puff: 0, dream: 0, talk: 0, baja: 0, seco: 0 // baja: los brazos cruzan por abajo; seco: parpadea sin medias tintas, para no parecer adormilado
+  zz: 0, puff: 0, dream: 0, talk: 0, baja: 0, manta: 0, antifaz: 0, seco: 0 // baja: los brazos cruzan por abajo; seco: parpadea sin medias tintas, para no parecer adormilado
 };
 const pulse = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
 const parpadeo = (t, every, seed) => { const i = Math.floor(t / every), o = (t - i * every) - (0.6 + L.hash(i + seed * 99) * (every - 1.3)); return o > 0 && o < 0.17 ? 1 : 0; };
@@ -24,8 +24,8 @@ const parpadeo = (t, every, seed) => { const i = Math.floor(t / every), o = (t -
 const GESTOS = {
   duerme(t) {
     const c = (t % 4.4) / 4.4, b = c < .42 ? smooth(0, .42, c) : 1 - smooth(.46, 1, c);
-    return { sy: .74 + .04 * b, gordo: .02 - .015 * b, lean: -.045, tilt: .035 + .012 * b, fx: -7, fy: .475 + .008 * b, lidL: 1, lidR: 1, arc: 1,
-      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -25, aLy: 34, aLm: 16, aRx: 27, aRy: 30, aRm: 16, hoS: 62, hoX: 99, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, zz: 1, baja: 1 };
+    return { sy: .74 + .04 * b, gordo: .02 - .015 * b, lean: -.045, tilt: .035 + .012 * b, fx: -7, fy: .545 + .008 * b, lidL: 1, lidR: 1, arc: 1,
+      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -36, aLy: 62 + 3 * b, aLm: 10, aRx: 38, aRy: 60 + 3 * b, aRm: 10, hoS: 74, hoX: 112, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, manta: 1, zz: 1, baja: 1 };
   },
   despierta(t) { // se asoma, se estira con un bostezo y se queda cabeceando; el estirón vuelve cada tanto
     const q = t % 10.5, uno = t < 10.5, stir = uno ? pulse(q, .15, .5, .95, 1.15) : 0, ant = pulse(q, 1.0, 1.35, 1.45, 1.7), st = pulse(q, 1.5, 2.1, 3.35, 3.75), rel = pulse(q, 3.5, 3.75, 3.8, 4.3);
@@ -44,7 +44,7 @@ const GESTOS = {
     return { sy: .945 + .05 * inh - .05 * ex + Math.sin(t * 1.7) * .006, gordo: .05 + .04 * inh, lean: .035 - .02 * look, tilt: -.035 + .025 * look, fx: lerp(17, 3, look), fy: .615 + .02 * inh - .015 * ex,
       lidL: .43 + .1 * inh - .08 * look + parpadeo(t, 3.4, 3), lidR: .37 + .1 * inh - .08 * look + parpadeo(t, 3.4, 3), slope: .07, lx: lerp(.8, 0, look), ly: .1, eye: 1.03,
       mw: 12 - 3 * inh, mc: -.62, mwv: .35 * (1 - inh), mo: ex * .34, mr: 1, my: 1, brow: 1, browY: -7 + 3 * inh, browT: .20, blush: .9 + .45 * inh, cheek: .25 + .75 * inh,
-      aLx: 36, aLy: 82, aLm: 20, aRx: -40, aRy: 66, aRm: 20, hoS: 112, hoX: 110, dedos: 1, tuD: -.05 - .15 * inh, tuL: .22, tuS: 1.04, pie: tap, baja: 1, puff: q > 3.6 && q < 5.0 ? (q - 3.6) / 1.4 : 0 };
+      aLx: 36, aLy: 82, aLm: 20, aRx: -40, aRy: 66, aRm: 20, hoS: 112, hoX: 110, dedos: 1, tuD: -.05 - .15 * inh, tuL: .22, tuS: 1.04, pie: tap, baja: 1, antifaz: 1, puff: q > 3.6 && q < 5.0 ? (q - 3.6) / 1.4 : 0 };
   },
   cuenta(t) {
     const h = pulse(t % 5.2, 2.6, 2.8, 4.2, 4.4), s = Math.sin(t * 1.9), big = pulse(t % 5.2, .5, 1.1, 2.0, 2.6), talk = t % 5.2 < 4.3 ? Math.pow(Math.abs(noise(t * 3.1, 12)), .7) : 0;
@@ -55,12 +55,15 @@ const GESTOS = {
 };
 
 // Cada parte llega con su propio peso: los ojos primero, los brazos y el mechón después
-const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, seco: null, baja: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
+const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, antifaz: null, manta: [130, .62], seco: null, baja: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
 
 class Actor {
   constructor() { this.p = Object.assign({}, BASE); this.v = {}; for (const k in BASE) this.v[k] = 0; this.g = 'duerme'; this.t0 = 0; this.vy = 0; }
   meta(t) { return Object.assign({}, BASE, GESTOS[this.g](t - this.t0)); }
   gesto(g, t) { this.g = g; this.t0 = t; }
+  corte(g, t) { // cambio de toma: salta a la pose nueva y aterriza con un rebote chico
+    this.gesto(g, t); this.asentar(t); const q = this.p; q.sy *= .84; q.gordo += .10; this.v.sy = 1.6; this.v.tuD = -5; q.dream *= .75; q.manta *= 1.12;
+  }
   asentar(t) { this.p = this.meta(t); for (const k in this.v) this.v[k] = 0; }
   avanzar(dt, t) {
     const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n;
@@ -93,6 +96,9 @@ function vivo(pts, seed, amp, largo) {
 function corte(pts, a, b) { const n = pts.length - 1; return pts.slice(Math.round(a * n), Math.round(b * n) + 1); }
 function ovalo(cx, cy, rx, ry, n, rot) { const o = [], c = Math.cos(rot || 0), s = Math.sin(rot || 0); n = n || 20; for (let i = 0; i < n; i++) { const a = i / n * TAU, x = Math.cos(a) * rx, y = Math.sin(a) * ry; o.push([cx + x * c - y * s, cy + x * s + y * c]); } return o; }
 
+const COLOR = { indigo: [92, 112, 200], mostaza: [251, 210, 122], ocre: [236, 164, 88], coral: [244, 134, 118], cielo: [132, 190, 234], gris: [156, 164, 190] };
+const mancha = (cx, cy, r) => (x, y) => { const d = ((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (r * r); return d < 1 ? (1 - d) * (1 - d) : 0; };
+
 function brazo(S, M, H, r0, r1) { // hombro, codo, mano: devuelve el contorno en U y la punta
   const c = [], n = 12;
   for (let i = 0; i <= n; i++) { const t = i / n, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), d = t * t; c.push([a * S[0] + b * M[0] + d * H[0], a * S[1] + b * M[1] + d * H[1]]); }
@@ -102,7 +108,7 @@ function brazo(S, M, H, r0, r1) { // hombro, codo, mano: devuelve el contorno en
     const r = lerp(r0, r1, smooth(0, .7, t)) * (1 + .07 * Math.sin(t * Math.PI)); izq.push([c[i][0] + nx * r, c[i][1] + ny * r]); der.push([c[i][0] - nx * r, c[i][1] - ny * r]); dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
   }
   const punta = []; for (let i = 1; i < 8; i++) { const a = dir + Math.PI / 2 - i / 8 * Math.PI; punta.push([H[0] + Math.cos(a) * r1 * 1.06, H[1] + Math.sin(a) * r1 * 1.02]); }
-  return { u: curve(izq.filter((_, i) => i % 3 === 0).concat(punta.filter((_, i) => i % 2 === 0), der.filter((_, i) => i % 3 === 0).reverse()), false, 2.5), dir, H, r: r1 };
+  return { u: curve(izq.filter((_, i) => i % 3 === 0).concat(punta.filter((_, i) => i % 2 === 0), der.filter((_, i) => i % 3 === 0).reverse()), false, 2.5), dir, H, r: r1, c };
 }
 
 /* escena: {w,h,cx,base,k, texto:{s,y,xh}} en px de pantalla */
@@ -122,9 +128,10 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
 
   // sombra en el piso
   const semi = Math.abs(M(148, 40)[0] - M(-148, 40)[0]) / 2, mid = (M(148, 40)[0] + M(-148, 40)[0]) / 2, soft = 1 - clamp(P.hop / 60, 0, .6);
-  for (let i = 0; i < 9; i++) {
-    const f = i / 8, a = semi * (1.06 - .55 * f * f) + noise(i * 1.7, 5) * 9 * k, off = (16 + 6 * f) * k, y = base + (1 + i * 3.1) * k;
-    T(curve([[mid - a * .86 + off, y + 1.5 * k], [mid + off, y + 3 * k], [mid + a + off, y - 1 * k]], false, 6), { w: 3.6 * k + .6, p: .40 * (1 - f * .62) * soft, wob: 1.3, tin: 34, tout: 46, seed: 40 + i });
+  { const X = mid + 16 * k, Y = base + 7 * k, A = semi * 1.05, B = 17 * k; hoja.relleno(ovalo(X, Y, A, B, 26), { agua: COLOR.gris, f: (x, y) => { const d = Math.pow((x - X) / A, 2) + Math.pow((y - Y) / B, 2); return d < 1 ? .95 * (1 - d) * soft : 0; } }); }
+  for (let i = 0; i < 3; i++) {
+    const f = i / 4, a = semi * (1.06 - .55 * f * f) + noise(i * 1.7, 5) * 9 * k, off = (16 + 6 * f) * k, y = base + (2 + i * 5.5) * k;
+    T(curve([[mid - a * .86 + off, y + 1.5 * k], [mid + off, y + 3 * k], [mid + a + off, y - 1 * k]], false, 6), { w: 2.6, p: .8 * (1 - f * .62) * soft, cortes: .5, wob: 1.3, tin: 34, tout: 46, seed: 40 + i });
   }
 
   // pies
@@ -132,7 +139,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
     const lift = s > 0 ? P.pie * 9 : 0, c = M(s * 58, 6), rx = 31 * k, ry = 13 * k * P.pies, rot = s > 0 ? -P.pie * .22 : 0;
     c[0] += noise(3.5, VERSION * 77 + s) * 1.6 * VIDA; const f = ovalo(c[0] + s * 2 * k, c[1] + 3 * k - lift * k * .6, rx, ry, 18, rot); hoja.relleno(curve(f, true, 3), { tapa: 1, white: 1 });
     const arc = []; for (let i = 0; i <= 10; i++) { const a = Math.PI * (1.06 - 1.12 * i / 10); const X = Math.cos(a) * rx, Y = Math.sin(a) * ry; arc.push([c[0] + s * 2 * k + X * Math.cos(rot) - Y * Math.sin(rot), c[1] + 3 * k - lift * k * .6 + X * Math.sin(rot) + Y * Math.cos(rot)]); }
-    T(curve(arc, false, 2), { w: 3.1, p: 1.15 * Math.min(1, P.pies), seed: 60 + s, wob: .6, tin: 6, tout: 8 });
+    T(curve(arc, false, 2), { w: 4, p: 2.1 * Math.min(1, P.pies), seed: 60 + s, wob: .6, tin: 6, tout: 8 });
   }
 
   // cuerpo: tapa lo de atrás y pinta de blanco, corrido apenas del trazo como una témpera
@@ -140,35 +147,24 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   hoja.relleno(cerr, { tapa: 1 }); hoja.relleno(cerr, { white: 1, dx: -1.6 * lw, dy: -.6 * lw });
 
   // volumen: rayado que sigue la forma, del lado de la sombra
-  const borde = h => { const s = CUERPO.slice(9); for (let i = 0; i < s.length - 1; i++) if (h <= s[i][1] && h >= s[i + 1][1]) { const f = (s[i][1] - h) / (s[i][1] - s[i + 1][1]); return lerp(s[i][0], s[i + 1][0], f * f * (3 - 2 * f) * .4 + f * .6); } return h > 200 ? 100 : 100; };
-  for (let i = 0; i < 5; i++) {
-    const pts = []; for (let j = 0; j <= 6; j++) { const h = lerp(200 - i * 14, 14 + i * 3, j / 6); pts.push(M(borde(h) - 9 - i * 9.5, h)); }
-    T(curve(pts, false, 4), { w: 15 * k, p: .15 - .022 * i, wob: 1.4, tin: 60 * k, tout: 40 * k, seed: 90 + i });
-  }
-  for (let i = 0; i < 27; i++) {
-    const f = i / 26, h0 = lerp(216, 26, f), len = (16 + 44 * Math.sin(Math.min(1, f * 1.12) * Math.PI * .62)) * (1 + .22 * noise(i * 2.3, 8)), pts = [];
+  const altoP = ALTO * P.sy * k, sombra = (x, y) => { // el color se junta contra el borde y se aclara hacia adentro
+    const u = (x - mid) / semi, v = (base - y) / altoP - .42, r = Math.sqrt(u * u + v * v / .34), d = u * .85 - v * .75; return d <= 0 ? 0 : .62 * smooth(.62, 1.08, r) * Math.min(1, d * 1.5); };
+  hoja.relleno(cerr, { agua: COLOR.gris, f: sombra });
+  for (let i = 0; i < 12; i++) {
+    const f = i / 11, h0 = lerp(216, 26, f), len = (10 + 24 * Math.sin(Math.min(1, f * 1.12) * Math.PI * .62)) * (1 + .22 * noise(i * 2.3, 8)), pts = [];
     for (let j = 0; j <= 4; j++) { const q = j / 4, h = Math.max(7, h0 - 30 * q - 6 * q * q); pts.push(M(borde(h) - 5 - len * q, h)); }
-    T(curve(pts, false, 3), { w: 2.5, p: .30 + .12 * f, wob: .8, tin: 5, tout: 26 * k, seed: 100 + i });
+    T(curve(pts, false, 3), { w: 2.3, p: .42 + .12 * f, wob: .8, tin: 5, tout: 26 * k, seed: 100 + i });
   }
-  for (let i = 0; i < 13; i++) { // segunda pasada, cruzada, solo donde es más oscuro
-    const f = i / 12, h0 = lerp(96, 12, f), pts = [];
-    for (let j = 0; j <= 3; j++) { const q = j / 3, h = Math.max(6, h0 + 9 * q); pts.push(M(borde(h) - 5 - (13 + 22 * f) * q, h)); }
-    T(curve(pts, false, 3), { w: 2.2, p: .26, wob: .7, tin: 4, tout: 16 * k, seed: 140 + i });
-  }
-  for (let i = 0; i < 15; i++) { // panza, contra el piso
-    const x = lerp(-70, 92, i / 14); T(curve([M(x + 13, 17 + 4 * noise(i, 3)), M(x + 3, 9), M(x - 9, 4)], false, 3), { w: 2.2, p: .27, wob: .5, tin: 5, tout: 7, seed: 160 + i });
-  }
-
   // contorno: varios trazos que se pisan, con peso
-  T(corte(cu, 0, .53), { w: 3.4, p: 1.5, seed: 1, tin: 16, tout: 34, weight: luz(.30) });
-  T(corte(cu, .455, 1), { w: 3.7, p: 1.6, seed: 2, tin: 30, tout: 12, weight: luz(.36) });
-  T(corte(cu, .10, .37).map(q => [q[0] - 1.9 * lw, q[1] - .3]), { w: 1.8, p: .52, seed: 3, wob: 1.7, tin: 30, tout: 40 });
-  T(corte(cu, .66, .95).map(q => [q[0] + 2.0 * lw, q[1] + 1.0 * lw]), { w: 2.2, p: .62, seed: 4, wob: 1.7, tin: 34, tout: 30 });
-  T(corte(cu, .80, .995).map(q => [q[0] - 1.4 * lw, q[1] - .8 * lw]), { w: 2.4, p: .7, seed: 5, wob: 1.2, tin: 40, tout: 14 });
-  T(curve([M(-99, 5), M(-62, 0), M(-20, 2.5), M(22, 2), M(64, 0), M(104, 6)], false, 3), { w: 3.7, p: 1.55, seed: 6, wob: .8, tin: 12, tout: 16 });
+  T(corte(cu, 0, .53), { w: 4, p: 2.2, seed: 1, tin: 14, tout: 30, cortes: .22, weight: luz(.32) });
+  T(corte(cu, .47, 1), { w: 4.4, p: 2.4, seed: 2, tin: 22, tout: 12, cortes: .14, weight: luz(.40) });
+  T(corte(cu, .68, .97).map(q => [q[0] + 2.2 * lw, q[1] + 1.2 * lw]), { w: 2.2, p: .9, seed: 4, wob: 1.7, tin: 34, tout: 30, cortes: .5 });
+  T(curve([M(-99, 5), M(-62, 0), M(-20, 2.5), M(22, 2), M(64, 0), M(104, 6)], false, 3), { w: 4.6, p: 2.4, seed: 6, wob: .8, tin: 12, tout: 16 });
 
   mechon(hoja, P, M, T, k);
   cara(hoja, P, M, T, k, lw);
+  if (P.antifaz) antifaz(hoja, P, M, T, k);
+  if (P.manta > .06) manta(hoja, P, M, T, k, cu, base);
 
   // brazos
   const yo = (s, hx, hh, m) => { // m: cuánto se dobla el codo hacia afuera
@@ -178,20 +174,16 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
     return brazo(S, M(ex + s * m * Math.abs(dh) / l, eh - m * Math.abs(dx) / l), H, 24 * k, 22 * k);
   };
   const orden = [[-1, P.aLx, P.aLy, P.aLm], [1, P.aRx, P.aRy, P.aRm]];
-  for (const [s, hx, hh, m] of orden) {
+  if (P.manta < .5) for (const [s, hx, hh, m] of orden) {
     const b = yo(s, hx, hh, m), u = vivo(b.u, 21 + s, 1.9 * lw, 46);
-    hoja.relleno(u, { tapa: 1, white: 1 });
+    const eje = b.c, R = b.r, tramo = (x, y) => { let m = 1e9, q = 0, n = 0; for (let i = 0; i < 12; i++) { const a = eje[i], c = eje[i + 1], vx = c[0] - a[0], vy = c[1] - a[1], l = vx * vx + vy * vy || 1, f = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / l, 0, 1), px = a[0] + vx * f, py = a[1] + vy * f, d = (px - x) * (px - x) + (py - y) * (py - y); if (d < m) { m = d; q = i + f; n = (x - px) * .45 + (y - py) * .9; } } return [q / 12, n / R]; };
+    hoja.relleno(u, { tapa: 1, white: 1, f: (x, y) => smooth(.02, .30, tramo(x, y)[0]) }); // cerca del hombro se funde con el cuerpo
     // rayado de la sombra del brazo
-    const nU = u.length, m1 = u[Math.round(nU * .3)], m2 = u[Math.round(nU * .7)], lado = m1[0] * .5 + m1[1] > m2[0] * .5 + m2[1]; // qué borde mira al piso
-    for (let i = 0; i < 10; i++) {
-      const q = Math.round(nU * lerp(.12, .44, i / 9)), a = u[lado ? q : nU - 1 - q], z = u[lado ? nU - 1 - q : q], l = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1, vx = (z[0] - a[0]) / l, vy = (z[1] - a[1]) / l;
-      T(curve([[a[0] + vx * 2, a[1] + vy * 2], [a[0] + (vx * 7 - vy * 2) * k, a[1] + (vy * 7 + vx * 2) * k], [a[0] + (vx * 13 - vy * 5) * k, a[1] + (vy * 13 + vx * 5) * k]], false, 2), { w: 2, p: s > 0 ? .30 : .22, wob: .4, tin: 3, tout: 8, seed: 200 + s * 20 + i });
-    }
-    T(corte(u, 0, .60), { w: 3.3, p: 1.45, seed: 21 + s, wob: .75, tin: 30 * k, tout: 16, weight: luz(.28) });
-    T(corte(u, .50, 1), { w: 3.3, p: 1.45, seed: 25 + s, wob: .75, tin: 14, tout: 34 * k, weight: luz(.28) });
-    T(corte(u, .30, .62).map(q => [q[0] + 1.5 * lw, q[1] + 1.3 * lw]), { w: 1.7, p: .42, seed: 29 + s, wob: 1.2, tin: 20, tout: 20 });
+    hoja.relleno(u, { agua: COLOR.gris, f: (x, y) => { const q = tramo(x, y); return .62 * smooth(0, 1.15, q[1]) * smooth(.12, .5, q[0]); } });
+    T(corte(u, 0, .60), { w: 4.1, p: 2.2, cortes: .16, seed: 21 + s, wob: .75, tin: 30 * k, tout: 16, weight: luz(.28) });
+    T(corte(u, .50, 1), { w: 4.1, p: 2.2, cortes: .16, seed: 25 + s, wob: .75, tin: 14, tout: 34 * k, weight: luz(.28) });
     if (P.dedos > .2) for (const g of [-.42, .28]) { // dos dedos apenas marcados
-      const a = b.dir + g, r = b.r; T(curve([[b.H[0] + Math.cos(a) * r * 1.0, b.H[1] + Math.sin(a) * r * 1.0], [b.H[0] + Math.cos(a + .05) * r * .68, b.H[1] + Math.sin(a + .05) * r * .68], [b.H[0] + Math.cos(a + .2) * r * .42, b.H[1] + Math.sin(a + .2) * r * .42]], false, 1.5), { w: 2.2, p: .95, seed: 33 + s * 3 + g * 10, wob: .3, tin: 2, tout: 7 });
+      const a = b.dir + g, r = b.r; T(curve([[b.H[0] + Math.cos(a) * r * 1.0, b.H[1] + Math.sin(a) * r * 1.0], [b.H[0] + Math.cos(a + .05) * r * .68, b.H[1] + Math.sin(a + .05) * r * .68], [b.H[0] + Math.cos(a + .2) * r * .42, b.H[1] + Math.sin(a + .2) * r * .42]], false, 1.5), { w: 3, p: 1.8, seed: 33 + s * 3 + g * 10, wob: .3, tin: 2, tout: 7 });
     }
   }
 
@@ -200,7 +192,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   if (P.dream > .06) sueno(hoja, P, M, T, k, t, esc);
   if (esc.frase && esc.frase[gesto]) {
     const s = esc.frase[gesto], xh = esc.xh, wT = anchoTexto(s, xh), n = (tg - .7) * 19;
-    if (n > 0) escribir(hoja, s, esc.w / 2 - wT / 2, esc.fraseY, xh, { w: xh * .165, p: 1.6, upto: n });
+    if (n > 0) escribir(hoja, s, esc.w / 2 - wT / 2, esc.fraseY, xh, { w: xh * .18, p: 2.2, upto: n });
   }
 }
 
@@ -211,21 +203,17 @@ function mechon(hoja, P, M, T, k) {
   const R = p => { const h = Math.max(0, p[1]) / 42, an = a0 * h - D * 1.05 * h, x = p[0] * S * (1 + .1 * D * h), y = p[1] * S * (1 - .30 * Math.max(0, D)); const c = Math.cos(an), s = Math.sin(an); return [O[0] + (x * c + y * s) * k, O[1] - (-x * s + y * c) * k]; };
   const c = vivo(curve(F.map(R), false, 2), 31, 1.7 * Math.min(1, k), 34);
   hoja.relleno(c, { tapa: 1, white: 1 });
-  for (let i = 0; i < 6; i++) { const f = i / 5; T(curve([R([lerp(34, 24, f), lerp(24, 0, f)]), R([lerp(27, 16, f), lerp(19, -3, f)]), R([lerp(20, 10, f), lerp(17, -5, f)])], false, 2), { w: 2, p: .3, wob: .4, tin: 3, tout: 8, seed: 80 + i }); }
-  for (let i = 0; i < 5; i++) { const f = i / 4; T(curve([R([lerp(3, -2, f), lerp(28, 8, f)]), R([lerp(-6, -10, f), lerp(23, 4, f)]), R([lerp(-14, -17, f), lerp(21, 3, f)])], false, 2), { w: 2, p: .26, wob: .4, tin: 3, tout: 8, seed: 88 + i }); }
-  T(corte(c, .02, .53), { w: 3.3, p: 1.45, seed: 71, wob: .7, tin: 10, tout: 9 });
-  T(corte(c, .50, .985), { w: 3.4, p: 1.5, seed: 72, wob: .7, tin: 7, tout: 12 });
-  T(curve([R([5, 28]), R([1, 17]), R([-9, 11]), R([-17, 15])], false, 2), { w: 2.6, p: 1.0, seed: 73, wob: .5, tin: 3, tout: 12 });
-  T(corte(c, .12, .36).map(q => [q[0] - 1.6, q[1] - 1]), { w: 1.6, p: .45, seed: 74, wob: 1, tin: 12, tout: 14 });
+  const pu = R([0, 42]), ax = pu[0] - O[0], ay = pu[1] - O[1], a2 = ax * ax + ay * ay; // el color nace en la punta y se pierde hacia la raíz
+  hoja.relleno(c.map(q => [lerp(O[0] + ax * .4, q[0], .93), lerp(O[1] + ay * .4, q[1], .93)]), { agua: COLOR.indigo, f: (x, y) => { const u = ((x - O[0]) * ax + (y - O[1]) * ay) / a2, v = Math.abs((x - O[0]) * ay - (y - O[1]) * ax) / a2; const d = Math.sqrt(((x - O[0]) * (x - O[0]) + (y - O[1]) * (y - O[1])) / a2); return 1.15 * smooth(.2, 1.08, lerp(u, d, .45 * smooth(.25, .6, d)) + .06 * v); } });
+  T(corte(c, .02, .53), { w: 4.1, p: 2.3, seed: 71, wob: .7, tin: 10, tout: 9 });
+  T(corte(c, .50, .985), { w: 4.2, p: 2.4, seed: 72, wob: .7, tin: 7, tout: 12 });
+  T(curve([R([5, 28]), R([1, 17]), R([-9, 11]), R([-17, 15])], false, 2), { w: 3.3, p: 1.8, seed: 73, wob: .5, tin: 3, tout: 12 });
 }
 
 function cara(hoja, P, M, T, k, lw) {
   const H = P.fy * ALTO, sep = 51, per = P.fx;
-  // rubor: rayitas de lápiz coral
-  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) {
-    const f = i / 6 - .5, X = s * (sep + 30) * (1 - .10 * s * per / 20) + per * .9 + f * 34 * (1 + .25 * P.cheek), a = 15 * Math.sqrt(1 - f * f * 3.2) * (1 + .3 * P.cheek);
-    const c = M(X, H - 31); T([[c[0] + a * .42 * k, c[1] - a * k * .62], [c[0] - a * .42 * k, c[1] + a * k * .62]], { buf: 'c', w: 4.6, p: .62 * P.blush, wob: .6, tin: 5, tout: 7, seed: 300 + i + s * 10 });
-  }
+  // rubor: una mancha aguada en cada cachete
+  for (const s of [-1, 1]) { const X = s * (sep + 30) * (1 - .10 * s * per / 20) + per * .9, c = M(X, H - 30), r = 19 * k * (1 + .25 * P.cheek), x = c[0] + noise(1.5, VERSION * 31 + s) * 1.4, y = c[1] + noise(2.5, VERSION * 31 + s) * 1.4, F = mancha(x, y, r); hoja.relleno(ovalo(x, y, r, r, 18), { agua: COLOR.coral, f: (a, b) => F(a, b) * (.95 * P.blush + .7 * P.cheek) }); }
   if (P.cheek > .2) for (const s of [-1, 1]) { const X = s * (sep + 42) + per * .9; T(curve([M(X + s * 10, H - 12), M(X + s * 19, H - 30), M(X + s * 9, H - 49)], false, 2), { w: 2.2, p: .7 * P.cheek, wob: .4, tin: 8, tout: 8, seed: 320 + s }); }
 
   for (const s of [-1, 1]) ojo(hoja, P, M, T, k, s, H, sep, per);
@@ -238,20 +226,20 @@ function cara(hoja, P, M, T, k, lw) {
     const arriba = [], abajo = [];
     for (let i = 0; i <= 8; i++) { const x = i / 4 - 1, z = Math.sqrt(Math.max(0, 1 - x * x)); arriba.push([c[0] + x * W, c[1] + (P.mr ? -z * alto * .55 : -q * .25 * (x * x) * 1 + q * .25 * z)]); abajo.push([c[0] + x * W, c[1] + (P.mr ? z * alto * .75 : -q * .25 * (x * x) + z * (alto + q * .55))]); }
     const cont = curve(arriba.concat(abajo.slice(1, -1).reverse()), true, 2);
-    hoja.relleno(cont, { tapa: 1, white: 1 }); hoja.relleno(cont, { add: .85 });
+    hoja.relleno(cont, { tapa: 1, white: 1 }); hoja.relleno(cont, { add: 1.9 });
     const n = Math.max(3, Math.round(W / 3)); for (let i = 1; i < n; i++) { const f = i / n * 8, a = arriba[Math.floor(f)], b = abajo[Math.floor(f)]; T([[a[0] + 2, a[1] + 1.5], [b[0] - 1, b[1] - 1.5]], { w: 2.6, p: .55, wob: .3, tin: 2, tout: 2, seed: 340 + i }); }
-    if (o > .28) { const l = ovalo(c[0], (P.mr ? c[1] + alto * .62 : c[1] + alto + q * .42), W * .52, alto * .34, 16).filter(z => true), tongue = curve(l, true, 2).map(z => { const x = clamp((z[0] - c[0]) / W, -.98, .98), lim = c[1] + (P.mr ? Math.sqrt(1 - x * x) * alto * .75 : -q * .25 * x * x + Math.sqrt(1 - x * x) * (alto + q * .55)) - 1.8; return [z[0], Math.min(z[1], lim)]; }); hoja.relleno(tongue, { tapa: 1, white: 1 }); hoja.relleno(tongue, { add: .95, buf: 'c' }); }
-    T(cont, { w: 2.7, p: 1.25, wob: .35, tin: 2, tout: 2, seed: 350 });
+    if (o > .28) { const l = ovalo(c[0], (P.mr ? c[1] + alto * .62 : c[1] + alto + q * .42), W * .52, alto * .34, 16).filter(z => true), tongue = curve(l, true, 2).map(z => { const x = clamp((z[0] - c[0]) / W, -.98, .98), lim = c[1] + (P.mr ? Math.sqrt(1 - x * x) * alto * .75 : -q * .25 * x * x + Math.sqrt(1 - x * x) * (alto + q * .55)) - 1.8; return [z[0], Math.min(z[1], lim)]; }); hoja.relleno(tongue, { tapa: 1, white: 1 }); hoja.relleno(tongue, { agua: COLOR.coral, f: () => 1.15 }); }
+    T(cont, { w: 3.4, p: 2.2, wob: .35, tin: 2, tout: 2, seed: 350 });
   } else {
     const pts = []; for (let i = 0; i <= 6; i++) { const x = i / 3 - 1; pts.push([c[0] + x * w, c[1] + q * (.5 - x * x) + Math.sin(x * 4.4) * P.mwv * 4.2 * k]); }
-    T(curve(pts, false, 1.5), { w: 3.3, p: 1.45, wob: .3, tin: 4, tout: 5, seed: 351 });
-    if (P.mc > .35) for (const s of [-1, 1]) { const e = pts[s < 0 ? 0 : 6]; T([[e[0] - s * .5 * k + s * 2, e[1] - 3.4 * k], [e[0] - s * 1.6 * k, e[1] + 2.6 * k]], { w: 2.2, p: .8, wob: .15, tin: 1, tout: 3, seed: 353 + s }); }
+    T(curve(pts, false, 1.5), { w: 4.1, p: 2.3, wob: .3, tin: 4, tout: 5, seed: 351 });
+    if (P.mc > .35) for (const s of [-1, 1]) { const e = pts[s < 0 ? 0 : 6]; T([[e[0] - s * .5 * k + s * 2, e[1] - 3.4 * k], [e[0] - s * 1.6 * k, e[1] + 2.6 * k]], { w: 2.8, p: 1.6, wob: .15, tin: 1, tout: 3, seed: 353 + s }); }
   }
 
   // cejas
   if (P.brow > .06) for (const s of [-1, 1]) {
     const X = s * sep + per, Y = H + 34 + P.browY, d = P.browT * 11, a = M(X - s * 12, Y - d), b = M(X + s * 1, Y + 1.5 + (P.browT < 0 ? 2.5 : 0)), e = M(X + s * 14, Y + d);
-    T(curve(s < 0 ? [e, b, a] : [a, b, e], false, 1.5), { w: 3.7, p: 1.5 * P.brow, wob: .35, tin: 4, tout: 5, seed: 360 + s });
+    T(curve(s < 0 ? [e, b, a] : [a, b, e], false, 1.5), { w: 4.6, p: 2.2 * P.brow, wob: .35, tin: 4, tout: 5, seed: 360 + s });
   }
 }
 
@@ -262,15 +250,15 @@ function ojo(hoja, P, M, T, k, s, H, sep, per) {
   if (lid > .86) { // cerrado: una curva con peso
     const a = P.arc, W = rx * 1.36, y0 = c[1] + (a > 0 ? ry * .16 : ry * .12), pts = [];
     for (let i = 0; i <= 6; i++) { const x = i / 3 - 1; pts.push([c[0] + x * W, y0 + a * (.62 - x * x) * ry * .5]); }
-    const e = curve(pts, false, 1.5); T(e, { w: 3.9, p: 1.5, wob: .3, tin: 6, tout: 7, seed: 400 + s });
+    const e = curve(pts, false, 1.5); T(e, { w: 4.9, p: 2.5, wob: .3, tin: 6, tout: 7, seed: 400 + s });
     T(corte(e, .2, .85).map(q => [q[0], q[1] + (a > 0 ? 1.1 : -1.1)]), { w: 2.2, p: .8, wob: .5, tin: 6, tout: 7, seed: 403 + s });
-    if (a > .5) for (const g of [.62, .98]) { const x = s * g, X = c[0] + x * W, Y = y0 + a * (.62 - x * x) * ry * .5; T([[X, Y], [X + s * 3.6 * k, Y + 5.4 * k]], { w: 2.1, p: .95, wob: .15, tin: .5, tout: 4, seed: 406 + s + g * 9 }); }
+    if (a > .5) for (const g of [.62, .98]) { const x = s * g, X = c[0] + x * W, Y = y0 + a * (.62 - x * x) * ry * .5; T([[X, Y], [X + s * 3.6 * k, Y + 5.4 * k]], { w: 2.7, p: 1.8, wob: .15, tin: .5, tout: 4, seed: 406 + s + g * 9 }); }
     return;
   }
   const corteY = -1 + lid * 1.55, sl = P.slope * s * -1, top = [], bot = [];
   for (let i = 0; i <= 12; i++) { const x = -Math.cos(i / 12 * Math.PI), z = Math.sqrt(Math.max(0, 1 - x * x)); const lt = lid > .03 ? corteY + sl * x * 1.0 + .10 * x * x : -2; const b = z; let a = Math.max(-z, Math.min(lt, b)); top.push([c[0] + x * rx, c[1] + a * ry]); bot.push([c[0] + x * rx, c[1] + b * ry]); }
   const cont = top.concat(bot.slice(1, -1).reverse());
-  hoja.relleno(cont, { tapa: 1, white: 1 }); hoja.relleno(cont, { add: 1.55 });
+  hoja.relleno(cont, { tapa: 1, white: 1 }); hoja.relleno(cont, { add: 2.6 });
   for (let i = 1; i < 7; i++) { const j = i * 2 - 1, a = top[Math.min(12, j + 1)], b = bot[j]; if (b[1] - a[1] > 5) T([[a[0], a[1] + 2], [b[0], b[1] - 2]], { w: 3.0, p: .75, wob: .5, tin: 2, tout: 3, seed: 410 + i + s * 8 }); }
   T(curve(bot.filter((_, i) => i % 2 === 0), false, 2), { w: 2.5, p: 1.35, wob: .35, tin: 1, tout: 2, seed: 430 + s });
   T(curve(top.filter((_, i) => i % 2 === 0), false, 2), { w: 2.5, p: 1.35, wob: .35, tin: 1, tout: 2, seed: 433 + s });
@@ -279,9 +267,42 @@ function ojo(hoja, P, M, T, k, s, H, sep, per) {
   else if (lid < .7) { const r = rx * .2; hoja.relleno(ovalo(bx, cut + ry * .42, r, r, 12), { tapa: 1, white: 1 }); }
   if (lid > .1) { // párpado
     const a = [], W = rx * 1.3; for (let i = 0; i <= 4; i++) { const x = i / 2 - 1; a.push([c[0] + x * W, c[1] + Math.max(-1.04, corteY + sl * x * 1.0 + .10 * x * x) * ry]); }
-    T(curve(a, false, 2), { w: 3.6, p: 1.45, wob: .3, tin: 4, tout: 5, seed: 436 + s });
-    if (lid < .7 && P.slope < .1) T(curve(a.map((q, i) => [lerp(c[0], q[0], .8), q[1] - 6.5 * k - (i === 2 ? 2 : 0) * k]), false, 2), { w: 1.8, p: .5, wob: .4, tin: 6, tout: 8, seed: 439 + s });
+    T(curve(a, false, 2), { w: 4.4, p: 2.3, wob: .3, tin: 4, tout: 5, seed: 436 + s });
+    if (lid < .7 && P.slope < .1) T(curve(a.map((q, i) => [lerp(c[0], q[0], .8), q[1] - 6.5 * k - (i === 2 ? 2 : 0) * k]), false, 2), { w: 2, p: .9, wob: .4, tin: 6, tout: 8, seed: 439 + s });
   }
+}
+
+const borde = h => { const s = CUERPO.slice(9); for (let i = 0; i < s.length - 1; i++) if (h <= s[i][1] && h >= s[i + 1][1]) { const f = (s[i][1] - h) / (s[i][1] - s[i + 1][1]); return lerp(s[i][0], s[i + 1][0], f * f * (3 - 2 * f) * .4 + f * .6); } return 100; };
+
+function manta(hoja, P, M, T, k, cu, base) { // mantita: el borde de arriba sube y baja con la respiración
+  const m = clamp(P.manta, 0, 1.1), Y = x => 80 * m + 6 * Math.sin(x * .034 + .6) - 9 * Math.pow(x / 150, 2), pts = [];
+  for (let i = 0; i <= 10; i++) { const x = lerp(-149, 151, i / 10); pts.push(M(x, Y(x))); }
+  const arr = curve(pts, false, 3), pa = arr[0], pb = arr[arr.length - 1], baja = (p, s) => curve([p, [p[0] + s * 8 * k, lerp(p[1], base, .45)], [p[0] + s * 13 * k, lerp(p[1], base, .86)], [p[0] + s * 5 * k, base + 7 * k]], false, 3), izq = baja(pa, -1), der = baja(pb, 1), b0 = [pa[0] - 5 * k], b1 = [pb[0] + 5 * k];
+  const ab = []; for (let i = 0; i <= 8; i++) { const f = i / 8; ab.push([lerp(b1[0], b0[0], f), base + (7 + 2.4 * Math.sin(f * 17) * Math.sin(f * Math.PI)) * k]); }
+  const c = vivo(arr.concat(der.slice(1), curve(ab, false, 3).slice(1), izq.slice().reverse().slice(1)), 71, 1.7, 52), n = arr.length;
+  hoja.relleno(c, { tapa: 1, white: 1 });
+  const cx = (b0[0] + b1[0]) / 2, semi = (b1[0] - b0[0]) / 2, alto = 96 * k * m * P.sy + 6, D = c.map(q => [lerp(cx, q[0], .992), lerp(base - alto * .45, q[1], .97)]);
+  hoja.relleno(D, { agua: COLOR.mostaza, f: (x, y) => { const u = (x - cx) / semi, v = (base - y) / alto; return .55 + .55 * smooth(.35, 1.02, Math.abs(u + .12)) + .4 * (1 - smooth(0, .55, v)) - .3 * (1 - smooth(0, .7, Math.hypot((u + .32) * 1.6, v - .55))); } });
+  const raya = (x, y) => { const u = (x - cx) / semi, q = (u * 7.2 + .10 * Math.sin(y * .05)) % 1, w = q < 0 ? q + 1 : q; return .8 * smooth(.30, .37, w) * (1 - smooth(.58, .66, w)); }; hoja.relleno(D, { agua: COLOR.ocre, f: raya });
+  T(corte(c, 0, n / c.length), { w: 4.2, p: 2.3, seed: 720, wob: .8, tin: 10, tout: 10 }); T(c.slice(n - 1), { w: 4.2, p: 2.2, seed: 721, wob: .8, tin: 8, tout: 10, cortes: .12 });
+  T(c.slice(3, n - 3).map(q => [q[0], q[1] + 8 * k]), { w: 2, p: 1.1, seed: 722, wob: .9, tin: 12, tout: 16, cortes: .45 });
+  if (m > .5) for (const s of [-1, 1]) { // las manos agarran el borde
+    const h = M(s * 40 + 1, Y(s * 40) - 3), g = vivo(curve([[-22, 6], [-21, -9], [-9, -18], [8, -18], [20, -9], [21, 6], [12, 17], [-1, 19], [-14, 16]].map(q => [h[0] + q[0] * k, h[1] + q[1] * k]), true, 2), 77 + s, 1.1, 30);
+    hoja.relleno(g, { tapa: 1, white: 1 }); hoja.relleno(g, { agua: COLOR.gris, f: (x, y) => .6 * smooth(-.1, 1.1, ((x - h[0]) * .4 + (y - h[1]) * .9) / (19 * k)) });
+    T(g.concat(corte(g, 0, .08)), { w: 4, p: 2.3, seed: 760 + s, wob: .4, tin: 4, tout: 5 });
+    for (const d of [-7, 6]) T(curve([[h[0] + d * k, h[1] + 17 * k], [h[0] + d * .9 * k, h[1] + 11 * k], [h[0] + d * .7 * k, h[1] + 6 * k]], false, 1.5), { w: 2.9, p: 1.9, seed: 765 + s * 3 + d, wob: .3, tin: 1, tout: 5 });
+  }
+  for (const [x, a] of [[-118, 30], [128, 34], [92, 20]]) T(curve([M(x, Y(x) * .72), M(x + (x < 0 ? -9 : 9), Y(x) * .4), M(x + (x < 0 ? -10 : 12), Y(x) * .4 - a * .5)], false, 2), { w: 2.6, p: 1.6, seed: 725 + x, wob: .5, tin: 3, tout: 9 });
+}
+
+function antifaz(hoja, P, M, T, k) { // el antifaz de dormir, subido a la frente: tiene los ojos más tranquilos que él
+  const h = P.fy * ALTO + 63, c = M(P.fx * .7 + 4, h), a = -.09 - P.tilt * .8, C = Math.cos(a), S = Math.sin(a), R = (x, y) => [c[0] + (x * C - y * S) * k, c[1] + (x * S + y * C) * k];
+  for (const s of [-1, 1]) for (const d of [-4, 4]) { const e = M(s * (borde(h - 10 + d) - 2) , h - 10 + d), i = R(s * 58, d * 1.5); T(curve([i, [lerp(i[0], e[0], .5), lerp(i[1], e[1], .5) - 2.5 * k], e], false, 2), { w: 2.8, p: 1.8, seed: 740 + s * 3 + d, wob: .5, tin: 2, tout: 5 }); }
+  const F = [[0, -15], [30, -21], [57, -14], [65, 3], [52, 20], [28, 22], [9, 10], [-9, 10], [-28, 22], [-52, 20], [-65, 3], [-57, -14], [-30, -21]].map(q => R(q[0], q[1])), b = vivo(curve(F, true, 2), 61, 1.3, 40);
+  hoja.relleno(b, { tapa: 1, white: 1 });
+  hoja.relleno(b.map(q => [lerp(c[0], q[0], .965), lerp(c[1], q[1], .93)]), { agua: COLOR.indigo, f: (x, y) => { const u = (x - c[0]) / (66 * k), v = (y - c[1]) / (22 * k); return .35 + .9 * smooth(.1, 1.1, Math.hypot(u, v) * .75 + (u + v) * .22); } });
+  T(b.concat(corte(b, 0, .06)), { w: 4, p: 2.3, seed: 750, wob: .5, tin: 4, tout: 5 });
+  for (const s of [-1, 1]) { T(curve([R(s * 32 - 13, -2), R(s * 32, 6), R(s * 32 + 13, -2)], false, 1.5), { w: 3.4, p: 2.2, seed: 752 + s, wob: .25, tin: 3, tout: 4 }); for (const g of [-7, 7]) T([R(s * 32 + g, 4), R(s * 32 + g * 1.35, 9)], { w: 2.4, p: 1.9, seed: 755 + s + g, wob: .15, tin: 1, tout: 2 }); }
 }
 
 function zetas(hoja, P, M, T, k, t) {
@@ -289,7 +310,7 @@ function zetas(hoja, P, M, T, k, t) {
   for (let i = 0; i < n; i++) {
     const f = ((t / per + i / n) % 1), a = pulse(f, .02, .16, .72, .98) * P.zz; if (a < .05) continue;
     const z = (9 + 15 * f) * k, x = o[0] + (6 + 58 * f + 9 * Math.sin(f * 7 + i)) * k, y = o[1] - 104 * f * k, r = .16 * Math.sin(f * 6 + i), c = Math.cos(r), s = Math.sin(r), R = (u, v) => [x + (u * c - v * s) * z, y + (u * s + v * c) * z];
-    const id = Math.floor(t / per + i / n) * 7 + i, o1 = { w: 2.0 + 1.3 * f, p: 1.25 * a, wob: .35, tin: 2, tout: 3 };
+    const id = Math.floor(t / per + i / n) * 7 + i, o1 = { w: 2.6 + 1.5 * f, p: 2.1 * a, wob: .35, tin: 2, tout: 3 };
     T([R(-.5, -.55), R(.48, -.6)], Object.assign({ seed: 500 + id }, o1)); T([R(.5, -.6), R(-.52, .5)], Object.assign({ seed: 501 + id }, o1)); T([R(-.55, .5), R(.56, .46)], Object.assign({ seed: 502 + id }, o1));
   }
 }
@@ -304,7 +325,7 @@ function bufido(hoja, P, M, T, k) { // un soplido corto que sale para el costado
   const f = P.puff, a = pulse(f, 0, .06, .5, 1), c = M(P.fx + 150 + 26 * smooth(0, .8, f), P.fy * ALTO - 30 + 12 * f), z = lerp(.55, 1.05, smooth(0, .6, f)) * k;
   const B = bultos([[-11, 1, 7], [-3, -7, 9], [9, -3, 8.5], [8, 7, 7], [-3, 7, 7.5]], c[0], c[1], z);
   if (f < .55) hoja.relleno([].concat(...B), { tapa: 1, white: 1 });
-  B.forEach((q, i) => T(q, { w: 2.6, p: 1.3 * a, wob: .4, tin: 3, tout: 4, seed: 520 + i }));
+  B.forEach((q, i) => T(q, { w: 3.3, p: 2.1 * a, wob: .4, tin: 3, tout: 4, seed: 520 + i }));
 }
 
 function nube(cx, cy, rx, ry, n, bulto, fase) { // lóbulos sobre una elipse
@@ -320,24 +341,25 @@ function nube(cx, cy, rx, ry, n, bulto, fase) { // lóbulos sobre una elipse
 function sueno(hoja, P, M, T, k, t, esc) {
   const d = clamp(P.dream, 0, 1.15), C = esc.nube, rx = C.rx * d, ry = C.ry * d, cx = C.x, cy = C.y + (1 - Math.min(1, d)) * 60 + Math.sin(t * .9) * 2.5;
   const ini = M(96, 292); // globitos desde la cabeza
-  [[.12, .20], [.47, .30], [.86, .42]].forEach(([f, r], i) => { if (d < .3 + i * .2) return; const e = [cx + rx * .62, cy + ry * 1.12], x = lerp(ini[0], e[0], f) + 10 * Math.sin(f * 3), y = lerp(ini[1], e[1], f), R = 17 * r * esc.k * 1.25, o = curve(ovalo(x, y, R * 1.15, R, 12, -.2), true, 2); hoja.relleno(o, { tapa: 1, white: 1 }); T(o.concat(corte(o, 0, .15)), { w: 2.5, p: 1.05, wob: .5, tin: 3, tout: 5, seed: 600 + i }); });
+  [[.12, .20], [.47, .30], [.86, .42]].forEach(([f, r], i) => { if (d < .3 + i * .2) return; const e = [cx + rx * .62, cy + ry * 1.12], x = lerp(ini[0], e[0], f) + 10 * Math.sin(f * 3), y = lerp(ini[1], e[1], f), R = 17 * r * esc.k * 1.25, o = curve(ovalo(x, y, R * 1.15, R, 12, -.2), true, 2); hoja.relleno(o, { tapa: 1, white: 1 }); T(o.concat(corte(o, 0, .15)), { w: 3.2, p: 2, wob: .5, tin: 3, tout: 5, seed: 600 + i }); });
   const arcs = nube(cx, cy, rx, ry, 11, 15 * d * esc.k, .3), all = [].concat(...arcs);
   hoja.relleno(all, { tapa: 1, white: 1 });
-  for (let i = 0; i < 7; i++) { const v = (i / 6 - .5) * 1.5, W = Math.sqrt(1 - v * v) * rx * .95; T([[cx - W, cy + v * ry + 3], [cx + W, cy + v * ry - 3]], { buf: 'b', w: 17 * esc.k, p: .20, wob: 1.2, tin: 14, tout: 18, seed: 640 + i }); }
-  // cielo: rayado azul en diagonal, sin tocar el borde
-  const inc = .42; for (let i = 0; i < 50; i++) { const u = (i / 49 * 2 - 1) * 1.26, X = cx + u * rx; const pts = []; for (let j = 0; j <= 20; j++) { const v = j / 10 - 1, y = cy + v * ry, x = X - v * ry * inc; const e = Math.pow((x - cx) / rx, 2) + v * v; if (e < 1.02 - .10 * noise(i * 1.1, 6)) pts.push([x, y]); } if (pts.length > 2) T([pts[0], pts[pts.length - 1]], { buf: 'b', w: 7, p: .72, wob: 1, tin: 9, tout: 14, seed: 610 + i }); }
-  arcs.forEach((a, i) => { T(a, { w: 3.3, p: 1.45, wob: .7, tin: 6, tout: 8, seed: 660 + i, weight: (q, nx, ny) => 1 + .25 * clamp(ny * .8 + nx * .5, -1, 1) }); });
+  // cielo aguado: se junta en los bordes y deja un filo blanco contra el trazo; el sol le da el calor
+  const dentro = all.map(q => [lerp(cx, q[0], .945), lerp(cy, q[1], .90)]), sx = cx - rx * .62, sy0 = cy - ry * .25, sr = 14 * esc.k * d;
+  hoja.relleno(dentro, { agua: COLOR.cielo, f: (x, y) => { const u = (x - cx) / rx, v = (y - cy) / ry, r = Math.sqrt(u * u + v * v), l = Math.hypot(x - sx, y - sy0) / (sr * 3); return (.38 + .75 * smooth(.3, 1.1, r)) * (.12 + .88 * smooth(.3, 1, l)); } });
+  const sol = vivo(curve(ovalo(sx, sy0, sr, sr, 12), true, 2), 57, .8, 24); hoja.relleno(sol, { tapa: 1, white: 1 }); hoja.relleno(sol, { agua: COLOR.mostaza, f: (x, y) => .7 + .9 * smooth(.2, 1, Math.hypot(x - sx + sr * .3, y - sy0 + sr * .3) / sr) }); T(sol, { w: 2.8, p: 2, wob: .3, tin: 3, tout: 3, seed: 640 });
+  arcs.forEach((a, i) => { T(a, { w: 4, p: 2.2, cortes: .14, wob: .7, tin: 6, tout: 8, seed: 660 + i, weight: (q, nx, ny) => 1 + .25 * clamp(ny * .8 + nx * .5, -1, 1) }); });
   // él, hecho nube
   const z = esc.k * .95 * d, nx = cx + Math.sin(t * .55) * rx * .16, ny = cy + ry * .20 + Math.sin(t * 1.3) * 3.5;
   const LOB = [[-62, 6, 17], [-40, -12, 20], [-6, -23, 28], [33, -13, 21], [59, 5, 18], [36, 16, 15], [6, 19, 16], [-27, 18, 15]]; // x, y, radio de cada bulto
   const aire = bultos(LOB, nx, ny, z);
   const cN = [].concat(...aire);
   const me = [[-15, 44], [-20, 57], [-10, 69], [2, 65], [6, 57], [16, 62], [22, 52], [13, 43]].map(q => [nx + (q[0] - 5) * z, ny - q[1] * z]), mc = curve(me, false, 2);
-  hoja.relleno(mc, { tapa: 1, white: 1 }); hoja.relleno(cN, { tapa: 1, white: 1 }); T(mc, { w: 2.3, p: 1.15, wob: .3, tin: 3, tout: 3, seed: 680 });
-  for (let i = 0; i < 10; i++) { const x = nx + lerp(-18, 70, i / 9) * z, y = ny + lerp(22, 8, Math.max(0, i - 5) / 4) * z; T([[x, y - 7 * z], [x - 7 * z, y + 4 * z]], { w: 1.9, p: .34, wob: .3, tin: 3, tout: 4, seed: 690 + i }); }
-  aire.forEach((a, i) => T(a, { w: 2.5, p: 1.2, wob: .3, tin: 3, tout: 4, seed: 670 + i, weight: (q, vx, vy) => 1 + .25 * clamp(vy, -1, 1) }));
-  for (const s of [-1, 1]) { T(curve([[nx + (s * 19 - 6) * z, ny - 8 * z], [nx + s * 19 * z, ny - 14 * z], [nx + (s * 19 + 6) * z, ny - 8 * z]], false, 1.5), { w: 2.6, p: 1.45, wob: .15, tin: 2, tout: 3, seed: 684 + s }); T([[nx + (s * 31 + 2) * z, ny - 4 * z], [nx + (s * 31 - 2) * z, ny + 3 * z]], { buf: 'c', w: 5.5, p: .7, wob: .2, tin: 2, tout: 2, seed: 686 + s }); }
-  T(curve([[nx - 6 * z, ny - 3 * z], [nx, ny + 1.5 * z], [nx + 6 * z, ny - 3 * z]], false, 1.5), { w: 2.5, p: 1.35, wob: .15, tin: 2, tout: 2, seed: 688 });
+  hoja.relleno(mc, { tapa: 1, white: 1 }); hoja.relleno(cN, { tapa: 1, white: 1 }); hoja.relleno(mc, { agua: COLOR.indigo, f: (x, y) => 1.1 * smooth(38, 66, (ny - y) / z) }); T(mc, { w: 2.8, p: 2, wob: .3, tin: 3, tout: 3, seed: 680 });
+  hoja.relleno(cN, { agua: COLOR.gris, f: (x, y) => .6 * smooth(2, 34, (y - ny) / z + (x - nx) / z * .18) });
+  aire.forEach((a, i) => T(a, { w: 3.1, p: 2.1, wob: .3, tin: 3, tout: 4, seed: 670 + i, weight: (q, vx, vy) => 1 + .25 * clamp(vy, -1, 1) }));
+  for (const s of [-1, 1]) { T(curve([[nx + (s * 19 - 6) * z, ny - 8 * z], [nx + s * 19 * z, ny - 14 * z], [nx + (s * 19 + 6) * z, ny - 8 * z]], false, 1.5), { w: 3, p: 2.2, wob: .15, tin: 2, tout: 3, seed: 684 + s }); const mx = nx + s * 32 * z, my = ny - 1 * z; hoja.relleno(ovalo(mx, my, 8 * z, 8 * z, 12), { agua: COLOR.coral, f: (a, b) => 1.5 * mancha(mx, my, 8 * z)(a, b) }); }
+  T(curve([[nx - 6 * z, ny - 3 * z], [nx, ny + 1.5 * z], [nx + 6 * z, ny - 3 * z]], false, 1.5), { w: 2.9, p: 2.1, wob: .15, tin: 2, tout: 2, seed: 688 });
 }
 
 function escena(w, h, reservaAbajo, arriba) {
