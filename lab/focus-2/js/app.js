@@ -79,7 +79,7 @@ function volver() {
   const olvido = M.libreOlvidado(s, P.ahora()), termino = alDia(false);
   if (durmio) { const l = F.decir(durmio); reaccionar(durmio === 'bien' ? 'sueno' : 'queja', l, termino ? 0 : 9000); } else if (termino) calmar();
   ver(); if (pantalla === 'registro') R.ver(); A.mover(); S.revivir();
-  if (olvido) H.olvidada(duracion(M.transcurrido(s, P.ahora())), () => { const antes = P.ahora(); asentar(M.cerrar(ses(), antes)); const x = D.historial.get(D.curso.cierre?.id); ver(); if (x) H.sesion(x, ver); });
+  if (olvido) H.olvidada(duracion(M.transcurrido(s, P.ahora())), () => { const antes = P.ahora(); asentar(M.cerrar(ses(), antes)); const x = D.historial.get(D.curso.cierre?.id); ver(); if (x) H.sesion(x, () => ver()); });
 }
 function ir(p) { pantalla = p; $('reloj').hidden = p !== 'reloj'; $('registro').hidden = p !== 'registro'; for (const [id, x] of [['irReloj', 'reloj'], ['irRegistro', 'registro']]) $(id).toggleAttribute('aria-current', x === p); if (p === 'registro') R.ver(true); else ver(); hora(); }
 

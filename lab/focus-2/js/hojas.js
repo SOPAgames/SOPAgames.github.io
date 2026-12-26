@@ -75,10 +75,10 @@ export function sesion(s, cambio, dia) { // corregir una que está, o cargar una
     const n = Math.round(+dur.value), antes = paraCampo(s.inicio, zona) === empezo.value; if (!(n >= 1 && n <= 1440)) return nota(t('rango')); if (!empezo.value) return nota(t('faltaFecha'));
     const inicio = antes ? s.inicio : Date.parse(empezo.value + 'Z') + zona * 60000; // la hora se escribe en la del lugar donde se hizo
     const igual = n === Math.max(1, Math.round(s.dur / 60000)), d = igual ? s.dur : n * 60000; if (inicio + (igual && antes ? 0 : d) > ahora + 60000) return nota(t('futuro'));
-    const cambiada = nueva || !igual || !antes; guardarSesion({ ...s, inicio, dur: d, fin: cambiada ? inicio + d : s.fin, pausas: cambiada ? [] : s.pausas, etiqueta: cual.value, corregida: s.corregida || cambiada }); cambio(); cerrar();
+    const cambiada = nueva || !igual || !antes; const nuevo = { ...s, inicio, dur: d, fin: cambiada ? inicio + d : s.fin, pausas: cambiada ? [] : s.pausas, etiqueta: cual.value, corregida: s.corregida || cambiada }; guardarSesion(nuevo); cambio(nuevo); cerrar();
   };
   abrir(t(nueva ? 'agregar' : 'sesion'), [el('div', { className: 'grupo' }, fila(t('etiqueta'), cual), fila(t('empezo'), empezo), fila(t('duracion'), dur)), el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: guardar }),
-    nueva ? null : el('button', { type: 'button', className: 'enlace peligro', textContent: t('borrar'), onclick: () => { borrarSesion(s.id); cambio(); cerrar(); nota(t('borrada'), t('deshacer'), () => { guardarSesion(s); cambio(); }); } })], null, 'cancelar');
+    nueva ? null : el('button', { type: 'button', className: 'enlace peligro', textContent: t('borrar'), onclick: () => { borrarSesion(s.id); cambio(); cerrar(); nota(t('borrada'), t('deshacer'), () => { guardarSesion(s); cambio(s); }); } })], null, 'cancelar');
 }
 
 export function olvidada(tiempoTexto, corregir) { // el reloj libre quedó corriendo horas

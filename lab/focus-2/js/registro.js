@@ -1,5 +1,5 @@
 // "Tu tiempo": día, semana y mes, con el reparto por etiqueta y las sesiones del día.
-import { D, COLORES, etiqueta } from './datos.js';
+import { D, COLORES, etiqueta, diaDe } from './datos.js';
 import * as C from './cuentas.js';
 import { $, el, t, T, duracion, fecha, partes } from './util.js';
 import * as P from './puente.js';
@@ -27,7 +27,7 @@ export function ver(volverAHoy) {
   $('lista').replaceChildren(...(vista === 'dia' ? r.lista : []).map(s => el('li', {}, el('button', { type: 'button', onclick: () => H.sesion(s, refrescar) }, el('time', { textContent: fecha(new Date(s.inicio - s.zona * 60000), { timeStyle: 'short' }) }), punto(s.etiqueta), el('span', { textContent: nombre(s.etiqueta) }), el('em', { textContent: duracion(s.dur) })))));
   $('agregar').hidden = vista !== 'dia'; $('compartirPeriodo').hidden = !hay || vista === 'dia'; $('exportar').hidden = !D.historial.size;
 }
-const refrescar = () => { cambiado(); ver(); };
+const refrescar = s => { cambiado(); if (s) dia = diaDe(s); ver(); }; // va al día de lo que se acaba de cargar o corregir
 export function montar(f) {
   cambiado = f; for (const [id, k] of [['agregar', 'agregar'], ['compartirPeriodo', 'compartir'], ['exportar', 'exportar']]) $(id).textContent = t(k);
   $('antes').onclick = () => { dia = C.vecino(vista, dia, -1, T.semanaEmpieza); ver(); }; $('despues').onclick = () => { dia = C.vecino(vista, dia, 1, T.semanaEmpieza); if (dia > hoy()) dia = hoy(); ver(); };
