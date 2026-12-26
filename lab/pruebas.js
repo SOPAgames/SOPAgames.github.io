@@ -1,0 +1,18 @@
+/* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
+   Nunca se reemplaza ni se borra una anterior. */
+const PRUEBAS = [
+  { id: 'personaje-2-tinta', corto: 'tinta', serie: 'personaje', nombre: 'Tinta y color', fecha: '26 de diciembre, 17:53', nota: 'Borde más negro, color aguado y cambios de pose por corte.' },
+  { id: 'personaje-1-lapiz', corto: 'lápiz', serie: 'personaje', nombre: 'Lápiz', fecha: '26 de diciembre, 17:39', nota: 'Trazo gris con grano, rayado y poses que se transforman.' },
+  { id: 'prueba', serie: 'pantalla', nombre: 'Primera pantalla', fecha: '26 de diciembre', nota: 'La prueba técnica con el bicho verde. No es del personaje.' }
+];
+/* En una prueba del personaje: "todas" vuelve a la lista, y a la derecha está la que sigue, con el mismo gesto y la misma vibración */
+function enlacesDePruebas(id, estado, dibujar) {
+  const serie = PRUEBAS.filter(p => p.serie === 'personaje'), otra = serie[(serie.findIndex(p => p.id === id) + 1) % serie.length];
+  const poner = (texto, etiqueta, lado, destino) => {
+    const a = document.createElement('a'); a.href = destino(); a.setAttribute('aria-label', etiqueta);
+    a.style.cssText = `position:fixed;top:env(safe-area-inset-top);${lado}:0;height:48px;z-index:2;touch-action:manipulation`;
+    a.addEventListener('click', () => { a.href = destino(); }); document.body.append(a); dibujar(a, texto); return a;
+  };
+  poner('todas', 'Todas las pruebas', 'left', () => '../');
+  if (otra && otra.id !== id) poner(otra.corto, 'Ver la versión ' + otra.nombre, 'right', () => '../' + otra.id + '/?' + new URLSearchParams(estado()));
+}
