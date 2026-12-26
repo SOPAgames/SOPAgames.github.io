@@ -1,0 +1,37 @@
+// "Tu tiempo": día, semana y mes, con el reparto por etiqueta y las sesiones del día.
+import { D, COLORES, etiqueta, diaDe } from './datos.js';
+import * as C from './cuentas.js';
+import { $, el, t, T, duracion, fecha, partes } from './util.js';
+import * as P from './puente.js';
+import * as H from './hojas.js';
+
+let vista = 'dia', dia = null, cambiado = null;
+const hoy = () => C.hoy(P.ahora()), dias = () => C.periodo(vista, dia, T.semanaEmpieza);
+const nombre = id => etiqueta(id)?.nombre ?? '';
+function titulo(p) {
+  if (vista === 'dia') return dia === hoy() ? t('hoy') : dia === C.mover(hoy(), -1) ? t('ayer') : fecha(dia, { weekday: 'long', day: 'numeric', month: 'long' });
+  return vista === 'semana' ? partes(p[0], p.at(-1), { day: 'numeric', month: 'short' }) : fecha(dia, { month: 'long', year: 'numeric' });
+}
+const punto = id => { const i = el('i', { className: 'punto' }); i.style.background = COLORES[etiqueta(id)?.color ?? 0]; return i; };
+const alto = ms => { const h = ms / 3600000; return [.25, .5, 1, 2, 3, 4, 6, 8, 12, 16, 24].find(x => x >= h) * 3600000 || ms; };
+export function ver(volverAHoy) {
+  if (volverAHoy || !dia) dia = hoy(); const p = dias(), r = C.sumar(D.historial.values(), p), hay = r.total > 0;
+  $('vistas').replaceChildren(...['dia', 'semana', 'mes'].map(k => el('button', { type: 'button', textContent: t(k), 'aria-pressed': k === vista, onclick: () => { vista = k; ver(); } })));
+  $('cual').textContent = titulo(p); $('despues').disabled = p.at(-1) >= hoy(); $('antes').setAttribute('aria-label', t('anterior')); $('despues').setAttribute('aria-label', t('siguiente'));
+  $('total').textContent = hay ? duracion(r.total) : t('vacio'); $('total').classList.toggle('vacio', !hay);
+  const tope = alto(Math.max(...r.porDia.values()));
+  $('barras').replaceChildren(...(vista === 'dia' || !hay ? [] : [el('div', { className: 'tope', 'aria-hidden': 'true' }, el('span', { textContent: duracion(tope) })), ...p.map((d, i) => { // tocar un día lo abre
+    const n = r.porDia.get(d), b = el('b'); b.style.height = n / tope * 100 + '%'; const rotulo = vista === 'semana' ? fecha(d, { weekday: 'narrow' }) : i % 7 === 0 ? String(i + 1) : ''; const texto = `${fecha(d, { weekday: 'short', day: 'numeric', month: 'short' })}: ${duracion(n)}`;
+    return el('button', { type: 'button', title: texto, 'aria-label': texto, disabled: d > hoy(), onclick: () => { vista = 'dia'; dia = d; ver(); } }, b, el('small', { textContent: rotulo })); })]));
+  $('reparto').replaceChildren(...(r.porEtiqueta.length > 1 || (hay && vista !== 'dia') ? r.porEtiqueta : []).map(([id, n]) => el('li', {}, punto(id), el('span', { textContent: nombre(id) }), el('em', { textContent: duracion(n) }))));
+  $('lista').replaceChildren(...(vista === 'dia' ? r.lista : []).map(s => el('li', {}, el('button', { type: 'button', onclick: () => H.sesion(s, refrescar) }, el('time', { textContent: fecha(new Date(s.inicio - s.zona * 60000), { timeStyle: 'short' }) }), punto(s.etiqueta), el('span', { textContent: nombre(s.etiqueta) }), el('em', { textContent: duracion(s.dur) })))));
+  $('agregar').hidden = vista !== 'dia'; $('compartirPeriodo').hidden = !hay || vista === 'dia'; $('exportar').hidden = !D.historial.size;
+}
+const refrescar = s => { cambiado(); if (s) dia = diaDe(s); ver(); }; // va al día de lo que se acaba de cargar o corregir
+export function montar(f) {
+  cambiado = f; for (const [id, k] of [['agregar', 'agregar'], ['compartirPeriodo', 'compartir'], ['exportar', 'exportar']]) $(id).textContent = t(k);
+  $('antes').onclick = () => { dia = C.vecino(vista, dia, -1, T.semanaEmpieza); ver(); }; $('despues').onclick = () => { dia = C.vecino(vista, dia, 1, T.semanaEmpieza); if (dia > hoy()) dia = hoy(); ver(); };
+  $('agregar').onclick = () => H.sesion(null, refrescar, dia);
+  $('compartirPeriodo').onclick = () => { const p = dias(), r = C.sumar(D.historial.values(), p); H.compartir({ tiempo: duracion(r.total), cuando: titulo(p), barras: [...r.porDia.values()], pose: 'contento' }); };
+  $('exportar').onclick = () => P.compartir(new File([C.csv(D.historial.values(), nombre, T.csv)], t('archivo') + '.csv', { type: 'text/csv' }));
+}
