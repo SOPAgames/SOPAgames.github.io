@@ -25,7 +25,7 @@ const GESTOS = {
   duerme(t) {
     const c = (t % 4.4) / 4.4, b = c < .42 ? smooth(0, .42, c) : 1 - smooth(.46, 1, c);
     return { sy: .74 + .04 * b, gordo: .02 - .015 * b, lean: -.045, tilt: .035 + .012 * b, fx: -7, fy: .475 + .008 * b, lidL: 1, lidR: 1, arc: 1,
-      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -30, aLy: 34, aLm: 16, aRx: 36, aRy: 30, aRm: 16, hoS: 62, hoX: 92, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, zz: 1, baja: 1 };
+      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -25, aLy: 34, aLm: 16, aRx: 27, aRy: 30, aRm: 16, hoS: 62, hoX: 99, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, zz: 1, baja: 1 };
   },
   despierta(t) { // se asoma, se estira con un bostezo y se queda cabeceando; el estirón vuelve cada tanto
     const q = t % 10.5, uno = t < 10.5, stir = uno ? pulse(q, .15, .5, .95, 1.15) : 0, ant = pulse(q, 1.0, 1.35, 1.45, 1.7), st = pulse(q, 1.5, 2.1, 3.35, 3.75), rel = pulse(q, 3.5, 3.75, 3.8, 4.3);
