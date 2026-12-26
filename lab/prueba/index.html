@@ -13,20 +13,19 @@
   }
   body.despierto { --cielo: #f3c98b; --suelo: #d99a63; }
   * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
   body {
     font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
     background: var(--cielo); color: var(--tinta); transition: background .35s;
     display: flex; flex-direction: column; min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
   }
-  .escena { flex: 1; position: relative; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  .escena { flex: 1 0 auto; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     padding-top: calc(16px + env(safe-area-inset-top)); }
   .escena::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 82px; background: var(--suelo); transition: background .35s; }
   .globo { position: relative; z-index: 1; width: fit-content; margin-bottom: 14px;
     background: var(--papel); padding: 10px 16px; border-radius: 16px; font-weight: 600; font-size: 16px; max-width: 84%; text-align: center; }
   .globo::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 16px; height: 16px; margin-left: -8px; background: inherit; border-radius: 3px; transform: rotate(45deg); }
-  #bicho { position: relative; z-index: 1; width: min(62vw, 260px); background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 46px; }
+  #bicho { position: relative; z-index: 1; width: max(110px, min(62vw, 260px, 32vh)); background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 46px; }
   #bicho svg { width: 100%; display: block; overflow: visible; }
   #bicho:focus-visible { outline: 3px solid var(--acento); outline-offset: 6px; border-radius: 40px; }
   #cuerpo { transform-origin: 100px 190px; animation: respirar 3.6s ease-in-out infinite; }
@@ -46,10 +45,10 @@
   input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 2px solid #ddd2bb; background: #fff; color: inherit; }
   input:focus { outline: none; border-color: var(--acento); }
   form button { font: inherit; font-weight: 700; color: #fff; background: var(--acento); border: 0; border-radius: 14px; padding: 0 18px; }
-  ul { list-style: none; padding: 0; max-height: 168px; overflow: auto; }
+  ul { list-style: none; padding: 0; }
   li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #e6dcc6; }
-  li span { flex: 1; }
-  li button { border: 0; background: none; font-size: 22px; color: var(--suave); width: 44px; height: 44px; margin: -10px -12px -10px 0; }
+  li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li button { border: 0; background: none; font-size: 22px; color: var(--suave); width: 44px; height: 44px; margin: -10px 0; }
   .datos { font-size: 12px; color: var(--suave); margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -81,7 +80,7 @@
   <p class="datos" id="datos"></p>
 </section>
 <script>
-  const VERSION = 2, CLAVE = 'lab-prueba';
+  const VERSION = 3, CLAVE = 'lab-prueba';
   // Los errores se muestran en pantalla: así se ven también sin consola.
   addEventListener('error', ev => { document.getElementById('datos').append(' · ERROR: ' + ev.message); });
   const $ = id => document.getElementById(id);
