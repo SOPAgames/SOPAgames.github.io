@@ -96,7 +96,7 @@ class Hoja {
     if (this.opaque) this.paintAll();
   }
   color(ph, ww) { // papel, con o sin blanco encima
-    const pt = (ph - 0.5) * 8, Pp = this.papel, Wh = this.blanco; let q = ww * (0.90 + 0.13 * ph); if (q > 1) q = 1; const z = (ph - 0.5) * 3;
+    const pt = (ph - 0.5) * 6.5, Pp = this.papel, Wh = this.blanco; let q = ww * (0.90 + 0.13 * ph); if (q > 1) q = 1; const z = (ph - 0.5) * 3;
     return [0, 1, 2].map(i => { const v = Pp[i] + pt * (i === 2 ? 1.1 : 1); return v + (Wh[i] + z - v) * q; });
   }
   reset() { this.x0 = this.W; this.y0 = this.H; this.x1 = 0; this.y1 = 0; }
@@ -216,7 +216,7 @@ class Hoja {
         let a = 0;
         if (e > 0.004) { const t = e > 7.9 ? 1 : TONO[(e * 128) | 0]; let q = (t * 1.5 - h) * 1.9; q = q < 0 ? 0 : q > 1 ? 1 : q; a = q * (0.36 + 0.62 * t); }
         if (!this.opaque) { data[o] = K[0]; data[o + 1] = K[1]; data[o + 2] = K[2]; data[o + 3] = a * 255; continue; }
-        const ph = gr[prow + (x & 511)], pt = (ph - 0.5) * 8;
+        const ph = gr[prow + (x & 511)], pt = (ph - 0.5) * 6.5;
         let R = Pp[0] + pt, Gn = Pp[1] + pt, Bl = Pp[2] + pt * 1.1;
         const ww = w[j]; if (ww > 0) { let q = ww * (0.90 + 0.13 * ph); if (q > 1) q = 1; const z = (ph - 0.5) * 3; R += (Wh[0] + z - R) * q; Gn += (Wh[1] + z - Gn) * q; Bl += (Wh[2] + z - Bl) * q; }
         const ec = c[j]; if (ec > 0.004) { const t = 1 - Math.exp(-ec); let q = (t * 1.35 - h) * 1.7; q = q < 0 ? 0 : q > 1 ? 1 : q; q *= 0.3 + 0.6 * t; R += (C[0] - R) * q; Gn += (C[1] - Gn) * q; Bl += (C[2] - Bl) * q; }

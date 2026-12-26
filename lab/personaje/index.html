@@ -12,7 +12,7 @@
   html, body { margin: 0; height: 100%; background: #ece2d0; overflow: hidden; overscroll-behavior: none; }
   #hoja { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 0 10px calc(14px + env(safe-area-inset-bottom)); touch-action: manipulation; }
-  button { flex: 1 1 0; max-width: 130px; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; opacity: .62; transition: opacity .2s; }
+  button { flex: 1 1 0; max-width: 130px; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; opacity: .74; transition: opacity .2s; }
   button[aria-pressed="true"], button:hover { opacity: 1; }
   button:focus-visible { outline: 2px solid #34302f; outline-offset: -4px; }
   button canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
@@ -28,8 +28,8 @@
   <button type="button" data-g="quejoso" aria-label="Se queja"></button>
   <button type="button" data-g="cuenta" aria-label="Cuenta"></button>
 </nav>
-<script src="lapiz.js?v=2"></script>
-<script src="personaje.js?v=2"></script>
+<script src="lapiz.js?v=3"></script>
+<script src="personaje.js?v=3"></script>
 <script>
 'use strict';
 // Prueba de estilo: no es la app. Todo el dibujo sale de lapiz.js y personaje.js, sin imágenes.
@@ -57,7 +57,7 @@ function rotulos() {
     const c = b.firstChild || b.appendChild(document.createElement('canvas')), k = c.getContext('2d');
     const s = new Lapiz.Hoja(r.width, r.height, escala, { opaque: false, imageData: imagen(k), grain: granos[escala] });
     const xh = Math.min(12, r.width / 7.2), W = Lapiz.anchoTexto(txt, xh), x = (r.width - W) / 2; c.width = s.W; c.height = s.H;
-    Lapiz.escribir(s, txt, x, 32, xh, { w: on ? 2.1 : 1.8, p: on ? 1.9 : 1.5 });
+    Lapiz.escribir(s, txt, x, 32, xh, { w: on ? 2.2 : 2, p: on ? 2 : 1.7 });
     if (on) for (const [d, p, sd] of [[0, 1.3, 5], [2.2, .6, 9]]) s.trazo(Lapiz.curve([[x - 3 + d, 45 + d], [x + W * .5, 43.5 + d], [x + W + 2 - d * 2, 44.5 + d]], false, 3), { w: 2.6, p, seed: sd, wob: .9, tin: 6, tout: 14 });
     s.revelar(); k.putImageData(s.img, 0, 0);
   }

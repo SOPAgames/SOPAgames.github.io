@@ -327,7 +327,7 @@ function sueno(hoja, P, M, T, k, t, esc) {
 
 function escena(w, h, reservaAbajo) {
   const util = h - reservaAbajo, k = Math.min(w * .70 / 296, (util - 24) / 540), k2 = clamp(k, .3, 1.5);
-  const base = Math.round(util - 74 * k2 - 8), nubeRy = 64 * k2;
+  const base = Math.round(util - 74 * k2 - 8 - Math.max(0, util - 24 - 540 * k2) * .42), nubeRy = 64 * k2;
   return { w, h, cx: w / 2, base, k: k2, xh: 15.5 * k2, fraseY: base + 62 * k2, nube: { x: w / 2 - 4 * k2, y: base - 296 * k2 * .84 - 60 * k2 - nubeRy, rx: 140 * k2, ry: nubeRy },
     frase: { quejoso: 'Cinco minutos más...', cuenta: 'Soñé que era una nube.' } };
 }
