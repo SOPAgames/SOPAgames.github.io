@@ -1,9 +1,10 @@
 import es from '../textos/es.js';
 import en from '../textos/en.js';
-import { idioma } from './puente.js';
-export const T = idioma().toLowerCase().startsWith('es') ? es : en;
+import { idioma, largo } from './puente.js';
+const IDIOMAS = [en, es]; // sumar uno: textos/xx.js, textos/personaje-xx.csv y acá. El primero es para los que no están
+export const T = IDIOMAS.find(x => idioma().toLowerCase().startsWith(x.codigo)) || en;
 const LOCAL = idioma().toLowerCase().startsWith(T.codigo) ? idioma() : T.codigo;
-export const t = (k, v) => T[k].replace(/\{(\w+)\}/g, (_, x) => v[x]);
+export const t = (k, v) => { const x = T[k].replace(/\{(\w+)\}/g, (_, x) => v[x]); return largo ? x + ' ' + x.slice(0, Math.max(3, x.length * .45)) : x; };
 export const $ = id => document.getElementById(id);
 export function el(tag, props = {}, ...hijos) {
   const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k.startsWith('aria') || k === 'role') e.setAttribute(k, v); else if (v !== undefined) e[k] = v;

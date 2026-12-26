@@ -31,8 +31,8 @@ export function tiempo(cambio, nuevo) { // el reloj que se está mirando, que se
     pomodoro: () => el('div', { className: 'grupo' },
       fila(t('trabajo'), lista([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 52, 55, 60, 75, 90, 120], a.pomo.trabajo, min, n => pomo({ trabajo: n }))),
       fila(t('corto'), lista([1, 2, 3, 5, 8, 10, 15, 17, 20, 30], a.pomo.corto, min, n => pomo({ corto: n }))),
-      fila(t('largo'), lista([10, 15, 20, 25, 30, 45, 60], a.pomo.largo, min, n => pomo({ largo: n }))),
-      fila(t('cada'), lista([2, 3, 4, 5, 6, 8], a.pomo.cada, n => t('cadaN', { n }), n => pomo({ cada: n })))),
+      nuevo ? null : fila(t('largo'), lista([10, 15, 20, 25, 30, 45, 60], a.pomo.largo, min, n => pomo({ largo: n }))),
+      nuevo ? null : fila(t('cada'), lista([2, 3, 4, 5, 6, 8], a.pomo.cada, n => t('cadaN', { n }), n => pomo({ cada: n })))),
     cuenta: () => el('div', { className: 'grilla' }, ...[5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 150, 180].map(n => el('button', { type: 'button', textContent: duracion(n * 60000), 'aria-pressed': n === a.cuenta, onclick: () => { if (varios) poner({ cuenta: n }); else { dejar({ cuenta: n }); cerrar(); } } }))),
     libre: () => el('p', { textContent: t('libreDice') })
   }[a.modo]();

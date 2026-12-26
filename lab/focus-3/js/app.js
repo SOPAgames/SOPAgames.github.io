@@ -53,7 +53,7 @@ function ver() {
   $('sonido').classList.toggle('suena', !!a.sonido); $('sonido').setAttribute('aria-label', `${t('sonido')}: ${t(a.sonido || 'silencio')}`);
   const [uno, f1, calmo, dos, f2] = s ? s.estado === 'pausa' ? [t('seguir'), seguir, 0, t('terminar'), terminar] : descansando ? [t('saltar'), terminar, 1] : [t('pausar'), pausar, 1]
     : hecha ? c.descansa ? [t('descansar', { n: r.pomo[M.tramoDeDescanso(ciclo, r.pomo)] }), () => arrancar(M.tramoDeDescanso(ciclo, r.pomo)), 0, t('saltar'), listo] : [t('listo'), listo, 0] : [t(en ? 'cambiar' : 'empezar'), () => arrancar(), 0];
-  poner('principal', uno); $('principal').onclick = f1; $('principal').classList.toggle('calmo', !!calmo); poner('segunda', dos || ''); $('segunda').onclick = f2 || null; puntos(!dos, !en);
+  poner('principal', uno); $('principal').onclick = f1; $('principal').classList.toggle('calmo', !!calmo); poner('segunda', dos || ''); $('segunda').onclick = f2 || null; puntos(!dos, suelto && !en);
   A.mostrar(pose ? pose : en ? en.estado === 'pausa' ? 'pausa' : en.tramo !== 'trabajo' ? 'calma' : 'duerme' : hecha ? 'contento' : 'calma', true);
   if (!H.probando.si) S.fondo(concentrado() ? a.sonido : null);
   const f = M.finPrevisto(en || {}); P.cancelarAviso(); if (f) P.programarAviso({ fecha: f, titulo: t('app'), texto: t(en.tramo !== 'trabajo' ? 'finDescanso' : 'listo') }); P.relojBloqueado(en);

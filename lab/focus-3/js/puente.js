@@ -6,6 +6,7 @@ export const detalles = pide.has('detalles'); // para verlos seguido: uno cada d
 const PRE = rapido ? 'fprapido:' : 'fp:';
 export const ahora = () => Date.now();
 export const idioma = () => pide.get('idioma') || (navigator.languages?.[0] || navigator.language || 'en');
+export const largo = pide.has('largo'); // para probar: textos 45% más largos, como en alemán
 export const temaPedido = () => pide.get('tema');
 
 // Datos. Son asíncronos porque en el teléfono van a serlo.
