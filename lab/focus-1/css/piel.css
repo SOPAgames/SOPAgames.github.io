@@ -6,7 +6,7 @@ body { background: var(--papel); color: var(--tinta); font-family: ui-rounded, "
 #globo { font-size: 1.12rem; }
 .escenario canvas { -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000), linear-gradient(#0000, #000 5% 96%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
 #aviso { color: var(--suave); }
-#tiempo { font-size: clamp(3.4rem, 23vw, 6.6rem); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; border-radius: 20px; color: var(--tinta); opacity: 1; } #tiempo.largo { font-size: clamp(2.8rem, 18vw, 5.2rem); }
+#tiempo { font-size: var(--n); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; border-radius: 20px; color: var(--tinta); opacity: 1; } #tiempo.largo { font-size: calc(var(--n) * .78); }
 #puntos i { background: var(--raya); } #puntos i.va { background: var(--tinta); }
 .pastilla { background: var(--tarjeta); border: 1.5px solid var(--raya); border-radius: 22px; } .pastilla.suena { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .boton { background: var(--tinta); color: var(--papel); border-radius: 29px; font-size: 1.18rem; font-weight: 600; } .boton.calmo { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }

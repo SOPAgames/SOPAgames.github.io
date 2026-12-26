@@ -9,12 +9,13 @@ Object.assign(Personaje.GESTOS, {
   medio: t => ({ ...Personaje.GESTOS.despierta(4.9), sy: .96 + .01 * Math.sin(t * 1.6) })
 });
 const POSES = { calma: ['calma', 1.2, 5], duerme: ['duerme', 1.8, 6], pausa: ['medio', 0, 3], queja: ['quejoso', 5.3, 7], sueno: ['cuenta', 1.5, 9], contento: ['contento', 1.5, 6] }; // gesto, momento quieto y cuántos segundos se mueve
+const DE_GOLPE = { sueno: 1, queja: 1 }; // la nube y el antifaz no se pueden transformar en nada: van por corte
 const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const actor = new Personaje.Actor(), granos = {};
 let cv, cx, hoja, w = 0, h = 0, pose = null, t = 0, t0 = 0, antes = 0, reloj = 0, vuelta = 0, papel = [246, 241, 230], tope = 3;
 
 export function escenaPara(w, h, conNube) {
-  const k = conNube ? Math.min((w - 12) / 350, (h - 20) / 462) : Math.min((w - 12) / 392, (h - 24) / 350), base = Math.round(h - 20 * Math.max(.6, k));
+  const k = conNube ? Math.min((w - 12) / 350, (h - 20) / 462) : Math.min((w - 12) / 430, (h - 24) / 350), base = Math.round(h - 20 * Math.max(.6, k));
   return { w, h, cx: w / 2, base, k, nube: { x: w / 2 - 4 * k, y: base - 296 * k * .84 - 60 * k - 64 * k, rx: 140 * k, ry: 64 * k } };
 }
 const hojaNueva = (w, h, s, papel) => new Lapiz.Hoja(w, h, s, { papel, grain: granos[s] ||= Lapiz.makeGrain(Lapiz.G, s), imageData: (a, b) => new ImageData(a, b) });
@@ -34,7 +35,7 @@ function pintar() {
 }
 export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si no, cambia por corte
   if (p === pose) return; const antesP = pose; pose = p; const [g, q] = POSES[p];
-  if (menosMovimiento.matches || !antesP) { actor.gesto(g, t - q); actor.asentar(t); } else if (seguido) actor.gesto(g, t); else actor.corte(g, t);
+  if (menosMovimiento.matches || !antesP) { actor.gesto(g, t - q); actor.asentar(t); } else if (seguido && !DE_GOLPE[p] && !DE_GOLPE[antesP]) actor.gesto(g, t); else actor.corte(g, t);
   mover();
 }
 export function mover() { t0 = performance.now(); antes = t0; clearTimeout(reloj); if (hoja && pose && !document.hidden) cuadro(); }

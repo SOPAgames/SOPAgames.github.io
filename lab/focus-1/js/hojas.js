@@ -22,7 +22,7 @@ const min = n => t('min', { n }), cada5 = (a, b) => Array.from({ length: (b - a)
 const punto = e => { const i = el('i', { className: 'punto' }); i.style.background = COLORES[e?.color ?? 0]; return i; };
 
 export function tiempo(cambio) {
-  const a = D.ajustes, poner = c => { guardarAjustes(c); cambio(); tiempo(cambio); }, pomo = c => poner({ pomo: { ...a.pomo, ...c } });
+  const a = D.ajustes, poner = c => { guardarAjustes(c); cambio(); tiempo(cambio); hoja.querySelector('[aria-pressed=true]').focus(); }, pomo = c => poner({ pomo: { ...a.pomo, ...c } });
   const cuerpo = {
     pomodoro: () => el('div', { className: 'grupo' },
       fila(t('trabajo'), lista([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 52, 55, 60, 75, 90, 120], a.pomo.trabajo, min, n => pomo({ trabajo: n }))),

@@ -4,7 +4,7 @@ export default {
   app: 'Focus Pomodoro', reloj: 'Timer', registro: 'Your time',
   empezar: 'Start', pausar: 'Pause', seguir: 'Resume', terminar: 'Finish', listo: 'Done',
   descansar: 'Take {n} min off', saltar: 'Skip break', descanso: 'Break', enPausa: 'Paused',
-  hecho: 'Done: {t}', cortada: 'Saved: {t}', finDescanso: 'Break is over', nada: 'Under a minute, so it wasn’t saved',
+  hecho: 'Well done', cortada: 'Saved', finDescanso: 'Break is over', nada: 'Under a minute, so it wasn’t saved',
   pomodoro: 'Pomodoro', cuenta: 'Countdown', libre: 'Open', tiempo: 'Time', vuelta: '{n} of {m} pomodoros',
   trabajo: 'Focus', corto: 'Break', largo: 'Long break', cada: 'Long break every', min: '{n} min', hmin: '{h} h {n} min', h: '{h} h', cadaN: '{n} pomodoros',
   libreDice: 'Counts up until you stop it.',

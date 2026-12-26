@@ -14,7 +14,7 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
 #aviso { min-height: 1.35em; margin-top: 4px; text-align: center; }
-#tiempo { display: block; min-height: 1em; padding: 2px 12px; line-height: 1.05; white-space: nowrap; }
+#tiempo { --n: clamp(3.4rem, 23vw, 6.6rem); height: calc(var(--n) * 1.1); padding: 0 12px; line-height: 1; white-space: nowrap; }
 #puntos { display: flex; gap: 8px; height: 8px; margin: 8px 0 0; } #puntos i { width: 8px; height: 8px; border-radius: 50%; }
 .pastillas { display: flex; justify-content: center; gap: 8px; margin: 18px 0 auto; padding-bottom: 18px; max-width: 100%; }
 .pastilla { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; } .pastilla span { overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }

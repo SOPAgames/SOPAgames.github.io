@@ -39,7 +39,7 @@ function ver() {
   const a = D.ajustes, s = ses(), c = D.curso.cierre, hecha = c?.tipo === 'trabajo' ? D.historial.get(c.id) : null, ahora = P.ahora(), ciclo = M.cicloVigente(D.curso.ciclo, ahora);
   const corriendo = s?.estado === 'corriendo', descansando = s && s.tramo !== 'trabajo', suelto = !s && !hecha; // suelto: listo para arrancar
   poner('globo', frase || '');
-  poner('aviso', s ? s.estado === 'pausa' ? t('enPausa') : descansando ? t('descanso') : '' : hecha ? t(c.cortada ? 'cortada' : 'hecho', { t: duracion(hecha.dur) }) : c ? t('finDescanso') : '');
+  poner('aviso', s ? s.estado === 'pausa' ? t('enPausa') : descansando ? t('descanso') : '' : hecha ? t(c.cortada ? 'cortada' : 'hecho') : c ? t('finDescanso') : '');
   hora();
   $('tiempo').disabled = !suelto; $('puntos').style.visibility = a.modo === 'pomodoro' || s?.modo === 'pomodoro' ? '' : 'hidden';
   const enVuelta = ciclo.hechos ? ciclo.hechos % a.pomo.cada || (suelto || (s && !descansando) ? 0 : a.pomo.cada) : 0;
