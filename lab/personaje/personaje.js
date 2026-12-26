@@ -76,6 +76,20 @@ class Actor {
 }
 
 // ---------- dibujo ----------
+// Cada versión del dibujo es otra pasada de la mano: la forma misma cambia un poco, y con ella el blanco y el rayado
+let VERSION = 0, VIDA = 1;
+function vivo(pts, seed, amp, largo) {
+  const sd = seed * 61 + VERSION * 1319, W = largo || 62; let d = 0;
+  const cierra = Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 1, n = pts.length, out = [];
+  let tot = 0; for (let i = 1; i < n; i++) tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const ox = noise(1.5, sd + 7) * amp * .45, oy = noise(2.5, sd + 8) * amp * .45;
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; if (i) d += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    let q = noise(d / W, sd) + .2 * noise(d / (W * .5), sd + 1); if (cierra) { const f = d / tot, q2 = noise((d - tot) / W, sd) + .2 * noise((d - tot) / (W * .5), sd + 1); q = lerp(q, q2, smooth(.8, 1, f)); }
+    q *= amp * VIDA; out.push([pts[i][0] - (b[1] - a[1]) / l * q + ox * VIDA, pts[i][1] + (b[0] - a[0]) / l * q + oy * VIDA]);
+  }
+  return out;
+}
 function corte(pts, a, b) { const n = pts.length - 1; return pts.slice(Math.round(a * n), Math.round(b * n) + 1); }
 function ovalo(cx, cy, rx, ry, n, rot) { const o = [], c = Math.cos(rot || 0), s = Math.sin(rot || 0); n = n || 20; for (let i = 0; i < n; i++) { const a = i / n * TAU, x = Math.cos(a) * rx, y = Math.sin(a) * ry; o.push([cx + x * c - y * s, cy + x * s + y * c]); } return o; }
 
@@ -93,6 +107,7 @@ function brazo(S, M, H, r0, r1) { // hombro, codo, mano: devuelve el contorno en
 
 /* escena: {w,h,cx,base,k, texto:{s,y,xh}} en px de pantalla */
 function dibujar(hoja, P, esc, t, gesto, tg) {
+  VERSION = hoja.variant; VIDA = hoja.vida === undefined ? 1 : hoja.vida;
   const k = esc.k * P.zoom, cx = esc.cx, base = esc.base, lw = Math.max(.72, Math.min(1.15, esc.k)) * lerp(1, P.zoom, .4);
   const anc = 1 / Math.pow(P.sy, .8);
   const M = (x, h) => { // cuerpo -> pantalla, con peso: abajo se desparrama, arriba acompaña
@@ -103,7 +118,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   };
   const T = (pts, o) => hoja.trazo(pts, Object.assign({}, o, { w: (o.w || 3) * lw }));
   const luz = (f) => (tt, nx, ny) => 1 + f * clamp(nx * .62 + ny * .78, -1, 1); // más peso abajo a la derecha
-  const cu = curve(CUERPO.map(p => M(p[0], p[1])), false, 3), nC = cu.length;
+  const cu = vivo(curve(CUERPO.map(p => M(p[0], p[1])), false, 3), 11, 2.8 * lw), nC = cu.length;
 
   // sombra en el piso
   const semi = Math.abs(M(148, 40)[0] - M(-148, 40)[0]) / 2, mid = (M(148, 40)[0] + M(-148, 40)[0]) / 2, soft = 1 - clamp(P.hop / 60, 0, .6);
@@ -115,7 +130,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   // pies
   if (P.pies > .05) for (const s of [-1, 1]) {
     const lift = s > 0 ? P.pie * 9 : 0, c = M(s * 58, 6), rx = 31 * k, ry = 13 * k * P.pies, rot = s > 0 ? -P.pie * .22 : 0;
-    const f = ovalo(c[0] + s * 2 * k, c[1] + 3 * k - lift * k * .6, rx, ry, 18, rot); hoja.relleno(curve(f, true, 3), { tapa: 1, white: 1 });
+    c[0] += noise(3.5, VERSION * 77 + s) * 1.6 * VIDA; const f = ovalo(c[0] + s * 2 * k, c[1] + 3 * k - lift * k * .6, rx, ry, 18, rot); hoja.relleno(curve(f, true, 3), { tapa: 1, white: 1 });
     const arc = []; for (let i = 0; i <= 10; i++) { const a = Math.PI * (1.06 - 1.12 * i / 10); const X = Math.cos(a) * rx, Y = Math.sin(a) * ry; arc.push([c[0] + s * 2 * k + X * Math.cos(rot) - Y * Math.sin(rot), c[1] + 3 * k - lift * k * .6 + X * Math.sin(rot) + Y * Math.cos(rot)]); }
     T(curve(arc, false, 2), { w: 3.1, p: 1.15 * Math.min(1, P.pies), seed: 60 + s, wob: .6, tin: 6, tout: 8 });
   }
@@ -164,7 +179,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   };
   const orden = [[-1, P.aLx, P.aLy, P.aLm], [1, P.aRx, P.aRy, P.aRm]];
   for (const [s, hx, hh, m] of orden) {
-    const b = yo(s, hx, hh, m), u = b.u;
+    const b = yo(s, hx, hh, m), u = vivo(b.u, 21 + s, 1.9 * lw, 46);
     hoja.relleno(u, { tapa: 1, white: 1 });
     // rayado de la sombra del brazo
     const nU = u.length, m1 = u[Math.round(nU * .3)], m2 = u[Math.round(nU * .7)], lado = m1[0] * .5 + m1[1] > m2[0] * .5 + m2[1]; // qué borde mira al piso
@@ -194,7 +209,7 @@ function mechon(hoja, P, M, T, k) {
   // forma en reposo: un copete batido, dos lóbulos y la punta; "D" lo vuelca para la izquierda
   const F = [[-27, -7], [-34, 9], [-40, 27], [-26, 42], [-5, 40], [5, 27], [17, 35], [33, 30], [37, 15], [27, 1], [22, -8]];
   const R = p => { const h = Math.max(0, p[1]) / 42, an = a0 * h - D * 1.05 * h, x = p[0] * S * (1 + .1 * D * h), y = p[1] * S * (1 - .30 * Math.max(0, D)); const c = Math.cos(an), s = Math.sin(an); return [O[0] + (x * c + y * s) * k, O[1] - (-x * s + y * c) * k]; };
-  const c = curve(F.map(R), false, 2);
+  const c = vivo(curve(F.map(R), false, 2), 31, 1.7 * Math.min(1, k), 34);
   hoja.relleno(c, { tapa: 1, white: 1 });
   for (let i = 0; i < 6; i++) { const f = i / 5; T(curve([R([lerp(34, 24, f), lerp(24, 0, f)]), R([lerp(27, 16, f), lerp(19, -3, f)]), R([lerp(20, 10, f), lerp(17, -5, f)])], false, 2), { w: 2, p: .3, wob: .4, tin: 3, tout: 8, seed: 80 + i }); }
   for (let i = 0; i < 5; i++) { const f = i / 4; T(curve([R([lerp(3, -2, f), lerp(28, 8, f)]), R([lerp(-6, -10, f), lerp(23, 4, f)]), R([lerp(-14, -17, f), lerp(21, 3, f)])], false, 2), { w: 2, p: .26, wob: .4, tin: 3, tout: 8, seed: 88 + i }); }
@@ -242,8 +257,8 @@ function cara(hoja, P, M, T, k, lw) {
 
 function ojo(hoja, P, M, T, k, s, H, sep, per) {
   let lid = clamp(s < 0 ? P.lidL : P.lidR, 0, 1); if (P.seco) lid = lid > .42 ? 1 : 0;
-  const c = M(s * sep + per + s * -.04 * per, H), rx = 15.5 * k * P.eye, ry = 22 * k * P.eye;
-  c[0] += P.lx * 3.4 * k; c[1] += P.ly * 4 * k;
+  const c = M(s * sep + per + s * -.04 * per, H), rx = 15.5 * k * P.eye * (1 + .05 * VIDA * noise(6.5, VERSION * 53 + s)), ry = 22 * k * P.eye * (1 + .05 * VIDA * noise(7.5, VERSION * 53 + s));
+  c[0] += P.lx * 3.4 * k + noise(4.5, VERSION * 53 + s) * 1.1 * VIDA; c[1] += P.ly * 4 * k + noise(5.5, VERSION * 53 + s) * 1.1 * VIDA;
   if (lid > .86) { // cerrado: una curva con peso
     const a = P.arc, W = rx * 1.36, y0 = c[1] + (a > 0 ? ry * .16 : ry * .12), pts = [];
     for (let i = 0; i <= 6; i++) { const x = i / 3 - 1; pts.push([c[0] + x * W, y0 + a * (.62 - x * x) * ry * .5]); }
@@ -297,7 +312,7 @@ function nube(cx, cy, rx, ry, n, bulto, fase) { // lóbulos sobre una elipse
   for (let i = 0; i < n; i++) {
     const a = (i + fase) / n * TAU, b = (i + 1 + fase) / n * TAU, p = [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry], q = [cx + Math.cos(b) * rx, cy + Math.sin(b) * ry], m = (a + b) / 2, amp = bulto * (1 + .3 * noise(i * 1.9 + fase, 4));
     const N = [Math.cos(m), Math.sin(m) * 1.0], s = []; for (let j = 0; j <= 6; j++) { const u = j / 6, z = Math.sin(u * Math.PI); s.push([lerp(p[0], q[0], u) + N[0] * amp * Math.pow(z, .72) + (u - .5) * (q[0] - p[0]) * .22 * z, lerp(p[1], q[1], u) + N[1] * amp * Math.pow(z, .72) + (u - .5) * (q[1] - p[1]) * .22 * z]); }
-    arcs.push(curve(s, false, 2));
+    arcs.push(vivo(curve(s, false, 2), 41 + i, .9, 30));
   }
   return arcs;
 }
@@ -325,9 +340,9 @@ function sueno(hoja, P, M, T, k, t, esc) {
   T(curve([[nx - 6 * z, ny - 3 * z], [nx, ny + 1.5 * z], [nx + 6 * z, ny - 3 * z]], false, 1.5), { w: 2.5, p: 1.35, wob: .15, tin: 2, tout: 2, seed: 688 });
 }
 
-function escena(w, h, reservaAbajo) {
-  const util = h - reservaAbajo, k = Math.min(w * .70 / 296, (util - 24) / 540), k2 = clamp(k, .3, 1.5);
-  const base = Math.round(util - 74 * k2 - 8 - Math.max(0, util - 24 - 540 * k2) * .42), nubeRy = 64 * k2;
+function escena(w, h, reservaAbajo, arriba) {
+  arriba = arriba || 0; const util = h - reservaAbajo, k = Math.min(w * .70 / 296, (util - arriba - 24) / 540), k2 = clamp(k, .3, 1.5);
+  const base = Math.round(util - 74 * k2 - 8 - Math.max(0, util - arriba - 24 - 540 * k2) * .42), nubeRy = 64 * k2;
   return { w, h, cx: w / 2, base, k: k2, xh: 15.5 * k2, fraseY: base + 62 * k2, nube: { x: w / 2 - 4 * k2, y: base - 296 * k2 * .84 - 60 * k2 - nubeRy, rx: 140 * k2, ry: nubeRy },
     frase: { quejoso: 'Cinco minutos más...', cuenta: 'Soñé que era una nube.' } };
 }

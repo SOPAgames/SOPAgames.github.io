@@ -84,7 +84,7 @@ class Hoja {
     this.papel = opt.papel || [236, 226, 208];
     this.grafito = opt.grafito || [52, 47, 50];
     this.coral = [226, 116, 96]; this.azul = [92, 128, 178]; this.blanco = [255, 253, 247];
-    this.variant = 0; this.amp = 1.18;
+    this.variant = 0; this.amp = 1.9;
     this.px = new Uint32Array(this.img.data.buffer, this.img.data.byteOffset, N);
     if (this.opaque) { // papel y blanco ya resueltos, para no recalcular lo que no tiene lápiz
       this.t0 = new Uint32Array(G * G); this.t1 = new Uint32Array(G * G);
