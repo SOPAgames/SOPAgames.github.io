@@ -2,6 +2,7 @@
 // Lo que un navegador no puede hacer está igual, vacío, para que el resto del código ya lo llame.
 const pide = new URLSearchParams(location.search);
 export const rapido = pide.has('rapido'); // para probar: un minuto pasa en un segundo, con datos aparte
+export const detalles = pide.has('detalles'); // para verlos seguido: uno cada dos segundos
 const PRE = rapido ? 'fprapido:' : 'fp:';
 export const ahora = () => Date.now();
 export const idioma = () => pide.get('idioma') || (navigator.languages?.[0] || navigator.language || 'en');

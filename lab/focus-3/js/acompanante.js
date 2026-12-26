@@ -13,13 +13,14 @@ const RESPIRA = { calma: 1, duerme: 1, pausa: 1 }; // movimientos chicos y lento
 const DE_GOLPE = { sueno: 1, queja: 1 }; // la nube y el antifaz no se pueden transformar en nada: van por corte
 const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const actor = new Personaje.Actor(), granos = {};
-let cv, cx, ojo, hoja, w = 0, h = 0, pose = null, t = 0, t0 = 0, antes = 0, reloj = 0, vuelta = 0, papel = [246, 241, 230], tope = 3;
+let cv, cx, ojo, hoja, w = 0, h = 0, pose = null, t = 0, cambio = 0, antes = 0, reloj = 0, turno = 0, trazo = 0, desde = 0, papel = [246, 241, 230], tope = 3;
 
 export function escenaPara(w, h, conNube) {
   const k = conNube ? Math.min((w - 12) / 350, (h - 20) / 462) : Math.min((w - 12) / 430, (h - 24) / 350), base = Math.round(h - 20 * Math.max(.6, k));
   return { w, h, cx: w / 2, base, k, nube: { x: w / 2 - 4 * k, y: base - 296 * k * .84 - 60 * k - 64 * k, rx: 140 * k, ry: 64 * k } };
 }
-const hojaNueva = (w, h, s, papel) => new Lapiz.Hoja(w, h, s, { papel, grain: granos[s] ||= Lapiz.makeGrain(Lapiz.G, s), imageData: (a, b) => new ImageData(a, b) });
+export const granoDe = s => granos[s] ||= Lapiz.makeGrain(Lapiz.G, s);
+const hojaNueva = (w, h, s, papel) => new Lapiz.Hoja(w, h, s, { papel, grain: granoDe(s), imageData: (a, b) => new ImageData(a, b) });
 // Papel oscuro: el contorno y las zetas se pierden, porque la tinta es negra. Se resuelve cuando se elija el estilo.
 export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); ojo = new ResizeObserver(medir); ojo.observe(cv.parentElement); }
 export function mudar(lugar) { if (cv.parentElement !== lugar) { ojo.disconnect(); lugar.append(cv); ojo.observe(lugar); medir(); } mover(); } // es uno solo: va a la pantalla que se esté mirando
@@ -36,7 +37,7 @@ function medir() {
   if (pose) { pintar(); cx.putImageData(hoja.img, 0, 0); }
 }
 function pintar() {
-  const g = POSES[pose][0]; hoja.variant = [0, 3, 1, 4, 2, 5][vuelta % 6];
+  const g = POSES[pose][0], ya = performance.now(); if (ya - desde > 140) { desde = ya; cv.trazo = ++trazo; } hoja.variant = [0, 3, 1, 4, 2, 5][trazo % 6]; // el trazo cambia 6 veces por segundo, se dibuje lo que se dibuje: atado a los dibujos, después de cada toque temblaba acelerado
   Personaje.dibujar(hoja, actor.p, escenaPara(w, h, g === 'cuenta'), t, g, 99);
   if (papel[0] < 128) { const b = hoja.w; for (let i = 0; i < b.length; i++) if (b[i]) b[i] = b[i] > .7 ? 1.2 : b[i] * 1.2; } // sobre oscuro, el blanco tiene que tapar del todo o se ve sucio
   const d = hoja.revelar(); if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
@@ -44,17 +45,17 @@ function pintar() {
 export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si no, cambia por corte
   if (p === pose) return; const antesP = pose; pose = p; const [g, q] = POSES[p];
   if (menosMovimiento.matches || !antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && !DE_GOLPE[p] && !DE_GOLPE[antesP]) actor.gesto(g, t); else actor.corte(g, t);
-  mover();
+  cambio = performance.now(); mover();
 }
-export function mover() { t0 = performance.now(); if (!antes || t0 - antes > 1000) antes = t0; clearTimeout(reloj); if (hoja && pose && seVe()) cuadro(); }
+export function mover() { const yo = ++turno, ya = performance.now(); if (ya - antes > 1000) antes = ya; clearTimeout(reloj); if (hoja && pose && seVe()) cuadro(yo); } // el turno deja un solo bucle vivo: sin él, un toque a destiempo sumaba otro
 const seVe = () => !document.hidden && cv.offsetParent !== null;
-export function quieto() { clearTimeout(reloj); }
-function cuadro() { // no se congela nunca mientras se ve. La batería se cuida con pocos dibujos por segundo, menos todavía dormido, que es cuando corre el reloj
-  const ya = performance.now(), dt = Math.min(.14, (ya - antes) / 1000); antes = ya; vuelta++;
+export function quieto() { turno++; clearTimeout(reloj); }
+function cuadro(yo) { // no se congela nunca mientras se ve. La batería se cuida con pocos dibujos por segundo
+  if (yo !== turno) return; const ya = performance.now(), dt = Math.min(.4, (ya - antes) / 1000); antes = ya;
   if (!menosMovimiento.matches) { t += dt; actor.avanzar(dt, t); } else if (RESPIRA[pose]) { t += dt; actor.asentar(t); } pintar();
   const costo = performance.now() - ya; if (costo > 90 && tope > 2) { tope = 2; w = 0; medir(); }
-  if (!seVe()) return; const porSegundo = ya - t0 < 1200 && !menosMovimiento.matches ? 16 : pose === 'duerme' ? 6 : 8;
-  reloj = setTimeout(() => requestAnimationFrame(cuadro), Math.max(10, 1000 / porSegundo - costo, ya - t0 < 1200 ? 0 : costo * 1.5)); // en un teléfono lento descansa más de lo que trabaja
+  if (!seVe()) return; const doble = !menosMovimiento.matches && (!RESPIRA[pose] || ya - cambio < 1200); // al cambiar de pose y en los gestos grandes, dos dibujos por trazo
+  reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(10, 1000 / (doble ? 12 : 6) - costo - 8, costo * 1.5)); // en un teléfono lento descansa más de lo que trabaja
 }
 export function retrato(w, alto, p, s, papelRGB, y, h) { // un dibujo suelto, para la tarjeta: ocupa h, desde y, en una hoja del alto entero
   const H = hojaNueva(w, alto, s, papelRGB), a = new Personaje.Actor(), [g, q] = POSES[p]; H.vida = 1.25; H.amp = 2.1; a.gesto(g, 0); a.asentar(q);

@@ -9,21 +9,24 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 
 .vista { flex: 1; min-height: 0; width: 100%; max-width: 480px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
-#reloj { display: flex; flex-direction: column; align-items: center; }
+#reloj { display: flex; flex-direction: column; align-items: center; position: relative; } #reloj, #reloj button { touch-action: pan-y pinch-zoom; } /* lo que va de costado es nuestro */
+#detalle { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+#pagina { width: 100%; display: flex; flex-direction: column; align-items: center; margin-bottom: auto; will-change: transform; }
 #globo { margin-top: auto; min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; max-width: 19rem; text-wrap: balance; }
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
 #aviso { min-height: 1.35em; margin-top: 4px; text-align: center; }
 #tiempo { --n: clamp(3.4rem, 23vw, 6.6rem); height: calc(var(--n) * 1.1); padding: 0 12px; line-height: 1; white-space: nowrap; }
 #vuelta { min-height: 1.35em; margin-top: 2px; }
-.pastillas { display: flex; justify-content: center; gap: 8px; margin: 12px 0 auto; padding-bottom: 18px; max-width: 100%; }
+.pastillas { display: flex; justify-content: center; gap: 8px; margin-top: 12px; padding-bottom: 18px; max-width: 100%; }
 .pastilla { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; } .pastilla span { overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }
 #modo { flex: none; } .redonda { width: 44px; padding: 0; justify-content: center; flex: none; } .redonda svg { width: 21px; height: 21px; }
 .abre::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: translateY(-2px) rotate(45deg); opacity: .5; flex: none; }
 .punto { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-block; }
 .boton { width: 100%; max-width: 340px; min-height: 58px; padding: 8px 20px; flex: none; }
 .enlace { min-height: 44px; padding: 0 12px; flex: none; }
-#segunda { margin: 4px 0 6px; } #segunda:empty { visibility: hidden; }
+.abajo { flex: none; min-height: 44px; margin: 4px 0 6px; display: flex; justify-content: center; } #segunda:empty { display: none; }
+#paginas { display: flex; justify-content: center; } .pagina { flex: 0 1 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; }
 
 #registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
 .tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
@@ -53,7 +56,7 @@ dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; wid
 .muestra { display: block; width: min(100%, 38dvh); margin: 4px auto 14px; aspect-ratio: 4 / 5; }
 #nota { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
 
-@media (max-height: 600px) { #globo { min-height: 1.35em; } .pastillas { margin-top: 10px; padding-bottom: 10px; } .boton { min-height: 50px; } #segunda { margin: 0; } nav button { min-height: 48px; } }
+@media (max-height: 600px) { #globo { min-height: 1.35em; } .pastillas { margin-top: 10px; padding-bottom: 10px; } .boton { min-height: 50px; } .abajo { margin: 0; } nav button { min-height: 48px; } }
 @media (max-height: 460px) { #reloj .escenario, #globo { display: none; } #reloj { justify-content: center; } }
 @media (max-width: 350px) { .pastillas { gap: 6px; } .pastilla { padding: 0 11px; gap: 6px; } .redonda { padding: 0; } #etiqueta::after { display: none; } }
 #prueba { flex: none; text-align: center; padding: calc(4px + env(safe-area-inset-top)) 12px 4px; } #prueba:not([hidden]) ~ .vista { padding-top: 4px; }

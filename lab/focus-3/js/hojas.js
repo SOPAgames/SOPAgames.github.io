@@ -1,5 +1,5 @@
 // Las hojas que suben desde abajo: tiempo, etiquetas, sonido, corregir una sesión y compartir.
-import { D, COLORES, etiqueta, guardarAjustes, guardarEtiqueta, guardarSesion, borrarSesion } from './datos.js';
+import { D, COLORES, etiqueta, guardarAjustes, guardarEtiqueta, guardarSesion, borrarSesion, reloj, relojNuevo, nombreDe, guardarReloj, borrarReloj } from './datos.js';
 import { $, el, t, duracion, nota } from './util.js';
 import * as P from './puente.js';
 import * as S from './sonidos.js';
@@ -24,18 +24,25 @@ const lista = (vals, vale, rotulo, f) => { const s = el('select', { onchange: ()
 const min = n => t('min', { n }), cada5 = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + i * 5);
 const punto = e => { const i = el('i', { className: 'punto' }); i.style.background = COLORES[e?.color ?? 0]; return i; };
 
-export function tiempo(cambio) {
-  const a = D.ajustes, poner = c => { guardarAjustes(c); cambio(); tiempo(cambio); hoja.querySelector('[aria-pressed=true]').focus(); }, pomo = c => poner({ pomo: { ...a.pomo, ...c } });
+const elegirEtiqueta = vale => { const s = el('select', {}, ...D.etiquetas.filter(e => !e.archivada || e.id === vale).map(e => el('option', { value: e.id, textContent: e.nombre }))); s.value = vale; return s; };
+export function tiempo(cambio, nuevo) { // el reloj que se está mirando, que se guarda solo; o uno nuevo, que se guarda con el botón
+  const a = nuevo || reloj(), varios = nuevo || D.relojes.length > 1, dejar = c => { if (nuevo) Object.assign(nuevo, c); else { guardarReloj(Object.assign(a, c)); cambio(); } }, poner = c => { dejar(c); tiempo(cambio, nuevo); hoja.querySelector('[aria-pressed=true]').focus(); }, pomo = c => poner({ pomo: { ...a.pomo, ...c } });
   const cuerpo = {
     pomodoro: () => el('div', { className: 'grupo' },
       fila(t('trabajo'), lista([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 52, 55, 60, 75, 90, 120], a.pomo.trabajo, min, n => pomo({ trabajo: n }))),
       fila(t('corto'), lista([1, 2, 3, 5, 8, 10, 15, 17, 20, 30], a.pomo.corto, min, n => pomo({ corto: n }))),
       fila(t('largo'), lista([10, 15, 20, 25, 30, 45, 60], a.pomo.largo, min, n => pomo({ largo: n }))),
       fila(t('cada'), lista([2, 3, 4, 5, 6, 8], a.pomo.cada, n => t('cadaN', { n }), n => pomo({ cada: n })))),
-    cuenta: () => el('div', { className: 'grilla' }, ...[5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 150, 180].map(n => el('button', { type: 'button', textContent: duracion(n * 60000), 'aria-pressed': n === a.cuenta, onclick: () => { guardarAjustes({ cuenta: n }); cambio(); cerrar(); } }))),
+    cuenta: () => el('div', { className: 'grilla' }, ...[5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 150, 180].map(n => el('button', { type: 'button', textContent: duracion(n * 60000), 'aria-pressed': n === a.cuenta, onclick: () => { if (varios) poner({ cuenta: n }); else { dejar({ cuenta: n }); cerrar(); } } }))),
     libre: () => el('p', { textContent: t('libreDice') })
   }[a.modo]();
-  abrir(t('tiempo'), [tramos(['pomodoro', 'cuenta', 'libre'].map(k => [k, t(k)]), a.modo, modo => poner({ modo })), cuerpo]);
+  const nombre = varios && el('input', { type: 'text', value: a.nombre, placeholder: nombreDe({ etiqueta: a.etiqueta }), maxLength: 24, enterKeyHint: 'done', autocomplete: 'off', oninput: () => dejar({ nombre: nombre.value.trim() }) }), cual = nuevo && elegirEtiqueta(a.etiqueta);
+  if (nombre) nombre.onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); nombre.blur(); } }; if (cual) cual.onchange = () => { dejar({ etiqueta: cual.value }); nombre.placeholder = nombreDe({ etiqueta: cual.value }); };
+  abrir(t(nuevo ? 'otroReloj' : 'tiempo'), [varios ? el('div', { className: 'grupo' }, fila(t('nombre'), nombre), cual ? fila(t('etiqueta'), cual) : null) : null, tramos(['pomodoro', 'cuenta', 'libre'].map(k => [k, t(k)]), a.modo, modo => poner({ modo })), cuerpo,
+    nuevo ? el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: () => { guardarReloj(nuevo); guardarAjustes({ reloj: nuevo.id }); cambio(); cerrar(); } }) : null,
+    varios && !nuevo ? el('button', { type: 'button', className: 'enlace peligro', textContent: t('borrarReloj'), onclick: () => { const i = borrarReloj(a.id); cambio(); cerrar(); nota(t('relojBorrado', { r: nombreDe(a) }), t('deshacer'), () => { guardarReloj(a, i); guardarAjustes({ reloj: a.id }); cambio(); }); } }) : null], null, nuevo ? 'cancelar' : 'listo');
+}
+export function otroReloj(cambio) { tiempo(cambio, relojNuevo({ etiqueta: (D.etiquetas.find(e => !e.archivada && !D.relojes.some(r => r.etiqueta === e.id)) || {}).id }));
 }
 
 export function etiquetas(vale, elegir, editando) {
@@ -48,7 +55,7 @@ function editor(e, volver) {
   let color = e?.color ?? D.etiquetas.length % COLORES.length;
   const nombre = el('input', { type: 'text', value: e?.nombre || '', maxLength: 24, enterKeyHint: 'done', autocomplete: 'off' });
   const colores = el('div', { className: 'colores', role: 'group', 'aria-label': t('color') }, ...COLORES.map((c, i) => { const b = el('button', { type: 'button', 'aria-label': `${t('color')} ${i + 1}`, 'aria-pressed': i === color, onclick: () => { color = i; [...colores.children].forEach((x, j) => x.setAttribute('aria-pressed', j === i)); } }); b.style.background = c; return b; }));
-  const guardar = extra => { const n = nombre.value.trim(); if (!n) return nombre.focus(); const id = e?.id || 'e' + Date.now().toString(36); guardarEtiqueta({ id, archivada: false, ...e, nombre: n, color, ...extra }); if (extra?.archivada && D.ajustes.etiqueta === id) guardarAjustes({ etiqueta: D.etiquetas.find(x => !x.archivada).id }); volver(id); };
+  const guardar = extra => { const n = nombre.value.trim(); if (!n) return nombre.focus(); const id = e?.id || 'e' + Date.now().toString(36); guardarEtiqueta({ id, archivada: false, ...e, nombre: n, color, ...extra }); volver(id); };
   const ultima = e && !e.archivada && D.etiquetas.filter(x => !x.archivada).length < 2;
   nombre.onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); guardar(); } };
   abrir(e ? t('editar') : t('nueva'), [el('div', { className: 'grupo' }, fila(t('nombre'), nombre), colores), el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: () => guardar() }),
@@ -68,8 +75,8 @@ export function sonido(cambio, sonando) { // con el reloj corriendo queda sonand
 const paraCampo = (ms, zona) => new Date(ms - zona * 60000).toISOString().slice(0, 16);
 export function sesion(s, cambio, dia) { // corregir una que está, o cargar una a mano
   const nueva = !s, ahora = P.ahora(), zona = s?.zona ?? new Date(ahora).getTimezoneOffset();
-  s = s || { v: 1, id: ahora.toString(36) + 'm', modo: 'mano', tramo: 'trabajo', inicio: dia && paraCampo(ahora, zona).slice(0, 10) !== dia ? Date.parse(dia + 'T09:00Z') + zona * 60000 : ahora - 25 * 60000, zona, objetivo: null, pausas: [], siestas: [], estado: 'completa', etiqueta: D.ajustes.etiqueta, dur: 25 * 60000 };
-  const cual = el('select', {}, ...D.etiquetas.filter(e => !e.archivada || e.id === s.etiqueta).map(e => el('option', { value: e.id, textContent: e.nombre }))); cual.value = s.etiqueta;
+  s = s || { v: 1, id: ahora.toString(36) + 'm', modo: 'mano', tramo: 'trabajo', inicio: dia && paraCampo(ahora, zona).slice(0, 10) !== dia ? Date.parse(dia + 'T09:00Z') + zona * 60000 : ahora - 25 * 60000, zona, objetivo: null, pausas: [], siestas: [], estado: 'completa', etiqueta: reloj().etiqueta, dur: 25 * 60000 };
+  const cual = elegirEtiqueta(s.etiqueta);
   const empezo = el('input', { type: 'datetime-local', value: paraCampo(s.inicio, zona) }), dur = el('input', { type: 'number', inputMode: 'numeric', min: 1, max: 1440, value: Math.max(1, Math.round(s.dur / 60000)) });
   const guardar = () => {
     const n = Math.round(+dur.value), antes = paraCampo(s.inicio, zona) === empezo.value; if (!(n >= 1 && n <= 1440)) return nota(t('rango')); if (!empezo.value) return nota(t('faltaFecha'));

@@ -5,9 +5,10 @@ body { background: var(--papel) var(--grano, none); color: var(--tinta); font-fa
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 #globo { font-size: 1.12rem; }
 .escenario canvas { -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000), linear-gradient(#0000, #000 5% 96%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
-#aviso { color: var(--suave); }
+#aviso { color: var(--suave); } #aviso.nombre { color: var(--tinta); font-weight: 600; font-size: 1.12rem; line-height: 1.2; }
 #tiempo { font-size: var(--n); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; border-radius: 20px; color: var(--tinta); opacity: 1; } #tiempo.largo { font-size: calc(var(--n) * .78); }
-#vuelta { color: var(--suave); }
+#vuelta { color: var(--suave); font-variant-numeric: tabular-nums; }
+#paginas { color: var(--suave); } .pagina::after { background: var(--suave); opacity: .38; } .pagina[aria-current]::after { background: var(--tinta); opacity: 1; } .mas { font-size: 1.5rem; }
 .pastilla { background: var(--tarjeta); border: 1.5px solid var(--raya); border-radius: 22px; } .pastilla.suena { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
 .boton { background: var(--tinta); color: var(--papel); border-radius: 29px; font-size: 1.18rem; font-weight: 600; } .boton.calmo { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
 .boton:active, .pastilla:active, .grilla button:active { transform: scale(.97); } .enlace { font-weight: 500; } .enlace:active, nav button:active { opacity: .5; } .suave { color: var(--suave); } .peligro { color: var(--rojo); }
