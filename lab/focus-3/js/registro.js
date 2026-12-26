@@ -1,14 +1,14 @@
 // "Tu tiempo": día, semana y mes, con el reparto por etiqueta y las sesiones del día.
 import { D, COLORES, etiqueta, diaDe } from './datos.js';
 import * as C from './cuentas.js';
-import { $, el, t, T, duracion, fecha, partes } from './util.js';
+import { $, el, t, varios, semanaEmpieza, duracion, fecha, partes } from './util.js';
 import * as P from './puente.js';
 import * as H from './hojas.js';
 import * as A from './acompanante.js';
 import * as F from './frases.js';
 
 let vista = 'dia', dia = null, cambiado = null;
-const hoy = () => C.hoy(P.ahora()), dias = () => C.periodo(vista, dia, T.semanaEmpieza);
+const hoy = () => C.hoy(P.ahora()), dias = () => C.periodo(vista, dia, semanaEmpieza);
 const nombre = id => etiqueta(id)?.nombre ?? '';
 function titulo(p) {
   if (vista === 'dia') return dia === hoy() ? t('hoy') : dia === C.mover(hoy(), -1) ? t('ayer') : fecha(dia, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -33,8 +33,8 @@ export function ver(volverAHoy) {
 const refrescar = s => { cambiado(); if (s) dia = diaDe(s); ver(); }; // va al día de lo que se acaba de cargar o corregir
 export function montar(f) {
   cambiado = f; for (const [id, k] of [['agregar', 'agregar'], ['compartirPeriodo', 'compartir'], ['exportar', 'exportar']]) $(id).textContent = t(k);
-  $('antes').onclick = () => { dia = C.vecino(vista, dia, -1, T.semanaEmpieza); ver(); }; $('despues').onclick = () => { dia = C.vecino(vista, dia, 1, T.semanaEmpieza); if (dia > hoy()) dia = hoy(); ver(); };
+  $('antes').onclick = () => { dia = C.vecino(vista, dia, -1, semanaEmpieza); ver(); }; $('despues').onclick = () => { dia = C.vecino(vista, dia, 1, semanaEmpieza); if (dia > hoy()) dia = hoy(); ver(); };
   $('agregar').onclick = () => H.sesion(null, refrescar, dia);
   $('compartirPeriodo').onclick = () => { const p = dias(), r = C.sumar(D.historial.values(), p); H.compartir({ tiempo: duracion(r.total), cuando: titulo(p), barras: [...r.porDia.values()], pose: 'contento' }); };
-  $('exportar').onclick = () => P.compartir(new File([C.csv(D.historial.values(), nombre, T.csv)], t('archivo') + '.csv', { type: 'text/csv' }));
+  $('exportar').onclick = () => P.compartir(new File([C.csv(D.historial.values(), nombre, varios('columna'))], t('archivo') + '.csv', { type: 'text/csv' }));
 }

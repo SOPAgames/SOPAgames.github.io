@@ -1,9 +1,10 @@
-import es from '../textos/es.js';
-import en from '../textos/en.js';
+import { cual, leerCSV, enIdioma } from './idiomas.js';
 import { idioma, largo } from './puente.js';
-const IDIOMAS = [en, es]; // sumar uno: textos/xx.js, textos/personaje-xx.csv y acá. El primero es para los que no están
-export const T = IDIOMAS.find(x => idioma().toLowerCase().startsWith(x.codigo)) || en;
-const LOCAL = idioma().toLowerCase().startsWith(T.codigo) ? idioma() : T.codigo;
+const filas = leerCSV(await (await fetch('textos/interfaz.csv')).text()), pedido = cual(idioma());
+export const codigo = filas.some(f => f[pedido]?.trim()) ? pedido : 'en', T = Object.fromEntries(filas.map(f => [f.id, enIdioma(f, codigo)])); // sin ninguna traducción, también las fechas van en inglés
+const LOCAL = idioma().slice(0, 2).toLowerCase() === codigo.slice(0, 2) ? idioma() : codigo; // las fechas y las horas salen del teléfono
+export const semanaEmpieza = (() => { try { const l = new Intl.Locale(LOCAL); return (l.getWeekInfo?.() || l.weekInfo).firstDay % 7; } catch { return codigo === 'es' || codigo === 'de' ? 1 : 0; } })(); // 0 es domingo
+export const varios = k => Object.keys(T).filter(x => new RegExp(`^${k}\\d$`).test(x)).map(x => T[x]); // etiqueta1, etiqueta2...
 export const t = (k, v) => { const x = T[k].replace(/\{(\w+)\}/g, (_, x) => v[x]); return largo ? x + ' ' + x.slice(0, Math.max(3, x.length * .45)) : x; };
 export const $ = id => document.getElementById(id);
 export function el(tag, props = {}, ...hijos) {

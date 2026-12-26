@@ -2,7 +2,7 @@
 import * as M from './motor.js';
 import * as P from './puente.js';
 import { D, COLORES, cargar, etiqueta, guardarAjustes, guardarCurso, guardarSesion, borrarSesion, reloj, nombreDe, guardarReloj } from './datos.js';
-import { $, T, t, el, duracion, nota } from './util.js';
+import { $, codigo, varios, t, el, duracion, nota } from './util.js';
 import * as A from './acompanante.js';
 import * as Dt from './detalles.js';
 import * as F from './frases.js';
@@ -122,9 +122,9 @@ function tocar() { // al reabrir con el reloj corriendo, el sonido vuelve recié
 // ---------- arranque ----------
 async function empezar() {
   if (P.rapido) M.velocidad(60);
-  document.documentElement.lang = T.codigo; document.title = t('app'); const oscuro = matchMedia('(prefers-color-scheme: dark)');
+  document.documentElement.lang = codigo; document.title = t('app'); const oscuro = matchMedia('(prefers-color-scheme: dark)');
   const tema = () => { const o = (P.temaPedido() || (oscuro.matches ? 'oscuro' : 'claro')) === 'oscuro'; document.documentElement.dataset.tema = o ? 'oscuro' : 'claro'; document.querySelector('meta[name=theme-color]').content = o ? '#1c1a1f' : '#f6f1e6'; A.papelDe(o ? [28, 26, 31] : [246, 241, 230]); };
-  D.falla = () => nota(t('falla')); await Promise.all([cargar(T.etiquetas), F.cargar(T.codigo)]);
+  D.falla = () => nota(t('falla')); await Promise.all([cargar(varios('etiqueta')), F.cargar(codigo)]);
   if (existe(ses()?.reloj)) guardarAjustes({ reloj: ses().reloj }); A.montar($('personaje')); Dt.montar($('detalle')); deslizar(); tema(); oscuro.addEventListener('change', tema); S.volumen(D.ajustes.volumen);
   $('irRegistro').lastElementChild.textContent = t('registro'); $('compartir').setAttribute('aria-label', t('compartir'));
   $('irReloj').onclick = () => ir('reloj'); $('irRegistro').onclick = () => ir('registro');
@@ -133,7 +133,7 @@ async function empezar() {
   $('sonido').onclick = () => H.sonido(ver, concentrado);
   $('compartir').onclick = () => { const h = D.historial.get(D.curso.cierre.id); H.compartir({ tiempo: duracion(h.dur), etiqueta: etiqueta(h.etiqueta)?.nombre, pose: h.siestas?.some(x => (x.f - x.i) * M.velocidad() >= M.LIMITES.siestaBuena) ? 'sueno' : 'contento' }); };
   R.montar(() => { if (D.curso.cierre?.id && !D.historial.has(D.curso.cierre.id)) guardarCurso({ cierre: null }); });
-  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(T.etiquetas); ver(); }); addEventListener('click', tocar); addEventListener('pointerup', tocar);
+  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(varios('etiqueta')); ver(); }); addEventListener('click', tocar); addEventListener('pointerup', tocar);
   $('prueba').hidden = !P.rapido; $('prueba').textContent = t('rapido'); ir('reloj'); volver(); P.sinConexion();
 }
 empezar();
