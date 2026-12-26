@@ -8,7 +8,7 @@ Object.assign(Personaje.GESTOS, {
   contento: t => ({ ...Personaje.GESTOS.cuenta(t), dream: 0, zoom: 1, talk: 0, mo: .5 }),
   medio: t => ({ ...Personaje.GESTOS.despierta(4.9), sy: .96 + .01 * Math.sin(t * 1.6) })
 });
-const POSES = { calma: ['calma', 1.2, 5], duerme: ['duerme', 1.8, 6], pausa: ['medio', 0, 3], queja: ['quejoso', 5.3, 7], sueno: ['cuenta', 1.5, 9], contento: ['contento', 1.5, 6] }; // gesto, momento quieto y cuántos segundos se mueve
+const POSES = { calma: ['calma', 1.2, 60], duerme: ['duerme', 1.8, 6], pausa: ['medio', 0, 30], queja: ['quejoso', 5.3, 7], sueno: ['cuenta', 1.5, 9], contento: ['contento', 1.5, 30] }; // gesto, momento quieto y cuántos segundos se mueve
 const DE_GOLPE = { sueno: 1, queja: 1 }; // la nube y el antifaz no se pueden transformar en nada: van por corte
 const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const actor = new Personaje.Actor(), granos = {};
@@ -42,9 +42,9 @@ export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si
   if (menosMovimiento.matches || !antesP) { actor.gesto(g, t - q); actor.asentar(t); } else if (seguido && !DE_GOLPE[p] && !DE_GOLPE[antesP]) actor.gesto(g, t); else actor.corte(g, t);
   mover();
 }
-export function mover() { t0 = performance.now(); antes = t0; clearTimeout(reloj); if (hoja && pose && !document.hidden) cuadro(); }
+export function mover() { t0 = performance.now(); if (!antes || t0 - antes > 1000) antes = t0; clearTimeout(reloj); if (hoja && pose && !document.hidden) cuadro(); }
 export function quieto() { clearTimeout(reloj); }
-function cuadro() { // pocos dibujos por segundo, unos segundos, y después queda quieto: cuida la batería
+function cuadro() { // pocos dibujos por segundo, un rato, y después queda quieto: cuida la batería. Dormido, que es cuando corre el reloj, son 6 segundos
   const ya = performance.now(), dt = Math.min(.14, (ya - antes) / 1000); antes = ya; vuelta++;
   if (!menosMovimiento.matches) { t += dt; actor.avanzar(dt, t); } pintar();
   const costo = performance.now() - ya; if (costo > 90 && tope > 2) { tope = 2; w = 0; medir(); }

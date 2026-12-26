@@ -89,5 +89,5 @@ export async function compartir(datos) { // la imagen se arma antes del toque: e
   const img = el('img', { className: 'muestra', alt: `${datos.tiempo} ${t('tarjeta')}` }), boton = el('button', { type: 'button', className: 'boton', disabled: true, textContent: t('compartir') }); let archivo, url, con = false, turno = 0;
   const armar = async () => { const yo = ++turno, b = await tarjeta({ ...datos, etiqueta: con ? datos.etiqueta : null }); if (yo !== turno) return; archivo = new File([b], t('imagen') + '.png', { type: 'image/png' }); URL.revokeObjectURL(url); img.src = url = URL.createObjectURL(b); boton.disabled = false; boton.textContent = t(P.puedeCompartir(archivo) ? 'compartir' : 'bajar'); };
   const llave = datos.etiqueta ? el('input', { type: 'checkbox', className: 'llave', onchange: () => { con = llave.checked; armar(); } }) : null; boton.onclick = async () => { if (await P.compartir(archivo)) cerrar(); };
-  abrir(t('compartir'), [img, llave ? el('div', { className: 'grupo' }, fila(t('conEtiqueta'), llave)) : null, boton], () => URL.revokeObjectURL(url)); await armar();
+  abrir(t('compartir'), [img, llave ? el('div', { className: 'grupo' }, fila(t('conEtiqueta'), llave)) : null, boton], () => URL.revokeObjectURL(url), 'cerrar'); await armar();
 }

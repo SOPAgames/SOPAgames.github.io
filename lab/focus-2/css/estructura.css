@@ -27,7 +27,7 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 
 #registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
 .tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
-.periodo { display: flex; align-items: center; justify-content: space-between; margin: 10px -10px 0; } .periodo h1 { font-size: 1rem; text-align: center; }
+.periodo { display: flex; align-items: center; justify-content: space-between; margin: 10px -10px 0; } .periodo h1 { font-size: 1rem; text-align: center; } #barras button:disabled { cursor: default; }
 .flecha { width: 44px; height: 44px; display: grid; place-items: center; } .flecha:disabled { opacity: .2; }
 #total { text-align: center; margin: 6px 0 18px; }
 #barras { position: relative; display: flex; height: 170px; margin: 26px 0 22px; padding-bottom: 24px; } #barras:empty { display: none; }

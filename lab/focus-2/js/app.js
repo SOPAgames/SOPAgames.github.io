@@ -75,13 +75,18 @@ function late() { if (alDia(true)) { calmar(); ver(); if (pantalla === 'registro
 // ---------- salir y volver ----------
 function esconder() { const s = M.dormir(ses(), P.ahora()); if (s && s !== ses()) guardarCurso({ sesion: s }); A.quieto(); latir(); }
 function volver() {
-  const abierta = ses(), [s, durmio] = M.despertar(abierta, P.ahora()); if (s !== abierta) guardarCurso({ sesion: s });
-  const olvido = M.libreOlvidado(s, P.ahora()), termino = alDia(false);
+  const enCurso = ses(), abierta = enCurso || D.historial.get(D.curso.cierre?.id), [s, durmio] = M.despertar(abierta, P.ahora()); // pudo terminar mientras no se veía
+  if (s !== abierta) enCurso ? guardarCurso({ sesion: s }) : guardarSesion(s);
+  const olvido = M.libreOlvidado(ses(), P.ahora()), termino = alDia(false) || !enCurso;
   if (durmio) { const l = F.decir(durmio); reaccionar(durmio === 'bien' ? 'sueno' : 'queja', l, termino ? 0 : 9000); } else if (termino) calmar();
   ver(); if (pantalla === 'registro') R.ver(); A.mover(); S.revivir();
   if (olvido) H.olvidada(duracion(M.transcurrido(s, P.ahora())), () => { const antes = P.ahora(); asentar(M.cerrar(ses(), antes)); const x = D.historial.get(D.curso.cierre?.id); ver(); if (x) H.sesion(x, () => ver()); });
 }
 function ir(p) { pantalla = p; $('reloj').hidden = p !== 'reloj'; $('registro').hidden = p !== 'registro'; for (const [id, x] of [['irReloj', 'reloj'], ['irRegistro', 'registro']]) $(id).toggleAttribute('aria-current', x === p); if (p === 'registro') R.ver(true); else ver(); hora(); }
+
+function tocar() { // al reabrir con el reloj corriendo, el sonido vuelve recién con un toque: es regla del iPhone
+  if (corre()) { S.preparar(); if (concentrado() && !H.probando.si) S.fondo(D.ajustes.sonido); } else A.mover();
+}
 
 // ---------- arranque ----------
 async function empezar() {
@@ -95,9 +100,9 @@ async function empezar() {
   $('tiempo').onclick = $('modo').onclick = () => H.tiempo(ver);
   $('etiqueta').onclick = () => { const s = ses(), h = !s && D.curso.cierre?.id; H.etiquetas(s ? s.etiqueta : h ? D.historial.get(h).etiqueta : D.ajustes.etiqueta, id => { guardarAjustes({ etiqueta: id }); if (ses()) guardarCurso({ sesion: { ...ses(), etiqueta: id } }); else if (h) guardarSesion({ ...D.historial.get(h), etiqueta: id }); ver(); }); };
   $('sonido').onclick = () => H.sonido(ver, concentrado);
-  $('compartir').onclick = () => { const h = D.historial.get(D.curso.cierre.id); H.compartir({ tiempo: duracion(h.dur), etiqueta: etiqueta(h.etiqueta)?.nombre, pose: h.siestas?.length ? 'sueno' : 'contento' }); };
+  $('compartir').onclick = () => { const h = D.historial.get(D.curso.cierre.id); H.compartir({ tiempo: duracion(h.dur), etiqueta: etiqueta(h.etiqueta)?.nombre, pose: h.siestas?.some(x => (x.f - x.i) * M.velocidad() >= M.LIMITES.siestaBuena) ? 'sueno' : 'contento' }); };
   R.montar(() => { if (D.curso.cierre?.id && !D.historial.has(D.curso.cierre.id)) guardarCurso({ cierre: null }); });
-  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(T.etiquetas); ver(); }); addEventListener('pointerdown', S.revivir);
+  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(T.etiquetas); ver(); }); addEventListener('click', tocar); addEventListener('pointerup', tocar);
   $('prueba').hidden = !P.rapido; $('prueba').textContent = t('rapido'); ir('reloj'); volver(); P.sinConexion();
 }
 empezar();
