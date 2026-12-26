@@ -16,7 +16,7 @@ const BASE = {
   brow: 0, browY: 0, browT: 0, blush: .55, cheek: 0,
   aLx: -128, aLy: 72, aLm: 26, aRx: 128, aRy: 72, aRm: 26, dedos: 1, hoS: 140, hoX: 108,
   tuD: 0, tuL: 0, tuS: 1, pie: 0, pies: 1,
-  zz: 0, puff: 0, dream: 0, talk: 0, seco: 0 // seco: parpadea sin medias tintas, para no parecer adormilado
+  zz: 0, puff: 0, dream: 0, talk: 0, baja: 0, seco: 0 // baja: los brazos cruzan por abajo; seco: parpadea sin medias tintas, para no parecer adormilado
 };
 const pulse = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
 const parpadeo = (t, every, seed) => { const i = Math.floor(t / every), o = (t - i * every) - (0.6 + L.hash(i + seed * 99) * (every - 1.3)); return o > 0 && o < 0.17 ? 1 : 0; };
@@ -25,7 +25,7 @@ const GESTOS = {
   duerme(t) {
     const c = (t % 4.4) / 4.4, b = c < .42 ? smooth(0, .42, c) : 1 - smooth(.46, 1, c);
     return { sy: .74 + .04 * b, gordo: .02 - .015 * b, lean: -.045, tilt: .035 + .012 * b, fx: -7, fy: .475 + .008 * b, lidL: 1, lidR: 1, arc: 1,
-      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -30, aLy: 34, aLm: 16, aRx: 36, aRy: 30, aRm: 16, hoS: 62, hoX: 92, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, zz: 1 };
+      mw: 9, mc: .32, mo: .1 + .28 * b, mr: 1, blush: .85, aLx: -30, aLy: 34, aLm: 16, aRx: 36, aRy: 30, aRm: 16, hoS: 62, hoX: 92, dedos: .8, tuD: .56 - .12 * b, tuL: -.2, pies: 0, zz: 1, baja: 1 };
   },
   despierta(t) { // se asoma, se estira con un bostezo y se queda cabeceando; el estirón vuelve cada tanto
     const q = t % 10.5, uno = t < 10.5, stir = uno ? pulse(q, .15, .5, .95, 1.15) : 0, ant = pulse(q, 1.0, 1.35, 1.45, 1.7), st = pulse(q, 1.5, 2.1, 3.35, 3.75), rel = pulse(q, 3.5, 3.75, 3.8, 4.3);
@@ -44,7 +44,7 @@ const GESTOS = {
     return { sy: .945 + .05 * inh - .05 * ex + Math.sin(t * 1.7) * .006, gordo: .05 + .04 * inh, lean: .035 - .02 * look, tilt: -.035 + .025 * look, fx: lerp(17, 3, look), fy: .615 + .02 * inh - .015 * ex,
       lidL: .43 + .1 * inh - .08 * look + parpadeo(t, 3.4, 3), lidR: .37 + .1 * inh - .08 * look + parpadeo(t, 3.4, 3), slope: .07, lx: lerp(.8, 0, look), ly: .1, eye: 1.03,
       mw: 12 - 3 * inh, mc: -.62, mwv: .35 * (1 - inh), mo: ex * .34, mr: 1, my: 1, brow: 1, browY: -7 + 3 * inh, browT: .20, blush: .9 + .45 * inh, cheek: .25 + .75 * inh,
-      aLx: 36, aLy: 82, aLm: 20, aRx: -40, aRy: 66, aRm: 20, hoS: 112, hoX: 110, dedos: 1, tuD: -.05 - .15 * inh, tuL: .22, tuS: 1.04, pie: tap, puff: q > 3.6 && q < 5.0 ? (q - 3.6) / 1.4 : 0 };
+      aLx: 36, aLy: 82, aLm: 20, aRx: -40, aRy: 66, aRm: 20, hoS: 112, hoX: 110, dedos: 1, tuD: -.05 - .15 * inh, tuL: .22, tuS: 1.04, pie: tap, baja: 1, puff: q > 3.6 && q < 5.0 ? (q - 3.6) / 1.4 : 0 };
   },
   cuenta(t) {
     const h = pulse(t % 5.2, 2.6, 2.8, 4.2, 4.4), s = Math.sin(t * 1.9), big = pulse(t % 5.2, .5, 1.1, 2.0, 2.6), talk = t % 5.2 < 4.3 ? Math.pow(Math.abs(noise(t * 3.1, 12)), .7) : 0;
@@ -55,7 +55,7 @@ const GESTOS = {
 };
 
 // Cada parte llega con su propio peso: los ojos primero, los brazos y el mechón después
-const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, seco: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
+const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, seco: null, baja: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
 
 class Actor {
   constructor() { this.p = Object.assign({}, BASE); this.v = {}; for (const k in BASE) this.v[k] = 0; this.g = 'duerme'; this.t0 = 0; this.vy = 0; }
@@ -158,7 +158,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   // brazos
   const yo = (s, hx, hh, m) => { // m: cuánto se dobla el codo hacia afuera
     const D = Math.hypot(hx - s * P.hoX, hh - P.hoS); // si la mano pasa muy cerca del hombro, la saca para afuera
-    if (D < 74) { const f = 1 - D / 74, a = Math.atan2(hh - P.hoS + 12 * f, hx - s * P.hoX + s * 74 * f); hx = s * P.hoX + Math.cos(a) * 74; hh = P.hoS + Math.sin(a) * 74; }
+    if (D < 74) { const f = 1 - D / 74, a = Math.atan2(hh - P.hoS + (P.baja ? -110 : 12) * f, hx - s * P.hoX + s * 74 * f); hx = s * P.hoX + Math.cos(a) * 74; hh = P.hoS + Math.sin(a) * 74; }
     const S = M(s * P.hoX, P.hoS), H = M(hx, hh), ex = (s * P.hoX + hx) / 2, eh = (P.hoS + hh) / 2, dx = hx - s * P.hoX, dh = hh - P.hoS, l = Math.hypot(dx, dh) || 1;
     return brazo(S, M(ex + s * m * Math.abs(dh) / l, eh - m * Math.abs(dx) / l), H, 24 * k, 22 * k);
   };
