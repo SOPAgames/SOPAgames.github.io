@@ -16,7 +16,7 @@ const BASE = {
   brow: 0, browY: 0, browT: 0, blush: .55, cheek: 0,
   aLx: -128, aLy: 72, aLm: 26, aRx: 128, aRy: 72, aRm: 26, dedos: 1, hoS: 140, hoX: 108,
   tuD: 0, tuL: 0, tuS: 1, pie: 0, pies: 1,
-  zz: 0, puff: 0, dream: 0, talk: 0
+  zz: 0, puff: 0, dream: 0, talk: 0, seco: 0 // seco: parpadea sin medias tintas, para no parecer adormilado
 };
 const pulse = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
 const parpadeo = (t, every, seed) => { const i = Math.floor(t / every), o = (t - i * every) - (0.6 + L.hash(i + seed * 99) * (every - 1.3)); return o > 0 && o < 0.17 ? 1 : 0; };
@@ -50,12 +50,12 @@ const GESTOS = {
     const h = pulse(t % 5.2, 2.6, 2.8, 4.2, 4.4), s = Math.sin(t * 1.9), big = pulse(t % 5.2, .5, 1.1, 2.0, 2.6), talk = t % 5.2 < 4.3 ? Math.pow(Math.abs(noise(t * 3.1, 12)), .7) : 0;
     return { sy: 1 + .018 * Math.sin(t * 3.8) + .02 * big, gordo: .0, lean: .05 * s, tilt: .03 * s, hop: 0, zoom: .84, fx: 6 * s, fy: .645, lidL: Math.max(h, parpadeo(t, 3.1, 8)), lidR: Math.max(h, parpadeo(t, 3.1, 8)), arc: h > .3 ? -1 : -.6, lx: .15 * s, ly: -.35 * (1 - h),
       mw: 24 - 3 * talk, mc: .72, mo: .16 + .62 * talk, blush: .85, brow: .7, browY: 7 + 3 * big, browT: -.22, eye: 1.04,
-      aLx: lerp(-150, -192, big), aLy: lerp(118 + 10 * Math.sin(t * 3.1), 196, big), aLm: -10, aRx: lerp(158, 192, big), aRy: lerp(178 + 16 * Math.sin(t * 3.7 + 1), 206, big), aRm: -14, tuD: -.12, tuL: -.12 * s, tuS: 1.06, hoS: 160, hoX: 98, dream: 1, talk: 1 };
+      aLx: lerp(-150, -192, big), aLy: lerp(118 + 10 * Math.sin(t * 3.1), 196, big), aLm: -10, aRx: lerp(158, 192, big), aRy: lerp(178 + 16 * Math.sin(t * 3.7 + 1), 206, big), aRm: -14, tuD: -.12, tuL: -.12 * s, tuS: 1.06, hoS: 160, hoX: 98, dream: 1, talk: 1, seco: 1 };
   }
 };
 
 // Cada parte llega con su propio peso: los ojos primero, los brazos y el mechón después
-const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
+const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, seco: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1] };
 
 class Actor {
   constructor() { this.p = Object.assign({}, BASE); this.v = {}; for (const k in BASE) this.v[k] = 0; this.g = 'duerme'; this.t0 = 0; this.vy = 0; }
@@ -241,7 +241,8 @@ function cara(hoja, P, M, T, k, lw) {
 }
 
 function ojo(hoja, P, M, T, k, s, H, sep, per) {
-  const lid = clamp(s < 0 ? P.lidL : P.lidR, 0, 1), c = M(s * sep + per + s * -.04 * per, H), rx = 15.5 * k * P.eye, ry = 22 * k * P.eye;
+  let lid = clamp(s < 0 ? P.lidL : P.lidR, 0, 1); if (P.seco) lid = lid > .42 ? 1 : 0;
+  const c = M(s * sep + per + s * -.04 * per, H), rx = 15.5 * k * P.eye, ry = 22 * k * P.eye;
   c[0] += P.lx * 3.4 * k; c[1] += P.ly * 4 * k;
   if (lid > .86) { // cerrado: una curva con peso
     const a = P.arc, W = rx * 1.36, y0 = c[1] + (a > 0 ? ry * .16 : ry * .12), pts = [];
