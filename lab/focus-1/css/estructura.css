@@ -10,13 +10,13 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 
 .vista { flex: 1; min-height: 0; width: 100%; max-width: 480px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
 #reloj { display: flex; flex-direction: column; align-items: center; }
-#globo { min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; max-width: 19rem; text-wrap: balance; }
-.escenario { flex: 1 1 0; min-height: 0; max-height: 330px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+#globo { margin-top: auto; min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; max-width: 19rem; text-wrap: balance; }
+.escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
 #aviso { min-height: 1.35em; margin-top: 4px; text-align: center; }
 #tiempo { display: block; min-height: 1em; padding: 2px 12px; line-height: 1.05; white-space: nowrap; }
 #puntos { display: flex; gap: 8px; height: 8px; margin: 8px 0 0; } #puntos i { width: 8px; height: 8px; border-radius: 50%; }
-.pastillas { display: flex; justify-content: center; gap: 8px; margin: 18px 0; min-height: 44px; max-width: 100%; }
+.pastillas { display: flex; justify-content: center; gap: 8px; margin: 18px 0 auto; padding-bottom: 18px; max-width: 100%; }
 .pastilla { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; } .pastilla span { overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }
 .redonda { width: 44px; padding: 0; justify-content: center; flex: none; } .redonda svg { width: 21px; height: 21px; }
 .abre::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: translateY(-2px) rotate(45deg); opacity: .5; flex: none; }
@@ -53,5 +53,6 @@ dialog { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-widt
 .muestra { display: block; width: min(100%, 38dvh); margin: 4px auto 14px; aspect-ratio: 4 / 5; }
 #nota { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
 
-@media (max-height: 600px) { #globo { min-height: 1.35em; } .pastillas { margin: 10px 0; } .boton { min-height: 50px; } #segunda { margin: 0; } nav button { min-height: 48px; } }
+@media (max-height: 600px) { #globo { min-height: 1.35em; } .pastillas { margin-top: 10px; padding-bottom: 10px; } .boton { min-height: 50px; } #segunda { margin: 0; } nav button { min-height: 48px; } }
 @media (max-height: 460px) { .escenario, #globo { display: none; } #reloj { justify-content: center; } }
+@media (max-width: 350px) { .pastillas { gap: 6px; } .pastilla { padding: 0 11px; gap: 6px; } .redonda { padding: 0; } #etiqueta::after { display: none; } }

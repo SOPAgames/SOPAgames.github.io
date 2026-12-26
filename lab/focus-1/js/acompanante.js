@@ -21,7 +21,7 @@ const hojaNueva = (w, h, s, papel) => new Lapiz.Hoja(w, h, s, { papel, grain: gr
 export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); new ResizeObserver(medir).observe(cv.parentElement); }
 export function papelDe(rgb) { papel = rgb; w = 0; medir(); }
 function medir() {
-  const r = cv.parentElement.getBoundingClientRect(), W = Math.min(360, Math.floor(r.width)), H = Math.floor(Math.min(r.height, 330));
+  const r = cv.parentElement.getBoundingClientRect(), W = Math.min(360, Math.floor(r.width)), H = Math.floor(Math.min(r.height, 350));
   if (W < 60 || H < 60 || (W === w && H === h)) return;
   w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
   hoja = hojaNueva(w, h, s, papel); hoja.vida = 1.25; hoja.amp = 2.1; cv.width = hoja.W; cv.height = hoja.H; cv.style.width = w + 'px'; cv.style.height = h + 'px';
