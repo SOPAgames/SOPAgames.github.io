@@ -53,7 +53,7 @@ function cuadro() { // pocos dibujos por segundo, un rato, y después queda quie
   if (document.hidden || ya - t0 > POSES[pose][2] * 1000) return;
   reloj = setTimeout(() => requestAnimationFrame(cuadro), Math.max(10, 1000 / (ya - t0 < 1200 && !menosMovimiento.matches ? 16 : 8) - costo));
 }
-export function retrato(w, h, p, s, papelRGB) { // un dibujo suelto, para la tarjeta
-  const H = hojaNueva(w, h, s, papelRGB), a = new Personaje.Actor(), [g, q] = POSES[p]; H.vida = 1.25; H.amp = 2.1; a.gesto(g, 0); a.asentar(q);
-  Personaje.dibujar(H, a.p, escenaPara(w, h, g === 'cuenta'), q, g, 99); H.revelar(); const c = document.createElement('canvas'); c.width = H.W; c.height = H.H; c.getContext('2d').putImageData(H.img, 0, 0); return c;
+export function retrato(w, alto, p, s, papelRGB, y, h) { // un dibujo suelto, para la tarjeta: ocupa h, desde y, en una hoja del alto entero
+  const H = hojaNueva(w, alto, s, papelRGB), a = new Personaje.Actor(), [g, q] = POSES[p]; H.vida = 1.25; H.amp = 2.1; a.gesto(g, 0); a.asentar(q);
+  const e = escenaPara(w, h, g === 'cuenta'); e.base += y; e.nube.y += y; Personaje.dibujar(H, a.p, e, q, g, 99); H.revelar(); const c = document.createElement('canvas'); c.width = H.W; c.height = H.H; c.getContext('2d').putImageData(H.img, 0, 0); return c;
 }
