@@ -1,0 +1,32 @@
+/* Cómo se ve. La letra está en letra.css. */
+:root { --papel: #f6f1e6; --tarjeta: #fffefb; --tinta: #1e1b1f; --suave: #6a636c; --raya: #e4dccb; --hundido: #ebe4d5; --azul: #4d63c4; --rojo: #b3402f; --hoja: var(--papel); color-scheme: only light; }
+body { background: var(--papel) var(--grano, none); color: var(--tinta); }
+:focus-visible { outline: none; } [data-teclado] :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+#globo { font-size: 1.2rem; }
+.escenario canvas { -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000), linear-gradient(#0000, #000 5% 96%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
+#aviso { color: var(--suave); font-size: 1.12rem; } #aviso.callado { opacity: 0; }
+#tiempo { font-size: var(--n); border-radius: 20px; color: var(--tinta); opacity: 1; } #tiempo.largo { font-size: calc(var(--n) * .76); }
+#tiempo.festejo { font-size: calc(var(--n) * .94); } #tiempo.festejo.medio { font-size: calc(var(--n) * .52); } #tiempo.festejo.minimo { font-size: calc(var(--n) * .36); }
+#vuelta { color: var(--suave); }
+#paginas { color: var(--suave); } .pagina::after { background: var(--suave); opacity: .38; } .pagina[aria-current]::after { background: var(--tinta); opacity: 1; } .mas { font-size: 1.8rem; line-height: 1; } #paginas .enlace { color: var(--suave); }
+.pastilla small { font-size: 1em; color: var(--suave); } .pastilla { background: var(--tarjeta); border: 1.5px solid var(--raya); border-radius: 22px; } .pastilla.suena { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.boton { background: var(--tinta); color: var(--papel); border-radius: 29px; font-size: 1.4rem; line-height: 1.15; } .boton.calmo { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.boton:active, .pastilla:active, .grilla button:active { transform: scale(.97); } .enlace { font-size: 1.08rem; } .enlace:active, nav button:active { opacity: .5; } .suave { color: var(--suave); } .peligro { color: var(--rojo); }
+.tramos { background: var(--hundido); border-radius: 12px; padding: 3px; } .tramos button { border-radius: 9px; } .tramos button[aria-pressed=true] { background: var(--tarjeta); box-shadow: 0 1px 4px #0002; } .tramos button[aria-pressed=false] { color: var(--suave); }
+.periodo h1 { font-weight: 400; } .periodo h1::first-letter { text-transform: uppercase; } #total { font-size: 3.3rem; line-height: 1.1; } #vacio p { font-size: 1.2rem; }
+#barras { font-size: .84rem; color: var(--suave); } #barras .tope { border-top: 1px solid var(--raya); }
+#reparto, #lista, .grupo { background: var(--tarjeta); border-radius: 16px; overflow: hidden; } #reparto li + li, #lista li + li, .opciones > * + *, .grupo > .fila + .fila { border-top: 1px solid var(--raya); }
+#reparto em, #lista em, #lista time { font-style: normal; } #lista time { color: var(--suave); min-width: 3.1em; }
+nav { border-top: 1px solid var(--raya); font-size: .88rem; line-height: 1.15; color: var(--suave); } nav button[aria-current] { color: var(--tinta); }
+dialog { background: var(--hoja); color: var(--tinta); border-radius: 24px 24px 0 0; } dialog::backdrop { background: #1e1b1f66; } h2 { font-size: 1.6rem; font-weight: 400; line-height: 1.15; }
+.opciones button[aria-pressed=true]::after { content: ''; width: 7px; height: 13px; border: solid var(--azul); border-width: 0 2.6px 2.6px 0; transform: translateY(-2px) rotate(45deg); margin-right: 6px; flex: none; }
+#prueba { background: var(--tinta); color: var(--papel); font-size: .8rem; } .fila select, .fila input, .fila .valor { color: var(--azul); } .fila input:not([type=range], [type=checkbox]):focus-visible, [data-teclado] .fila select:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 5px; } .fila input[type=range] { accent-color: var(--azul); }
+.grilla button { background: var(--tarjeta); border-radius: 14px; } .grilla button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
+.colores button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--tarjeta), 0 0 0 6px var(--tinta); }
+.llave { background: var(--raya); } .llave:checked { background: var(--azul); } .llave::after { background: #fff; box-shadow: 0 1px 3px #0004; }
+.archivada { opacity: .5; } .muestra { border-radius: 14px; box-shadow: 0 2px 14px #0002; }
+#nota { background: var(--tinta); color: var(--papel); border-radius: 24px; } #nota .enlace { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .boton, .pastilla, .grilla button { transition: transform .12s; } .llave::after { transition: left .16s; }
+  dialog[open] { animation: sube .26s cubic-bezier(.2, .8, .2, 1); } @keyframes sube { from { transform: translateY(100%); } }
+}

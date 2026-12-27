@@ -1,0 +1,13 @@
+// La imagen para compartir: 1080 x 1350. PROVISORIA, igual que el personaje.
+import { retrato } from './acompanante.js';
+import { t } from './util.js';
+import { barras as aLapiz } from './barras.js';
+export async function tarjeta({ tiempo, etiqueta, cuando, barras, pose }) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), W = c.width = 1080, H = c.height = 1350, letra = getComputedStyle(document.body).fontFamily;
+  await Promise.all([tiempo, etiqueta, cuando, t('tarjeta'), t('app')].filter(Boolean).map(x => document.fonts.load(`99px ${letra}`, x))).catch(() => {});
+  const alto = barras ? 560 : 720; x.drawImage(retrato(W / 3, H / 3, pose, 3, [246, 241, 230], 30, alto / 3), 0, 0);
+  const escribir = (s, y, n, color) => { x.font = `${n}px ${letra}`; while (x.measureText(s).width > W - 120 && n > 20) x.font = `${n -= 4}px ${letra}`; x.fillStyle = color; x.textAlign = 'center'; x.fillText(s, W / 2, y); };
+  let y = alto + 250; escribir(tiempo, y, 184, '#1e1b1f'); escribir(t('tarjeta'), y += 82, 60, '#1e1b1f'); if (etiqueta || cuando) escribir(etiqueta || cuando, y += 72, 50, '#6a636c');
+  if (barras) x.drawImage(aLapiz(380, 72, barras, Math.max(...barras), 28), 160, 1078, 760, 144);
+  escribir(t('app'), 1290, 44, '#6a636c'); return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
