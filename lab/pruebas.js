@@ -1,7 +1,9 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'fondos-1', serie: 'fondos', nombre: 'Tres fondos para los sueños', fecha: '27 de diciembre, 1:57', nota: 'La misma bici con objetos sueltos, en una mancha de acuarela y adentro de la nubecita.' },
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
+  { id: 'focus-7', serie: 'app', nombre: 'Focus Pomodoro 7', fecha: '27 de diciembre, 1:57', nota: 'Una animación por situación, frases en una nubecita, sueños en el descanso largo, bienvenida y un botón de prueba.' },
   { id: 'focus-6', serie: 'app', nombre: 'Focus Pomodoro 6', fecha: '27 de diciembre, 1:15', nota: 'Opciones, con idioma y modo noche. La cuenta atrás se elige en un desplegable, y el viento y la mariposa pasan más seguido.' },
   { id: 'focus-5', serie: 'app', nombre: 'Focus Pomodoro 5', fecha: '27 de diciembre, 0:52', nota: 'Letra Patrick Hand, un solo botón debajo de la hora, el final en grande y barras a lápiz.' },
   { id: 'focus-4', serie: 'app', nombre: 'Focus Pomodoro 4', fecha: '26 de diciembre, 23:50', nota: 'Igual a la 3, con el fondo siempre claro, aunque el teléfono esté en modo oscuro.' },

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="only light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Tres fondos para los sueños</title>
+<link rel="stylesheet" href="../focus-7/css/letra.css">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; background: #f6f1e6; color: #1e1b1f; font: 1.25rem/1.25 "Patrick Hand", ui-rounded, system-ui, sans-serif; text-align: center; }
+  main { max-width: 430px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 1.9rem; font-weight: 400; margin: 0 16px 6px; } section { padding: 26px 0 10px; } h2 { font-size: 1.5rem; font-weight: 400; margin: 0 16px; } p { margin: 2px 24px 8px; color: #5f5859; } canvas { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tres fondos para los sueños</h1>
+  <section><h2>1. Objetos sueltos</h2><p>Es el que está ahora en la app</p><canvas id="c1" role="img" aria-label="El personaje en bici, con objetos sueltos"></canvas></section>
+  <section><h2>2. Mancha de acuarela</h2><p>El paisaje pintado, en una mancha chica</p><canvas id="c2" role="img" aria-label="El personaje en bici, sobre una mancha pintada"></canvas></section>
+  <section><h2>3. Adentro de la nubecita</h2><p>Se lo ve durmiendo, y soñando</p><canvas id="c3" role="img" aria-label="El personaje duerme, y en su nube anda en bici"></canvas></section>
+</main>
+<script src="../focus-7/arte/lapiz.js"></script>
+<script src="../focus-7/arte/personaje.js"></script>
+<script src="../focus-7/arte/acciones.js"></script>
+<script src="../focus-7/arte/objetos.js"></script>
+<script src="fondos.js"></script>
+<script>
+'use strict';
+// Prueba para elegir, no es la app. La misma bici, dibujada una sola vez, compuesta de tres formas.
+const { W, ACCION } = Acciones, [Y0, Y1] = Objetos.ESCENAS.bici.ventana, ALTO = Y1 - Y0, VIDA = .45, $ = id => document.getElementById(id), lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; };
+const an = document.querySelector('main').clientWidth, S = Math.min(2, devicePixelRatio || 1) * an / W, grano = Lapiz.makeGrain(Lapiz.G, S), hojaDe = (w, h, per, capa = true) => { const o = new Lapiz.Hoja(w, h, S, { capa, per, grain: grano, imageData: (a, b) => new ImageData(a, b) }); o.amp = 1.3 * VIDA; o.vida = .88 * VIDA; o.variant = 0; Acciones.version(o); return o; };
+const volcar = o => { o.revelar(); const c = lienzo(o.W, o.H); c.getContext('2d').putImageData(o.img, 0, 0); return c; };
+const plano = (p, f, per = p.per) => { const o = hojaDe(per || W, p.h, per); f(o, per); return { ...p, im: volcar(o) }; };
+const hoja = hojaDe(W, Y1 + 30, 0), actor = lienzo(hoja.W, hoja.H), ox = x => Math.round(x * S);
+const N = { x: W / 2, y: 132, rx: 168, ry: 112 }, H3 = 400; // la nubecita de la tercera
+function mundo(k, planos, t, dy) { for (const p of planos) { const a = ox(p.per); for (let x = -ox(((p.v * t % p.per) + p.per) % p.per); x < ox(W); x += a) k.drawImage(p.im, x, ox(p.y - Y0 + dy), a, ox(p.h)); } }
+function mascara(cx, cy, rx, ry) { // borde irregular de agua: más cargado en la orilla, como se seca la acuarela
+  const w = ox(W), h = ox(ALTO), im = new ImageData(w, h), G = Lapiz.G;
+  for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const X = x / S - cx, Y = y / S - cy, a = Math.atan2(Y / ry, X / rx), r = Math.hypot(X / rx, Y / ry), n = (k, sd) => Lapiz.noise(Math.cos(a) * k + 9, sd) + Lapiz.noise(Math.sin(a) * k + 4, sd + 1), b = .86 + .10 * n(1.6, 3) + .045 * n(5, 7), d = (b - r) * ry - 6 * grano[(y & (G - 1)) * G + (x & (G - 1))]; im.data[i] = 255 * Lapiz.smooth(0, 4, d) * (.7 + .3 * Math.exp(-((d / 5) ** 2))); }
+  const c = lienzo(w, h); c.getContext('2d').putImageData(im, 0, 0); return c;
+}
+function contorno(n, x, y, rx, ry) { const p = []; for (let i = 0; i < n * 9; i++) { const u = i / 9, a = u / n * Math.PI * 2, r = .87 + .17 * Math.pow(Math.sin((u % 1) * Math.PI), .55) * (.8 + .35 * Lapiz.hash(Math.floor(u) + 3)); p.push([x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r]); } return p; }
+let sueltos, pintados, borde, nubes, durmiente, tapa;
+function armar() {
+  const E = Fondos.FONDOS.bici; sueltos = Objetos.ESCENAS.bici.planos.map(p => plano(p, o => Objetos.plano(o, p))); pintados = E.planos.map(p => plano(p, (o, per) => { o.blanco = [246, 241, 230]; p.f(o, per); })); const ho = hojaDe(W, Acciones.H, 0); Fondos.cielo(ho, E); pintados.cielo = volcar(ho); borde = mascara(W / 2 - 4, 166, 172, 116);
+  const z = contorno(13, N.x, N.y, N.rx, N.ry); tapa = z; nubes = [0, 1, 2].map(v => { const o = hojaDe(W, H3, 0); o.variant = v; Acciones.version(o); const c = Acciones.cerrar(z); o.trazo(c, { w: 4, p: 2.3, seed: 7, wob: .5, tin: 3, tout: 5 }); [[238, 252, 12, 9], [226, 273, 8, 6], [217, 289, 5, 4]].forEach(([a, b, r, q], i) => { const l = Lapiz.curve(Acciones.ovalo(a, b, r, q, 12), true, 2); o.relleno(l, { tapa: 1, white: 1 }); o.trazo(l, { w: 3.2, p: 2, seed: 20 + i, wob: .3, tin: 2, tout: 2 }); }); return volcar(o); });
+  const a = new Personaje.Actor(); a.gesto('duerme', 0); a.asentar(3); durmiente = [0, 1, 2].map(v => { const o = hojaDe(W, H3, 0); o.variant = v; Personaje.dibujar(o, a.p, { w: W, h: H3, cx: W / 2, base: H3 - 14, k: .34 }, 3 + v * .1, 'duerme', 99); return volcar(o); });
+  for (const [id, h] of [['c1', ALTO], ['c2', ALTO], ['c3', H3]]) { $(id).width = ox(W); $(id).height = ox(h); $(id).style.aspectRatio = `${W} / ${h}`; }
+}
+const aparte = () => lienzo(ox(W), ox(ALTO)); let paisaje, pk;
+function pintar(t) {
+  const n = Math.floor(t * 3), v = [0, 3, 1, 4, 2, 5][n % 6]; hoja.variant = v; Acciones.version(hoja); ACCION.bici(hoja, t); hoja.revelar(); actor.getContext('2d').putImageData(hoja.img, 0, 0);
+  const bici = k => k.drawImage(actor, 0, ox(Y0), actor.width, ox(ALTO), 0, 0, actor.width, ox(ALTO)), limpio = id => { const c = $(id), k = c.getContext('2d'); k.clearRect(0, 0, c.width, c.height); return k; };
+  const cielo = k => { k.drawImage(pintados.cielo, 0, -ox(Y0)); mundo(k, pintados, t, 0); };
+  let k = limpio('c1'); mundo(k, sueltos, t, 0); bici(k);
+  paisaje ||= aparte(); pk = paisaje.getContext('2d'); pk.globalCompositeOperation = 'source-over'; pk.clearRect(0, 0, paisaje.width, paisaje.height); cielo(pk); pk.globalCompositeOperation = 'destination-in'; pk.drawImage(borde, 0, 0); k = limpio('c2'); k.drawImage(paisaje, 0, 0); bici(k);
+  k = limpio('c3'); k.drawImage(durmiente[n % 3], 0, 0); k.save(); k.beginPath(); tapa.forEach(([x, y], i) => k[i ? 'lineTo' : 'moveTo'](x * S, y * S)); k.closePath(); k.clip(); k.fillStyle = '#fffefb'; k.fillRect(0, 0, ox(W), ox(H3)); const z = .8; k.translate(ox(N.x) * (1 - z), ox(16)); k.scale(z, z); cielo(k); bici(k); k.restore(); k.drawImage(nubes[n % 3], 0, 0);
+}
+armar(); let antes = 0, t = 1; requestAnimationFrame(function paso(ya) { if (ya - antes > 78) { t += Math.min(.1, (ya - antes) / 1000); antes = ya; pintar(t); } requestAnimationFrame(paso); });
+</script>
+</body>
+</html>

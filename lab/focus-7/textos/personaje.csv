@@ -1,0 +1,21 @@
+﻿id,donde,nota,en,es,ja,ko,de,zh-Hant,zh-Hans,tipo,tono,cuando,serie,parte,estado
+1,"Arriba del personaje, la primera vez que se arranca",Hasta 70 letras,Lock the phone and I'll nap.,Bloqueá el teléfono y duermo un rato.,,,,,,inicio,relleno,arranca,,,sacado
+2,Al cortar antes de tiempo: lo despertaste,Hasta 70 letras,Five more minutes...,Cinco minutos más...,,,,,,queja,relleno,corta,,,relleno
+3,Al cortar antes de tiempo: lo despertaste,Hasta 70 letras,I had just dozed off.,Recién me dormía.,,,,,,queja,relleno,corta,,,relleno
+4,Al cortar antes de tiempo: lo despertaste,Hasta 70 letras,Already? I didn't dream a thing.,¿Ya? Si no soñé nada.,,,,,,queja,relleno,corta,,,relleno
+5,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was a cloud.,Soñé que era una nube.,,,,,,sueno,relleno,bien,,,sacado
+6,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was floating and nobody called.,Soñé que flotaba y nadie me llamaba.,,,,,,sueno,relleno,bien,,,sacado
+7,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed of the sky. It was all mine for a while.,"Soñé con el cielo. Era todo mío, un rato.",,,,,,sueno,relleno,bien,,,sacado
+8,"Tu tiempo, sin nada anotado todavía",Hasta 70 letras,Finish a session and you'll see it here.,Cuando termines una sesión la vas a ver acá.,,,,,,vacio,relleno,vacio,,,relleno
+9,"Tu tiempo, un período sin nada",Hasta 70 letras,Nothing here. I must have been asleep.,Acá no hay nada. Habré dormido.,,,,,,vacio,relleno,periodo vacio,,,relleno
+10,Durante el descanso corto,Hasta 70 letras,"This meeting could have been a nap.","Esta reunión podría haber sido una siesta.",,,,,,chiste,productividad,descanso,,,sin aprobar
+11,Al terminar una sesión,Hasta 70 letras,"I visualized success. I was lying down.","Visualicé el éxito. Estaba acostado.",,,,,,chiste,productividad,termina,,,sin aprobar
+12,"Al abrir la app, sin arrancar",Hasta 70 letras,"I read you should leave your comfort zone. It didn’t say why.","Leí que hay que salir de la zona de confort. No dice para qué.",,,,,,chiste,productividad,abre,,,sin aprobar
+13,Durante el descanso corto,Hasta 70 letras,"As a kid I wanted to be a grown-up. Nobody mentioned the forms.","De chico quería ser grande. Nadie me avisó de los formularios.",,,,,,chiste,vida adulta,descanso,,,sin aprobar
+14,"Al abrir la app, sin arrancar",Hasta 70 letras,"My morning routine starts in the afternoon.","Mi rutina de la mañana empieza a la tarde.",,,,,,chiste,productividad,abre,,,sin aprobar
+15,Durante el descanso corto,Hasta 70 letras,"I bought a plant to feel like an adult. Now two of us are tired.","Compré una planta para sentirme adulto. Ahora somos dos cansados.",,,,,,chiste,vida adulta,descanso,,,sin aprobar
+16,Al terminar una sesión,Hasta 70 letras,"I did nothing today, and got it right the first time.","Hoy no hice nada, y me salió bien a la primera.",,,,,,chiste,productividad,termina,,,sin aprobar
+17,Durante el descanso corto,Hasta 70 letras,"They say rest is part of the job. I’d like a raise.","Dicen que el descanso es parte del trabajo. Pido aumento.",,,,,,chiste,productividad,descanso,,,sin aprobar
+18,"Descanso largo, arriba del sueño",Hasta 70 letras,"I dreamed I was on a bike. It was all downhill.","Soñé que andaba en bici. Era todo bajada.",,,,,,sueno,provisorio,sueno bici,,,sin aprobar
+19,"Descanso largo, arriba del sueño",Hasta 70 letras,"I dreamed of a forest. There was no signal.","Soñé con un bosque. No había señal.",,,,,,sueno,provisorio,sueno bosque,,,sin aprobar
+20,"Descanso largo, arriba del sueño",Hasta 70 letras,"I dreamed of the sea. Nobody asked me for anything.","Soñé con el mar. Nadie me pidió nada.",,,,,,sueno,provisorio,sueno mar,,,sin aprobar
