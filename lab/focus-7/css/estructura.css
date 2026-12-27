@@ -62,6 +62,8 @@ dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; wid
 #nota { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
 
 @media (max-height: 780px) { #tiempo { --n: clamp(3.4rem, min(27vw, 14vh), 7.6rem); } .pastillas { margin-top: 16px; padding-bottom: 20px; min-height: 64px; } #segunda, #paginas { height: 36px; } #segunda { min-height: 0; } } /* con las barras del navegador queda bajo: lo que se achica no es el personaje */
+@media (max-height: 780px) { #globo.nube { padding: 13px 4px 22px; margin-bottom: -14px; font-size: 1.1rem; } #globo.nube span { padding: 6px 20px; max-width: 19.5rem; } #tiempo.festejo { --n: clamp(3.2rem, min(20vw, 10vh), 6rem); } .festejo + #vuelta { min-height: 2.7em; }
+  .pastillas:not(:has(> :not([hidden]))), #vuelta:empty { min-height: 0; margin: 0; padding: 0; } #pagina:has(#vuelta:empty) { margin-bottom: 0; } #pagina:has(#vuelta:empty) + * { margin-top: 24px; } } /* con la nubecita: que no le saque lugar al personaje */
 @media (max-height: 600px) { .pastillas { margin-top: 10px; padding-bottom: 12px; min-height: 56px; } .boton { min-height: 50px; } nav button { min-height: 48px; } }
 @media (max-height: 460px) { #reloj .escenario, #globo { display: none; } #reloj { justify-content: center; } }
 @media (max-width: 400px) { .pastillas { gap: 6px; } .pastilla:not(.redonda) { padding: 0 11px; gap: 6px; } }
