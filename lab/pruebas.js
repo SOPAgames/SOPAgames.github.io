@@ -2,6 +2,7 @@
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
+  { id: 'focus-6', serie: 'app', nombre: 'Focus Pomodoro 6', fecha: '27 de diciembre, 1:15', nota: 'Opciones, con idioma y modo noche. La cuenta atrás se elige en un desplegable, y el viento y la mariposa pasan más seguido.' },
   { id: 'focus-5', serie: 'app', nombre: 'Focus Pomodoro 5', fecha: '27 de diciembre, 0:52', nota: 'Letra Patrick Hand, un solo botón debajo de la hora, el final en grande y barras a lápiz.' },
   { id: 'focus-4', serie: 'app', nombre: 'Focus Pomodoro 4', fecha: '26 de diciembre, 23:50', nota: 'Igual a la 3, con el fondo siempre claro, aunque el teléfono esté en modo oscuro.' },
   { id: 'focus-3', serie: 'app', nombre: 'Focus Pomodoro 3', fecha: '26 de diciembre, 20:25', nota: 'El personaje no se frena, cada tanto pasa algo, y se desliza entre varios relojes guardados.' },
