@@ -14,7 +14,7 @@ p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
 #pagina { width: 100%; display: flex; flex-direction: column; align-items: center; margin-bottom: auto; will-change: transform; }
 html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los textos, para no mostrar botones vacíos */
 #globo { margin-top: auto; flex: none; position: relative; z-index: 1; text-align: center; text-wrap: balance; } #globo span { display: block; position: relative; } #globo canvas { position: absolute; pointer-events: none; }
-#globo.nube { margin: auto 0 -6px; padding: 14px 14px 32px; } #globo.nube span { padding: 12px 22px; max-width: 18.5rem; } #globo.leyenda span { padding: 6px 0 4px; max-width: 20rem; }
+#globo.nube { margin: auto 0 -6px; padding: 16px 14px 40px; } #globo.nube span { padding: 12px 22px; max-width: 18.5rem; } #globo.leyenda span { padding: 6px 0 4px; max-width: 20rem; }
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
 #aviso { min-height: 1.35em; margin-top: 4px; text-align: center; } #aviso.callado { min-height: 0; height: 0; margin: 0; overflow: hidden; } /* su renglón pasa abajo, para que el personaje no salte */

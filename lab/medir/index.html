@@ -14,9 +14,11 @@
   // Cuántas veces por segundo se dibuja el personaje, y cuántas cambia el trazo, tocando botones: /lab/medir/?app=focus-3
   const app = (new URLSearchParams(location.search).get('app') || 'focus-3').replace(/[^a-z0-9-]/g, ''), f = document.querySelector('iframe'), r = document.getElementById('r');
   const GUION = [[1, 'principal', 'empezar'], [5, 'principal', 'pausar'], [8, 'principal', 'seguir'], [11, 'irRegistro', 'tu tiempo'], [12, 'irReloj', 'reloj'], [15, 'personaje', 'toque'], [15.1, 'personaje', 'toque'], [15.2, 'personaje', 'toque'], [15.35, 'personaje', 'toque'], [15.5, 'personaje', 'toque'], [18, 'principal', 'pausar'], [18.3, 'principal', 'seguir'], [18.6, 'principal', 'pausar'], [18.9, 'principal', 'seguir'], [23, 'principal', 'pausar'], [25, 'segunda', 'terminar'], [29, '', 'fin']];
+  const salta = new URLSearchParams(location.search).get('salta'); if (salta) GUION.length = 0; // con &salta=sueno-bici mide esa situación, sin tocar nada
   f.onload = () => {
     const w = f.contentWindow, d = f.contentDocument, P = w.CanvasRenderingContext2D.prototype, poner = P.putImageData, marcas = [], t0 = performance.now(); let costo = 0;
     P.putImageData = function (...a) { if (this.canvas.id === 'personaje') marcas.push([(performance.now() - t0) / 1000, this.canvas.trazo]); return poner.apply(this, a); };
+    const borrar = P.clearRect; P.clearRect = function (...a) { if (this.canvas.id === 'personaje') marcas.push([(performance.now() - t0) / 1000, this.canvas.trazo]); return borrar.apply(this, a); };
     for (const [t, id] of GUION) if (id) setTimeout(() => { const e = d.getElementById(id); e.dispatchEvent(new w.PointerEvent('pointerup', { bubbles: true })); e.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); }, t * 1000);
     setTimeout(() => {
       const L = ['app: ' + app + ' · por medio segundo', ' seg  dibujos  trazos  menor pausa']; let antes = null, ult = 0;
@@ -27,7 +29,7 @@
       r.textContent = L.join('\n') + '\nlisto';
     }, 29500);
   };
-  f.src = `/lab/${app}/?t=${Date.now()}&idioma=es`;
+  f.src = `/lab/${app}/?t=${Date.now()}&idioma=es${salta ? '&rapido&salta=' + encodeURIComponent(salta) : ''}`;
 </script>
 </body>
 </html>
