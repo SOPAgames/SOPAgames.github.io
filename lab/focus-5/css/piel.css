@@ -1,10 +1,10 @@
 /* Cómo se ve. La letra está en letra.css. */
 :root { --papel: #f6f1e6; --tarjeta: #fffefb; --tinta: #1e1b1f; --suave: #6a636c; --raya: #e4dccb; --hundido: #ebe4d5; --azul: #4d63c4; --rojo: #b3402f; --hoja: var(--papel); color-scheme: only light; }
 body { background: var(--papel) var(--grano, none); color: var(--tinta); }
-:focus-visible { outline: none; } [data-teclado] :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+:focus-visible { outline: none; } [data-teclado] :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; } [data-teclado] .grupo :focus-visible { outline-offset: -3px; }
 #globo { font-size: 1.2rem; }
 .escenario canvas { -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000), linear-gradient(#0000, #000 5% 96%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
-#aviso { color: var(--suave); font-size: 1.12rem; } #aviso.callado { opacity: 0; }
+#aviso { color: var(--suave); font-size: 1.12rem; }
 #tiempo { font-size: var(--n); border-radius: 20px; color: var(--tinta); opacity: 1; } #tiempo.largo { font-size: calc(var(--n) * .76); }
 #tiempo.festejo { font-size: calc(var(--n) * .94); } #tiempo.festejo.medio { font-size: calc(var(--n) * .52); } #tiempo.festejo.minimo { font-size: calc(var(--n) * .36); }
 #vuelta { color: var(--suave); }
@@ -14,7 +14,7 @@ body { background: var(--papel) var(--grano, none); color: var(--tinta); }
 .boton:active, .pastilla:active, .grilla button:active { transform: scale(.97); } .enlace { font-size: 1.08rem; } .enlace:active, nav button:active { opacity: .5; } .suave { color: var(--suave); } .peligro { color: var(--rojo); }
 .tramos { background: var(--hundido); border-radius: 12px; padding: 3px; } .tramos button { border-radius: 9px; } .tramos button[aria-pressed=true] { background: var(--tarjeta); box-shadow: 0 1px 4px #0002; } .tramos button[aria-pressed=false] { color: var(--suave); }
 .periodo h1 { font-weight: 400; } .periodo h1::first-letter { text-transform: uppercase; } #total { font-size: 3.3rem; line-height: 1.1; } #vacio p { font-size: 1.2rem; }
-#barras { font-size: .84rem; color: var(--suave); } #barras .tope { border-top: 1px solid var(--raya); }
+#barras { font-size: .95rem; color: var(--suave); } #barras .tope { border-top: 1px solid var(--raya); }
 #reparto, #lista, .grupo { background: var(--tarjeta); border-radius: 16px; overflow: hidden; } #reparto li + li, #lista li + li, .opciones > * + *, .grupo > .fila + .fila { border-top: 1px solid var(--raya); }
 #reparto em, #lista em, #lista time { font-style: normal; } #lista time { color: var(--suave); min-width: 3.1em; }
 nav { border-top: 1px solid var(--raya); font-size: .88rem; line-height: 1.15; color: var(--suave); } nav button[aria-current] { color: var(--tinta); }
