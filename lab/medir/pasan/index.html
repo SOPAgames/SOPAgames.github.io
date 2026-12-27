@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Cada cuánto pasa algo</title>
+<style>body { margin: 0; padding: 12px; background: #333; color: #eee; font: 13px ui-monospace, monospace; display: flex; gap: 16px; } iframe { border: 0; background: #fff; border-radius: 12px; display: block; } pre { line-height: 1.35; }</style>
+</head>
+<body>
+<script>
+  // Con el reloj corriendo, anota cuándo cruza algo la pantalla. A los 120 s simula salir de la app, y a los 126, volver: /lab/medir/pasan/?app=focus-3,focus-5
+  const apps = (new URLSearchParams(location.search).get('app') || 'focus-5').replace(/[^a-z0-9,-]/g, '').split(',');
+  for (const app of apps) {
+    const caja = document.createElement('div'), f = document.createElement('iframe'), r = document.createElement('pre'); f.width = 393; f.height = 690; caja.append(f, r); document.body.append(caja);
+    f.onload = () => {
+      const w = f.contentWindow, d = f.contentDocument; let oculta = false, desde = null, t0; const L = [], seg = () => ((performance.now() - t0) / 1000).toFixed(0);
+      Object.defineProperty(d, 'hidden', { get: () => oculta }); const avisar = x => { oculta = x; d.dispatchEvent(new w.Event('visibilitychange')); L.push(seg() + ' s: ' + (x ? 'se sale de la app' : 'se vuelve')); };
+      setTimeout(() => { t0 = performance.now(); d.getElementById('principal').click(); setTimeout(() => avisar(true), 120e3); setTimeout(() => avisar(false), 126e3);
+        setInterval(() => { const c = d.getElementById('detalle'), hay = c.width > 0; if (hay && desde === null) desde = +seg(); if (!hay && desde !== null) { L.push(`${desde} s: pasó algo, ${seg() - desde} s, lienzo de ${antes}`); desde = null; } var_(c); r.textContent = `${app} · van ${seg()} s\n` + L.join('\n'); }, 500); let antes = ''; const var_ = c => { if (c.width) antes = c.style.width + ' x ' + c.style.height; }; }, 1500);
+    };
+    f.src = `/lab/${app}/?t=${Date.now()}&idioma=es`;
+  }
+</script>
+</body>
+</html>
