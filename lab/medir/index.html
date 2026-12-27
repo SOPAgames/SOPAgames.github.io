@@ -29,6 +29,7 @@
       r.textContent = L.join('\n') + '\nlisto';
     }, 29500);
   };
+  if (new URLSearchParams(location.search).has('calmo')) { const i = setInterval(() => { const w = f.contentWindow; if (!w.location.pathname.includes(app)) return; clearInterval(i); const real = w.matchMedia.bind(w); w.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {} } : real(q); }, 1); } // con &calmo, como un teléfono con Reducir movimiento
   f.src = `/lab/${app}/?t=${Date.now()}&idioma=es${salta ? '&rapido&salta=' + encodeURIComponent(salta) : ''}`;
 </script>
 </body>
