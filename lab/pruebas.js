@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'focus-4', serie: 'app', nombre: 'Focus Pomodoro 4', fecha: '26 de diciembre, 23:50', nota: 'Igual a la 3, con el fondo siempre claro, aunque el teléfono esté en modo oscuro.' },
   { id: 'focus-3', serie: 'app', nombre: 'Focus Pomodoro 3', fecha: '26 de diciembre, 20:25', nota: 'El personaje no se frena, cada tanto pasa algo, y se desliza entre varios relojes guardados.' },
   { id: 'focus-2', serie: 'app', nombre: 'Focus Pomodoro 2', fecha: '26 de diciembre, 19:05', nota: 'Todo lo de la primera tanda: etiquetas, estadísticas, sonidos, tarjeta y el personaje que duerme. Aspecto y personaje provisorios.' },
   { id: 'focus-1', serie: 'app', nombre: 'Focus Pomodoro 1', fecha: '26 de diciembre, 18:54', nota: 'La primera que anduvo. La 2 la reemplaza.' },

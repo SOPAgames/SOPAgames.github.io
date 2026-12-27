@@ -1,0 +1,100 @@
+// Las hojas que suben desde abajo: tiempo, etiquetas, sonido, corregir una sesión y compartir.
+import { D, COLORES, etiqueta, guardarAjustes, guardarEtiqueta, guardarSesion, borrarSesion, reloj, relojNuevo, nombreDe, guardarReloj, borrarReloj } from './datos.js';
+import { $, el, t, duracion, nota } from './util.js';
+import * as P from './puente.js';
+import * as S from './sonidos.js';
+import { tarjeta } from './tarjeta.js';
+
+const hoja = $('hoja'); let alCerrar = null;
+export const probando = { si: false }; // con la hoja de sonido abierta manda ella, no el reloj
+export function abrir(titulo, contenido, cierra, salida = 'listo') {
+  $('titulo').textContent = titulo; $('cerrar').textContent = t(salida); $('adentro').replaceChildren(...contenido.filter(Boolean));
+  alCerrar = cierra; if (!hoja.open) hoja.showModal(); hoja.scrollTop = 0;
+}
+export const cerrar = () => { if (hoja.open) hoja.close(); };
+hoja.addEventListener('close', () => { document.body.append($('nota')); const f = alCerrar; alCerrar = null; f?.(); });
+hoja.addEventListener('click', e => { if (e.target === hoja && e.clientY < hoja.getBoundingClientRect().top) cerrar(); });
+$('cerrar').onclick = cerrar;
+// El teclado del iPhone tapa lo que está pegado abajo: la hoja sube lo que mide el teclado
+window.visualViewport?.addEventListener('resize', () => { const v = visualViewport; document.documentElement.style.setProperty('--teclado', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); });
+
+const tramos = (ops, vale, f) => el('div', { className: 'tramos', role: 'group' }, ...ops.map(([k, x]) => el('button', { type: 'button', textContent: x, 'aria-pressed': k === vale, onclick: () => f(k) })));
+const fila = (texto, control) => el('label', { className: 'fila' }, el('span', { textContent: texto }), control);
+const lista = (vals, vale, rotulo, f) => { const s = el('select', { onchange: () => f(+s.value) }, ...[...new Set([...vals, vale])].sort((a, b) => a - b).map(n => el('option', { value: n, textContent: rotulo(n) }))); s.value = vale; return s; };
+const min = n => t('min', { n }), cada5 = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + i * 5);
+const punto = e => { const i = el('i', { className: 'punto' }); i.style.background = COLORES[e?.color ?? 0]; return i; };
+
+const elegirEtiqueta = vale => { const s = el('select', {}, ...D.etiquetas.filter(e => !e.archivada || e.id === vale).map(e => el('option', { value: e.id, textContent: e.nombre }))); s.value = vale; return s; };
+export function tiempo(cambio, nuevo) { // el reloj que se está mirando, que se guarda solo; o uno nuevo, que se guarda con el botón
+  const a = nuevo || reloj(), varios = nuevo || D.relojes.length > 1, dejar = c => { if (nuevo) Object.assign(nuevo, c); else { guardarReloj(Object.assign(a, c)); cambio(); } }, poner = c => { dejar(c); tiempo(cambio, nuevo); hoja.querySelector('[aria-pressed=true]').focus(); }, pomo = c => poner({ pomo: { ...a.pomo, ...c } });
+  const cuerpo = {
+    pomodoro: () => el('div', { className: 'grupo' },
+      fila(t('trabajo'), lista([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 52, 55, 60, 75, 90, 120], a.pomo.trabajo, min, n => pomo({ trabajo: n }))),
+      fila(t('corto'), lista([1, 2, 3, 5, 8, 10, 15, 17, 20, 30], a.pomo.corto, min, n => pomo({ corto: n }))),
+      nuevo ? null : fila(t('largo'), lista([10, 15, 20, 25, 30, 45, 60], a.pomo.largo, min, n => pomo({ largo: n }))),
+      nuevo ? null : fila(t('cada'), lista([2, 3, 4, 5, 6, 8], a.pomo.cada, n => t('cadaN', { n }), n => pomo({ cada: n })))),
+    cuenta: () => el('div', { className: 'grilla' }, ...[5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 150, 180].map(n => el('button', { type: 'button', textContent: duracion(n * 60000), 'aria-pressed': n === a.cuenta, onclick: () => { if (varios) poner({ cuenta: n }); else { dejar({ cuenta: n }); cerrar(); } } }))),
+    libre: () => el('p', { textContent: t('libreDice') })
+  }[a.modo]();
+  const nombre = varios && el('input', { type: 'text', value: a.nombre, placeholder: nombreDe({ etiqueta: a.etiqueta }), maxLength: 24, enterKeyHint: 'done', autocomplete: 'off', oninput: () => dejar({ nombre: nombre.value.trim() }) }), cual = nuevo && elegirEtiqueta(a.etiqueta);
+  if (nombre) nombre.onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); nombre.blur(); } }; if (cual) cual.onchange = () => { dejar({ etiqueta: cual.value }); nombre.placeholder = nombreDe({ etiqueta: cual.value }); };
+  abrir(t(nuevo ? 'otroReloj' : 'tiempo'), [varios ? el('div', { className: 'grupo' }, fila(t('nombre'), nombre), cual ? fila(t('etiqueta'), cual) : null) : null, tramos(['pomodoro', 'cuenta', 'libre'].map(k => [k, t(k)]), a.modo, modo => poner({ modo })), cuerpo,
+    nuevo ? el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: () => { guardarReloj(nuevo); guardarAjustes({ reloj: nuevo.id }); cambio(); cerrar(); } }) : null,
+    varios && !nuevo ? el('button', { type: 'button', className: 'enlace peligro', textContent: t('borrarReloj'), onclick: () => { const i = borrarReloj(a.id); cambio(); cerrar(); nota(t('relojBorrado', { r: nombreDe(a) }), t('deshacer'), () => { guardarReloj(a, i); guardarAjustes({ reloj: a.id }); cambio(); }); } }) : null], null, nuevo ? 'cancelar' : 'listo');
+}
+export function otroReloj(cambio) { tiempo(cambio, relojNuevo({ etiqueta: (D.etiquetas.find(e => !e.archivada && !D.relojes.some(r => r.etiqueta === e.id)) || {}).id }));
+}
+
+export function etiquetas(vale, elegir, editando) {
+  const l = D.etiquetas.filter(e => editando || !e.archivada).sort((a, b) => a.archivada - b.archivada), volver = () => etiquetas(vale, elegir, editando);
+  const grupo = el('div', { className: 'grupo opciones' }, ...l.map(e => el('button', { type: 'button', className: e.archivada ? 'archivada' : '', ...(editando ? {} : { 'aria-pressed': e.id === vale }), onclick: () => { if (editando) editor(e, volver); else { elegir(e.id); cerrar(); } } }, punto(e), el('span', { textContent: e.nombre }), e.archivada ? el('small', { textContent: t('archivada') }) : null)));
+  abrir(t('etiqueta'), [grupo, el('button', { type: 'button', className: 'enlace', textContent: t('nueva'), onclick: () => editor(null, id => { if (id && !editando) { elegir(id); cerrar(); } else volver(); }) }),
+    editando ? null : el('button', { type: 'button', className: 'enlace suave', textContent: t('editar'), onclick: () => etiquetas(vale, elegir, true) })]);
+}
+function editor(e, volver) {
+  let color = e?.color ?? D.etiquetas.length % COLORES.length;
+  const nombre = el('input', { type: 'text', value: e?.nombre || '', maxLength: 24, enterKeyHint: 'done', autocomplete: 'off' });
+  const colores = el('div', { className: 'colores', role: 'group', 'aria-label': t('color') }, ...COLORES.map((c, i) => { const b = el('button', { type: 'button', 'aria-label': `${t('color')} ${i + 1}`, 'aria-pressed': i === color, onclick: () => { color = i; [...colores.children].forEach((x, j) => x.setAttribute('aria-pressed', j === i)); } }); b.style.background = c; return b; }));
+  const guardar = extra => { const n = nombre.value.trim(); if (!n) return nombre.focus(); const id = e?.id || 'e' + Date.now().toString(36); guardarEtiqueta({ id, archivada: false, ...e, nombre: n, color, ...extra }); volver(id); };
+  const ultima = e && !e.archivada && D.etiquetas.filter(x => !x.archivada).length < 2;
+  nombre.onkeydown = k => { if (k.key === 'Enter') { k.preventDefault(); guardar(); } };
+  abrir(e ? t('editar') : t('nueva'), [el('div', { className: 'grupo' }, fila(t('nombre'), nombre), colores), el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: () => guardar() }),
+    e && !ultima ? el('button', { type: 'button', className: 'enlace', textContent: t(e.archivada ? 'recuperar' : 'archivar'), onclick: () => guardar({ archivada: !e.archivada }) }) : null, e && !e.archivada && !ultima ? el('p', { className: 'suave', textContent: t('archivaDice') }) : null], null, 'cancelar');
+  if (!e) nombre.focus();
+}
+
+export function sonido(cambio, sonando) { // con el reloj corriendo queda sonando; si no, se escucha mientras la hoja está abierta
+  const a = D.ajustes;
+  const ops = el('div', { className: 'grupo opciones' }), dibujar = () => ops.replaceChildren(...[null, ...S.FONDOS].map(k => el('button', { type: 'button', 'aria-pressed': k === a.sonido, onclick: () => { guardarAjustes({ sonido: k }); S.preparar(); S.fondo(k); dibujar(); ops.querySelector('[aria-pressed=true]').focus(); cambio(); } }, el('span', { textContent: t(k || 'silencio') }))));
+  dibujar(); const vol = el('input', { type: 'range', min: 0, max: 100, value: a.volumen * 100, oninput: () => S.volumen(vol.value / 100), onchange: () => guardarAjustes({ volumen: vol.value / 100 }) });
+  const llave = el('input', { type: 'checkbox', className: 'llave', checked: a.campana, onchange: () => { guardarAjustes({ campana: llave.checked }); if (llave.checked) { S.preparar(); S.campana(); } } });
+  abrir(t('sonido'), [ops, el('div', { className: 'grupo' }, fila(t('volumen'), vol), fila(t('campana'), llave))], () => { probando.si = false; if (!sonando()) S.fondo(null); });
+  probando.si = true;
+}
+
+const paraCampo = (ms, zona) => new Date(ms - zona * 60000).toISOString().slice(0, 16);
+export function sesion(s, cambio, dia) { // corregir una que está, o cargar una a mano
+  const nueva = !s, ahora = P.ahora(), zona = s?.zona ?? new Date(ahora).getTimezoneOffset();
+  s = s || { v: 1, id: ahora.toString(36) + 'm', modo: 'mano', tramo: 'trabajo', inicio: dia && paraCampo(ahora, zona).slice(0, 10) !== dia ? Date.parse(dia + 'T09:00Z') + zona * 60000 : ahora - 25 * 60000, zona, objetivo: null, pausas: [], siestas: [], estado: 'completa', etiqueta: reloj().etiqueta, dur: 25 * 60000 };
+  const cual = elegirEtiqueta(s.etiqueta);
+  const empezo = el('input', { type: 'datetime-local', value: paraCampo(s.inicio, zona) }), dur = el('input', { type: 'number', inputMode: 'numeric', min: 1, max: 1440, value: Math.max(1, Math.round(s.dur / 60000)) });
+  const guardar = () => {
+    const n = Math.round(+dur.value), antes = paraCampo(s.inicio, zona) === empezo.value; if (!(n >= 1 && n <= 1440)) return nota(t('rango')); if (!empezo.value) return nota(t('faltaFecha'));
+    const inicio = antes ? s.inicio : Date.parse(empezo.value + 'Z') + zona * 60000; // la hora se escribe en la del lugar donde se hizo
+    const igual = n === Math.max(1, Math.round(s.dur / 60000)), d = igual ? s.dur : n * 60000; if (inicio + (igual && antes ? 0 : d) > ahora + 60000) return nota(t('futuro'));
+    const cambiada = nueva || !igual || !antes; const nuevo = { ...s, inicio, dur: d, fin: cambiada ? inicio + d : s.fin, pausas: cambiada ? [] : s.pausas, etiqueta: cual.value, corregida: s.corregida || cambiada }; guardarSesion(nuevo); cambio(nuevo); cerrar();
+  };
+  abrir(t(nueva ? 'agregar' : 'sesion'), [el('div', { className: 'grupo' }, fila(t('etiqueta'), cual), fila(t('empezo'), empezo), fila(t('duracion'), dur)), el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: guardar }),
+    nueva ? null : el('button', { type: 'button', className: 'enlace peligro', textContent: t('borrar'), onclick: () => { borrarSesion(s.id); cambio(); cerrar(); nota(t('borrada'), t('deshacer'), () => { guardarSesion(s); cambio(s); }); } })], null, 'cancelar');
+}
+
+export function olvidada(tiempoTexto, corregir) { // el reloj libre quedó corriendo horas
+  abrir(t('olvidada'), [el('p', { textContent: t('olvidadaDice', { t: tiempoTexto }) }), el('button', { type: 'button', className: 'boton', textContent: t('corregir'), onclick: corregir }), el('button', { type: 'button', className: 'enlace', textContent: t('sigo'), onclick: cerrar })]);
+}
+
+export async function compartir(datos) { // la imagen se arma antes del toque: el iPhone solo abre el menú si la tiene lista
+  const img = el('img', { className: 'muestra', alt: `${datos.tiempo} ${t('tarjeta')}` }), boton = el('button', { type: 'button', className: 'boton', disabled: true, textContent: t('compartir') }); let archivo, url, con = false, turno = 0;
+  const armar = async () => { const yo = ++turno, b = await tarjeta({ ...datos, etiqueta: con ? datos.etiqueta : null }); if (yo !== turno) return; archivo = new File([b], t('imagen') + '.png', { type: 'image/png' }); URL.revokeObjectURL(url); img.src = url = URL.createObjectURL(b); boton.disabled = false; boton.textContent = t(P.puedeCompartir(archivo) ? 'compartir' : 'bajar'); };
+  const llave = datos.etiqueta ? el('input', { type: 'checkbox', className: 'llave', onchange: () => { con = llave.checked; armar(); } }) : null; boton.onclick = async () => { if (await P.compartir(archivo)) cerrar(); };
+  abrir(t('compartir'), [img, llave ? el('div', { className: 'grupo' }, fila(t('conEtiqueta'), llave)) : null, boton], () => URL.revokeObjectURL(url), 'cerrar'); await armar();
+}

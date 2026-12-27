@@ -1,0 +1,10 @@
+﻿id,donde,nota,en,es,ja,ko,de,zh-Hant,zh-Hans,tipo,tono,cuando,serie,parte,estado
+1,"Arriba del personaje, la primera vez que se arranca",Hasta 70 letras,Lock the phone and I'll nap.,Bloqueá el teléfono y duermo un rato.,,,,,,inicio,relleno,arranca,,,relleno
+2,Al volver enseguida: lo despertaste,Hasta 70 letras,Five more minutes...,Cinco minutos más...,,,,,,queja,relleno,poco,,,relleno
+3,Al volver enseguida: lo despertaste,Hasta 70 letras,I had just dozed off.,Recién me dormía.,,,,,,queja,relleno,poco,,,relleno
+4,Al volver enseguida: lo despertaste,Hasta 70 letras,Already? I didn't dream a thing.,¿Ya? Si no soñé nada.,,,,,,queja,relleno,poco,,,relleno
+5,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was a cloud.,Soñé que era una nube.,,,,,,sueno,relleno,bien,,,relleno
+6,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was floating and nobody called.,Soñé que flotaba y nadie me llamaba.,,,,,,sueno,relleno,bien,,,relleno
+7,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed of the sky. It was all mine for a while.,"Soñé con el cielo. Era todo mío, un rato.",,,,,,sueno,relleno,bien,,,relleno
+8,"Tu tiempo, sin nada anotado todavía",Hasta 70 letras,Finish a session and you'll see it here.,Cuando termines una sesión la vas a ver acá.,,,,,,vacio,relleno,vacio,,,relleno
+9,"Tu tiempo, un período sin nada",Hasta 70 letras,Nothing here. I must have been asleep.,Acá no hay nada. Habré dormido.,,,,,,vacio,relleno,periodo vacio,,,relleno
