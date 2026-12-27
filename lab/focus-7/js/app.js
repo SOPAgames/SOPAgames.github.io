@@ -70,7 +70,7 @@ function listo() { guardarCurso({ cierre: null }); ver(); }
 let frase = null, situo = null;
 // Las siete situaciones: qué hace el personaje, de dónde sale su frase y cuándo se elige otra
 function situacion(en, hecha, c) {
-  if (en) { if (en.estado === 'pausa') return ['pausa', null, 'pausa']; if (en.tramo === 'largo') { const s = SUENOS.includes(en.sueno) ? en.sueno : SUENOS[0]; return ['sueno-' + s, 'sueno ' + s, en.id]; } return en.tramo === 'corto' ? ['descanso', 'descanso', en.id] : ['duerme', null, 'duerme']; }
+  if (en) { if (en.estado === 'pausa') return ['pausa', null, 'pausa']; if (en.tramo === 'largo') { const s = SUENOS.includes(en.sueno) ? en.sueno : SUENOS[0]; return ['sueno-' + s, 'sueno ' + s, en.id + s]; } return en.tramo === 'corto' ? ['descanso', 'descanso', en.id] : ['duerme', null, 'duerme']; }
   if (hecha) return c.cortada ? ['queja', 'corta', hecha.id] : ['contento', 'termina', hecha.id]; return ['calma', recien ? 'abre' : null, recien ? 'abre' : 'calma'];
 }
 function saltar(a) { // para probar: arma la situación de verdad, en los datos del tiempo rápido

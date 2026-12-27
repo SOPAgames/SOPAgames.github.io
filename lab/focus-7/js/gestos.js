@@ -38,4 +38,4 @@ export function taza(hoja, M, T, k, P, t) { // la sostiene entre las manos
   T(l, { w: 4, p: 2.2, seed: 800, wob: .4, tin: 2, tout: 2 }); T(b, { w: 3, p: 1.8, seed: 801, wob: .3, tin: 1, tout: 1 });
   for (let i = 0; i < 2; i++) { const f = (t * .28 + i * .5) % 1, p = []; for (let j = 0; j <= 5; j++) { const u = j / 5; p.push(R(-9 + i * 18 + 6 * Math.sin(u * 5 + t * 1.4 + i * 2), -46 - 26 * f - 26 * u)); } T(curve(p, false, 2), { w: 2.4, p: 1.1 * Math.sin(f * Math.PI), seed: 805 + i, wob: .4, tin: 6, tout: 10 }); }
 }
-Object.assign(G, { calma, duerme, rasca, cafe, contento: t => ({ ...G.cuenta(t), dream: 0, zoom: 1, talk: 0, mo: .5 }) });
+Object.assign(G, { calma, duerme, rasca, cafe, contento: t => { const p = G.cuenta(t); return { ...p, aLx: Math.max(-172, p.aLx), aRx: Math.min(172, p.aRx), dream: 0, zoom: 1, talk: 0, mo: .5 }; } });

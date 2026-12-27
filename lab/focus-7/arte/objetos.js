@@ -37,7 +37,7 @@ const PISOS = {
 const b = BICI.v * BICI.k, v = PASO.v, m = -MAR.v;
 const ESCENAS = { // ventana: qué franja de la escena se ve. cosas: [cuál, x, y, tamaño]
   bici: { ventana: [166, 446], planos: [
-    { per: 980, y: 166, h: 90, v: b * .1, cosas: [['nube', 250, 40, 1], ['nube', 740, 30, .8]] },
+    { per: 980, y: 166, h: 90, v: b * .1, cosas: [['nube', 250, 22, .9], ['nube', 740, 20, .75]] },
     { per: 1040, y: 206, h: 220, v: b * .6, cosas: [['arbol', 160, 210, 1.05], ['farol', 520, 214, 1.1], ['arbol', 790, 208, .8]] },
     { per: BICI.largo * BICI.k, y: 372, h: 76, v: b, piso: ['camino', 52], cosas: [['pasto', 60, 50, 1], ['piedra', 210, 60, 1], ['flor', 300, 66, 1], ['pasto', 470, 60, 1.1], ['flor', 560, 52, .9]] }] },
   bosque: { ventana: [176, 456], planos: [
