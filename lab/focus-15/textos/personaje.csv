@@ -1,0 +1,81 @@
+﻿id,donde,nota,en,es,ja,ko,de,zh-Hant,zh-Hans,tipo,tono,cuando,serie,parte,estado
+1,"Arriba del personaje, la primera vez que se arranca",Hasta 70 letras,Lock the phone and I'll nap.,Bloqueá el teléfono y duermo un rato.,,,,,,inicio,relleno,arranca,,,sacado
+2,Al cortar antes de tiempo,Hasta 70 letras,Five more minutes...,Cinco minutos más...,,,,,,queja,queja,corta,,,sin aprobar
+3,Al cortar antes de tiempo,Hasta 70 letras,I had just dozed off.,Recién me dormía.,,,,,,queja,queja,corta,,,sin aprobar
+4,Al cortar antes de tiempo,Hasta 70 letras,Already? I didn't dream a thing.,¿Ya? Si no soñé nada.,,,,,,queja,queja,corta,,,sin aprobar
+5,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was a cloud.,Soñé que era una nube.,,,,,,sueno,relleno,bien,,,sacado
+6,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed I was floating and nobody called.,Soñé que flotaba y nadie me llamaba.,,,,,,sueno,relleno,bien,,,sacado
+7,Al volver después de un buen rato: cuenta un sueño,Hasta 70 letras,I dreamed of the sky. It was all mine for a while.,"Soñé con el cielo. Era todo mío, un rato.",,,,,,sueno,relleno,bien,,,sacado
+8,"Tu tiempo, sin nada anotado todavía",Hasta 70 letras,Finish a session and you'll see it here.,Cuando termines una sesión la vas a ver acá.,,,,,,vacio,relleno,vacio,,,relleno
+9,"Tu tiempo, un período sin nada",Hasta 70 letras,Nothing here. I must have been asleep.,Acá no hay nada. Habré dormido.,,,,,,vacio,relleno,periodo vacio,,,relleno
+10,Durante el descanso corto,Hasta 70 letras,This meeting could have been a nap.,Esta reunión podría haber sido una siesta.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+11,Al terminar una sesión,Hasta 70 letras,I visualized success. I was lying down.,Visualicé el éxito. Estaba acostado.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+12,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I read you should leave your comfort zone. It didn’t say why.,Leí que hay que salir de la zona de confort. No dice para qué.,,,,,,chiste,pereza,abre,,,sin aprobar
+13,Durante el descanso corto,Hasta 70 letras,As a kid I wanted to be a grown-up. Nobody mentioned the forms.,De chico quería ser grande. Nadie me avisó de los formularios.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+14,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,My morning routine starts in the afternoon.,Mi rutina de la mañana empieza a la tarde.,,,,,,chiste,pereza,abre,,,sin aprobar
+15,Durante el descanso corto,Hasta 70 letras,I bought a plant to feel like an adult. Now two of us are tired.,Compré una planta para sentirme adulto. Ahora somos dos cansados.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+16,Al terminar una sesión,Hasta 70 letras,"I did nothing today, and got it right the first time.","Hoy no hice nada, y me salió bien a la primera.",,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+17,Durante el descanso corto,Hasta 70 letras,They say rest is part of the job. I’d like a raise.,Dicen que el descanso es parte del trabajo. Pido aumento.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+18,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed I was on a bike. It was all downhill.,Soñé que andaba en bici. Era todo bajada.,,,,,,sueno,provisorio,sueno bici,,,sin aprobar
+19,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed of a forest. There was no signal.,Soñé con un bosque. No había señal.,,,,,,sueno,provisorio,sueno bosque,,,sin aprobar
+20,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed of the sea. Nobody asked me for anything.,Soñé con el mar. Nadie me pidió nada.,,,,,,sueno,provisorio,sueno mar,,,sin aprobar
+21,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I woke up full of energy. I’m saving it.,Me levanté con energía. La guardo para mañana.,,,,,,chiste,pereza,abre,,,sin aprobar
+22,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I’m not lazy. I’m on low power mode.,No soy vago. Estoy en modo ahorro.,,,,,,chiste,pereza,abre,,,sin aprobar
+23,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I made a to-do list. That’s one thing done.,Hice una lista de cosas para hacer. Con eso ya hice una.,,,,,,chiste,pereza,abre,,,sin aprobar
+24,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I support waking up early. For others.,Madrugar me parece bien. Para otros.,,,,,,chiste,pereza,abre,,,sin aprobar
+25,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I planned to go running. It passed before I found my socks.,Quise salir a correr. Se me pasó buscando las medias.,,,,,,chiste,pereza,abre,,,sin aprobar
+26,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,The couch and I are getting serious.,El sillón y yo estamos en algo serio.,,,,,,chiste,pereza,abre,,,sin aprobar
+27,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I set five alarms. I slept well between them.,Puse cinco alarmas. Dormí bien entre una y otra.,,,,,,chiste,pereza,abre,,,sin aprobar
+28,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,My plan B was also lying down.,Mi plan B también era acostarme.,,,,,,chiste,pereza,abre,,,sin aprobar
+29,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I rested so much I need a break.,Descansé tanto que necesito una pausa.,,,,,,chiste,pereza,abre,,,sin aprobar
+30,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I went to the gym once. It was closed. I took the hint.,Fui al gimnasio una vez. Estaba cerrado. Entendí la señal.,,,,,,chiste,pereza,abre,,,sin aprobar
+31,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I stretched. That’s today’s workout.,Me estiré. Es todo el deporte de hoy.,,,,,,chiste,pereza,abre,,,sin aprobar
+32,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I meditated for twenty minutes. I snored for fifteen.,Medité veinte minutos. Ronqué quince.,,,,,,chiste,pereza,abre,,,sin aprobar
+33,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,My calendar is full. It says nap seven times.,Tengo la agenda llena. Dice siesta siete veces.,,,,,,chiste,pereza,abre,,,sin aprobar
+34,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,"I went to bed early, so I’m already ahead of tomorrow.",Me acosté temprano. Ya le saqué ventaja a mañana.,,,,,,chiste,pereza,abre,,,sin aprobar
+35,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I can multitask. I avoid several things at once.,Puedo no hacer varias cosas a la vez.,,,,,,chiste,pereza,abre,,,sin aprobar
+36,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I need a hobby. One you can do lying down.,Me hace falta un hobby. Que sea acostado.,,,,,,chiste,pereza,abre,,,sin aprobar
+37,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I closed my eyes to think. I thought for eight hours.,Cerré los ojos para pensar. Pensé ocho horas.,,,,,,chiste,pereza,abre,,,sin aprobar
+38,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,A pillow has two sides. Today I took care of both.,La almohada tiene dos lados. Hoy me ocupé de los dos.,,,,,,chiste,pereza,abre,,,sin aprobar
+39,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I watched a whole marathon. I’m exhausted.,Miré una maratón entera. Estoy agotado.,,,,,,chiste,pereza,abre,,,sin aprobar
+40,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,Five more minutes. I’ve been saying that since March.,Cinco minutos más. Lo vengo diciendo desde marzo.,,,,,,chiste,pereza,abre,,,sin aprobar
+41,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I got out of bed twice today. I went back both times.,Hoy salí de la cama dos veces. Volví las dos.,,,,,,chiste,pereza,abre,,,sin aprobar
+42,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,It’s not late. It’s early for tomorrow.,No es tarde. Es temprano para mañana.,,,,,,chiste,pereza,abre,,,sin aprobar
+43,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,"Sleep is free, and nobody asks for feedback.",Dormir es gratis y nadie te pide opinión.,,,,,,chiste,pereza,abre,,,sin aprobar
+44,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I took the stairs. I live here now.,Subí por la escalera. Ahora vivo acá.,,,,,,chiste,pereza,abre,,,sin aprobar
+45,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,My bed has no idea what day it is. I envy that.,Mi cama no sabe qué día es. La envidio.,,,,,,chiste,pereza,abre,,,sin aprobar
+46,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,They asked me to give it my all. I rolled over.,Me pidieron que diera todo. Di una vuelta en la cama.,,,,,,chiste,pereza,abre,,,sin aprobar
+47,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,Monday and I are not on speaking terms.,El lunes y yo no nos hablamos.,,,,,,chiste,pereza,abre,,,sin aprobar
+48,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I started a book. It made a decent pillow.,"Empecé un libro. Como almohada, muy bueno.",,,,,,chiste,pereza,abre,,,sin aprobar
+49,"La frase del día: al abrir la app, y en el link para mandar",Hasta 70 letras,I left everything for later. Later is full too.,Dejé todo para después. Después también está lleno.,,,,,,chiste,pereza,abre,,,sin aprobar
+50,"Al arrancar, los primeros segundos",Hasta 70 letras,Wake me when it’s over.,Despertame cuando termine.,,,,,,chiste,sueño,arranca,,,sin aprobar
+51,"Al arrancar, los primeros segundos",Hasta 70 letras,Go ahead. I’m already gone.,Empezá nomás. Yo ya me fui.,,,,,,chiste,sueño,arranca,,,sin aprobar
+52,"Al arrancar, los primeros segundos",Hasta 70 letras,One of us has to sleep. I’ll do it.,Uno de los dos tiene que dormir. Voy yo.,,,,,,chiste,sueño,arranca,,,sin aprobar
+53,"Al arrancar, los primeros segundos",Hasta 70 letras,Just resting my eyes.,Cierro los ojos un segundo.,,,,,,chiste,sueño,arranca,,,sin aprobar
+54,"Al arrancar, los primeros segundos",Hasta 70 letras,"If anyone asks, I’m in a meeting.","Si preguntan por mí, estoy en una reunión.",,,,,,chiste,sueño,arranca,,,sin aprobar
+55,"Al arrancar, los primeros segundos",Hasta 70 letras,"I’ll lie down, so I don’t make noise.","Me acuesto, así no hago ruido.",,,,,,chiste,sueño,arranca,,,sin aprobar
+56,"Al arrancar, los primeros segundos",Hasta 70 letras,I’m here with you. Lying down.,Yo te acompaño. Acostado.,,,,,,chiste,sueño,arranca,,,sin aprobar
+57,"Al arrancar, los primeros segundos",Hasta 70 letras,Don’t tell me how it ends.,No me cuentes el final.,,,,,,chiste,sueño,arranca,,,sin aprobar
+58,Al terminar una sesión,Hasta 70 letras,We did it. I handled the sleeping.,Lo hicimos. Yo me encargué de dormir.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+59,Al terminar una sesión,Hasta 70 letras,Didn’t move a finger. Flawless.,No moví un dedo. Impecable.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+60,Al terminar una sesión,Hasta 70 letras,I slept all by myself.,Dormí sin ayuda de nadie.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+61,Al terminar una sesión,Hasta 70 letras,Another nap delivered on time.,Otra siesta entregada a tiempo.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+62,Al terminar una sesión,Hasta 70 letras,That nap belongs on my résumé.,Esta siesta va al currículum.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+63,Al terminar una sesión,Hasta 70 letras,Not sure what you did. My part went great.,No sé qué hiciste vos. Lo mío salió perfecto.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+64,Al terminar una sesión,Hasta 70 letras,I met all my goals. There were none.,Cumplí todos mis objetivos. No tenía ninguno.,,,,,,chiste,orgullo por no hacer nada,termina,,,sin aprobar
+65,Durante el descanso corto,Hasta 70 letras,I answered an email. They answered back. That’s how it starts.,Respondí un mail. Me contestaron. Así empieza.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+66,Durante el descanso corto,Hasta 70 letras,Being an adult is groaning every time you sit down.,Ser adulto es hacer un ruido cada vez que te sentás.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+67,Durante el descanso corto,Hasta 70 letras,They asked for a quick chat. I brought a pillow.,Me pidieron cinco minutos para charlar. Llevé almohada.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+68,Durante el descanso corto,Hasta 70 letras,I paid the bills. Nobody clapped.,Pagué las cuentas. Nadie aplaudió.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+69,Durante el descanso corto,Hasta 70 letras,I own a drawer full of cables. No idea what they’re for.,Tengo un cajón lleno de cables. No sé de qué son.,,,,,,chiste,trabajo y vida adulta,descanso,,,sin aprobar
+70,Al cortar antes de tiempo,Hasta 70 letras,I was at the good part.,Estaba en la mejor parte.,,,,,,queja,queja,corta,,,sin aprobar
+71,Al cortar antes de tiempo,Hasta 70 letras,Fine. I’m up.,Bueno. Ya estoy despierto.,,,,,,queja,queja,corta,,,sin aprobar
+72,Al cortar antes de tiempo,Hasta 70 letras,I had just found the right position.,Justo había encontrado la posición.,,,,,,queja,queja,corta,,,sin aprobar
+73,Al cortar antes de tiempo,Hasta 70 letras,I’ll pretend I slept.,Voy a hacer como que dormí.,,,,,,queja,queja,corta,,,sin aprobar
+74,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed my bed took off. I stayed under the covers.,Soñé que mi cama salía volando. Yo no me destapé.,,,,,,sueno,provisorio,sueno cama,,,sin aprobar
+75,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed I was counting sheep. One of them gave me a ride.,Soñé que contaba ovejas. Una me llevó.,,,,,,sueno,provisorio,sueno oveja,,,sin aprobar
+76,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed I was driving a train. I had no plans to stop.,Soñé que manejaba un tren. No pensaba parar.,,,,,,sueno,provisorio,sueno tren,,,sin aprobar
+77,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed of a mountain of paperwork. I went down it.,Soñé con una montaña de papeles. La bajé en trineo.,,,,,,sueno,provisorio,sueno trineo,,,sin aprobar
+78,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed of all my missing socks. They were doing fine.,Soñé con las medias que perdí. Estaban lo más bien.,,,,,,sueno,provisorio,sueno globo,,,sin aprobar
+79,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed I met a fish in a tie. He was running late.,Soñé con un pez de corbata. Llegaba tarde.,,,,,,sueno,provisorio,sueno buceo,,,sin aprobar
+80,"Descanso largo, arriba del sueño",Hasta 70 letras,I dreamed it was raining. I had nowhere to be.,Soñé que llovía. No tenía que ir a ningún lado.,,,,,,sueno,provisorio,sueno lluvia,,,sin aprobar

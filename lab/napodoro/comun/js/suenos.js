@@ -5,12 +5,13 @@ export const SUENOS = Object.keys(Objetos.ESCENAS);
 const W = Acciones.W, lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; };
 let clara = false, cual = null, S = 0, K = 0, E = null, hoja, actor, frente, planos = [], obra = 0, grano, dueno = null;
 const nueva = (w, h, per, sola) => new Lapiz.Hoja(w, h, S, { ...(clara ? Asp.DIA : Asp.hoja()), sola, capa: true, per, grain: grano(S), imageData: (a, b) => new ImageData(a, b) });
+const seVa = p => p.piso?.[0] === 'agua' || p.piso?.[0] === 'papeles'; // el piso que se pierde hacia abajo
 const zoom = (w, h) => Math.min(w / (E.ancho || W), h / (E.ventana[1] - E.ventana[0]));
 export function preparar(id, w, h, dpr, granoDe, quien, enNube = false) { // quien: es uno solo, y lo usan el personaje y la nubecita. En la nubecita siempre es de día, porque va sobre blanco. Los planos se pintan de a uno, para no trabar
   soltar(); clara = enNube; cual = id; dueno = quien; E = Objetos.ESCENAS[id]; grano = granoDe; K = zoom(w, h); S = Math.min(3, dpr * K);
   hoja = nueva(W, E.ventana[1] + 30, 0, Asp.esNoche() && !clara ? .25 : 1); actor = lienzo(hoja.W, hoja.H); planos = E.planos.map(() => null); let i = 0;
   const paso = () => { const p = E.planos[i], H = nueva(p.per, p.h, p.per); H.amp = .8; H.vida = .6; H.variant = 0; Acciones.version(H); Objetos.plano(H, p); H.revelar(); const c = lienzo(H.W, H.H), x = c.getContext('2d'); x.putImageData(H.img, 0, 0);
-    if (p.piso?.[0] === 'agua') { x.globalCompositeOperation = 'destination-in'; const g = x.createLinearGradient(0, H.H * .5, 0, H.H * .97); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); x.fillStyle = g; x.fillRect(0, 0, H.W, H.H); }
+    if (seVa(p)) { x.globalCompositeOperation = 'destination-in'; const g = x.createLinearGradient(0, H.H * .5, 0, H.H * .97); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); x.fillStyle = g; x.fillRect(0, 0, H.W, H.H); }
     planos[i++] = c; if (i < E.planos.length) obra = setTimeout(paso, 16); }; paso();
 }
 export function soltar() { clearTimeout(obra); cual = E = hoja = actor = frente = null; planos = []; }
@@ -30,7 +31,7 @@ export function pintar(cx, t, variante, vida) {
   hoja.vida = vida * .88; hoja.amp = 1.3 * vida; hoja.variant = variante; Acciones.version(hoja); Acciones.ACCION[cual](hoja, t);
   const d = hoja.revelar(); actor.getContext('2d').putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]); cx.clearRect(0, 0, cv.width, cv.height);
   // Los planos y él parten del mismo lugar (x0): contando los planos desde el borde de la pantalla, las ruedas subían corridas de la loma
-  const grupo = del => E.planos.forEach((p, i) => { const im = planos[i]; if (!im || !!p.delante !== del) return; const an = Math.round(p.per * z); let x = Math.round(x0 - ((p.v * t % p.per) + p.per) % p.per * z); while (x > 0) x -= an; for (; x < cv.width; x += an) if (x + an > 0) cx.drawImage(im, x, Math.round(base + (p.y - y0) * z), an, Math.round(p.h * z)); });
+  const grupo = del => E.planos.forEach((p, i) => { const im = planos[i]; if (!im || !!p.delante !== del) return; const an = Math.round(p.per * z); const b = !p.llano && E.baja, m = b ? cv.height * .3 : 0; let x = Math.round(x0 - ((p.v * t % p.per) + p.per) % p.per * z); while (x > -m) x -= an; if (b) { const px = x0 + b.x * z, py = base + (b.y - y0) * z; cx.save(); cx.translate(px, py); cx.rotate(b.baja); cx.translate(-px, -py); } for (; x < cv.width + m; x += an) if (x + an > -m) cx.drawImage(im, x, Math.round(base + (p.y - y0) * z), an, Math.round(p.h * z)); if (b) cx.restore(); });
   grupo(false); cx.drawImage(actor, 0, y0 * S, actor.width, actor.height - y0 * S, x0, base, W * z, (actor.height / S - y0) * z); grupo(true);
-  if (E.planos.some(p => p.piso?.[0] === 'agua')) { const g = cx.createLinearGradient(0, cv.height - 85 * z, 0, cv.height); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); cx.globalCompositeOperation = 'destination-in'; cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height); cx.globalCompositeOperation = 'source-over'; } // el agua se va borrando: si no, se corta en línea recta
+  if (E.planos.some(seVa)) { const g = cx.createLinearGradient(0, cv.height - 85 * z, 0, cv.height); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); cx.globalCompositeOperation = 'destination-in'; cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height); cx.globalCompositeOperation = 'source-over'; } // el agua se va borrando: si no, se corta en línea recta
 }
