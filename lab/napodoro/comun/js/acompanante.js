@@ -64,7 +64,3 @@ function cuadro(yo) { // no se congela nunca mientras se ve. La batería se cuid
   if (!seVe()) return; const activo = Personaje.GESTOS[POSES[pose]?.[0]]?.activo, enSueno = esSueno(pose), doble = (activo ? activo(t - actor.t0) : !RESPIRA[pose]) || ya - cambio < 1200; // al cambiar de pose y en los gestos grandes, dos dibujos por trazo
   reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(10, 1000 / (crece ? 30 : enSueno ? 20 : doble ? 12 : 6) - costo - 8, costo * (enSueno ? .6 : 1.5))); // en los sueños, 20: con 12 los rayos de la bici caían casi en el mismo lugar en cada dibujo, y la rueda parecía quieta. Y en un teléfono lento descansa más de lo que trabaja
 }
-export function retrato(w, alto, p, s, y, h) { // un dibujo suelto, para la tarjeta: ocupa h, desde y, en una hoja del alto entero
-  const H = hojaNueva(w, alto, s), a = new Personaje.Actor(), [g, q] = POSES[p]; H.vida = VIDA; H.amp = 1.7 * VIDA; a.gesto(g, 0); a.asentar(q);
-  const e = escenaPara(w, h, g === 'cuenta'); e.base += y; e.nube.y += y; Personaje.dibujar(H, a.p, e, q, g, 99); H.revelar(); const c = document.createElement('canvas'); c.width = H.W; c.height = H.H; c.getContext('2d').putImageData(H.img, 0, 0); return c;
-}

@@ -38,9 +38,9 @@ export function widgets(/* { hoy, semana } en milisegundos */) {}
 
 // Mandar y bajar archivos
 export const LINK = 'https://sopa.games/lab/napodoro/'; // LA ÚNICA dirección de las invitaciones. Roque tiene que decidir si las apps cuelgan de Animalada: hacerlo antes de salir, porque los links ya mandados no deberían cambiar
-export async function compartirLink(url) { // false si solo se pudo copiar
-  if (navigator.share) try { await navigator.share({ url }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
-  try { await navigator.clipboard.writeText(url); return false; } catch { return null; }
+export async function compartirLink(url, text) { // false si solo se pudo copiar
+  if (navigator.share) try { await navigator.share(text ? { text, url } : { url }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
+  try { await navigator.clipboard.writeText(text ? `${text} ${url}` : url); return false; } catch { return null; }
 }
 export function puedeCompartir(archivo) { try { return !!navigator.canShare?.({ files: [archivo] }); } catch { return false; } }
 export async function compartir(archivo) { // true si se compartió, null si la persona se arrepintió

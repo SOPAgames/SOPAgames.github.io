@@ -3,6 +3,7 @@
 const PRUEBAS = [
   { id: 'fondos-1', serie: 'fondos', nombre: 'Tres fondos para los sueños', fecha: '27 de diciembre, 1:57', nota: 'La misma bici con objetos sueltos, en una mancha de acuarela y adentro de la nubecita.' },
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
+  { id: 'focus-14', serie: 'app', nombre: 'Napodoro 14', fecha: '28 de diciembre, 16:45', nota: 'Suena al tocar el botón y al despertarlo, tu tiempo se comparte con un link, y los fondos se distinguen más, de día y de noche.' },
   { id: 'focus-13', serie: 'app', nombre: 'Napodoro 13', fecha: '28 de diciembre, 15:20', nota: 'El sueño va en una nube grande, el fondo cambia de color según trabajás o descansás, la pausa no se cierra sola y Tu tiempo apila tus temas.' },
   { id: 'focus-12', serie: 'app', nombre: 'Napodoro 12', fecha: '28 de diciembre, 13:00', nota: 'Duerme abajo mientras sueña arriba, el descanso lo empezás vos, y la frase se manda como un link animado.' },
   { id: 'focus-11', serie: 'app', nombre: 'Napodoro 11', fecha: '28 de diciembre, 11:20', nota: 'Al terminar lo ves soñar a pantalla completa y lo despertás vos. Bosque y riego corregidos, y en gratis queda un sueño y el ruido blanco.' },
