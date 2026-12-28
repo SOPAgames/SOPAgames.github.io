@@ -7,7 +7,7 @@ let clara = false, cual = null, S = 0, K = 0, E = null, hoja, actor, frente, pla
 const nueva = (w, h, per, sola) => new Lapiz.Hoja(w, h, S, { ...(clara ? Asp.DIA : Asp.hoja()), sola, capa: true, per, grain: grano(S), imageData: (a, b) => new ImageData(a, b) });
 const zoom = (w, h) => Math.min(w / (E.ancho || W), h / (E.ventana[1] - E.ventana[0]));
 export function preparar(id, w, h, dpr, granoDe, quien, enNube = false) { // quien: es uno solo, y lo usan el personaje y la nubecita. En la nubecita siempre es de día, porque va sobre blanco. Los planos se pintan de a uno, para no trabar
-  soltar(); clara = enNube; cual = id; dueno = quien; E = Objetos.ESCENAS[id]; grano = granoDe; K = zoom(w, h); S = Math.min(2.6, dpr * K);
+  soltar(); clara = enNube; cual = id; dueno = quien; E = Objetos.ESCENAS[id]; grano = granoDe; K = zoom(w, h); S = Math.min(3, dpr * K);
   hoja = nueva(W, E.ventana[1] + 30, 0, Asp.esNoche() && !clara ? .25 : 1); actor = lienzo(hoja.W, hoja.H); planos = E.planos.map(() => null); let i = 0;
   const paso = () => { const p = E.planos[i], H = nueva(p.per, p.h, p.per); H.amp = .8; H.vida = .6; H.variant = 0; Acciones.version(H); Objetos.plano(H, p); H.revelar(); const c = lienzo(H.W, H.H), x = c.getContext('2d'); x.putImageData(H.img, 0, 0);
     if (p.piso?.[0] === 'agua') { x.globalCompositeOperation = 'destination-in'; const g = x.createLinearGradient(0, H.H * .5, 0, H.H * .97); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); x.fillStyle = g; x.fillRect(0, 0, H.W, H.H); }

@@ -32,7 +32,7 @@ function texturaDelFondo() { // el mismo papel del dibujo, repetido en toda la a
   document.documentElement.style.setProperty('--grano', `url(${c.toDataURL()}) 0 0 / ${lado}px`);
 }
 function medir() { // el sueño ocupa todo el ancho de la pantalla; él, no más de 360. Arriba de él sobra un poco de hoja, para que saltar o cambiar de tamaño no lo corte
-  const lugar = cv.parentElement, r = lugar.getBoundingClientRect(), sue = !!esSueno(pose), enReloj = lugar.id === 'escenario', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
+  const lugar = cv.parentElement, r = { width: lugar.offsetWidth, height: lugar.offsetHeight }, sue = !!esSueno(pose), enReloj = lugar.id === 'escenario', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
   if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { crece = tam && W === w && !grande ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco
   if (W === w && H === h && sue === grande && !vieja) return; vieja = false; grande = sue;
   w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
