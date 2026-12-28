@@ -22,7 +22,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
 #aviso { min-height: 1.35em; margin-top: 4px; text-align: center; } #aviso.callado { min-height: 0; height: 0; margin: 0; overflow: hidden; } /* su renglón pasa abajo, para que el personaje no salte */
-#tiempo { --n: clamp(3.8rem, 27vw, 7.6rem); height: calc(var(--n) * 1); padding: 0 12px; line-height: .95; white-space: nowrap; } #tiempo.festejo { white-space: normal; text-wrap: balance; }
+#tiempo { --n: clamp(3.8rem, 27vw, 7.6rem); height: calc(var(--n) * 1); padding: 0 12px; line-height: .95; white-space: nowrap; } #tiempo.festejo { white-space: normal; text-wrap: balance; } #tiempo:disabled { pointer-events: none; } /* si no, se traga el toque que salta a la frase */
 #vuelta { min-height: 1.35em; margin-top: 6px; text-align: center; white-space: pre-line; } .festejo + #vuelta { min-height: calc(2.7em + 6px); }
 .pastillas { display: flex; justify-content: center; gap: 8px; margin-top: 20px; padding-bottom: 26px; min-height: 70px; max-width: 100%; }
 .pastilla { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; } .pastilla span { overflow: hidden; text-overflow: ellipsis; } .pastilla small { flex: none; } .pastilla small:empty { display: none; }
