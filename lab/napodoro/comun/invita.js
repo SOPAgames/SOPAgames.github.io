@@ -4,7 +4,7 @@ import * as N from './js/nube.js';
 import * as Bo from './js/boton.js';
 import { $ } from './js/dom.js';
 const { frase: fija, copiado, avance, tope, min, hmin, h } = document.body.dataset, m = +(/^\?m=(\d{1,5})(&|$)/.exec(location.search) || [])[1]; // solo un número, y que entre en el período: de la dirección no sale ningún texto
-const va = avance && m >= 1 && m <= +tope, pone = (x, v) => x.replace(/\{(\w)\}/g, (_, k) => v[k]), H = Math.floor(m / 60), M = m % 60, frase = va ? pone(avance, { t: H ? M ? pone(hmin, { h: H, n: M }) : pone(h, { h: H }) : pone(min, { n: M }) }) : fija; let guion = [], duerme = false;
+const va = avance && m >= 1 && m <= +tope, pone = (x, v) => x.replace(/\{(\w)\}/g, (_, k) => v[k]), H = Math.floor(m / 60), M = m % 60, frase = va ? pone(avance, { t: (H ? M ? pone(hmin, { h: H, n: M }) : pone(h, { h: H }) : pone(min, { n: M })).replaceAll(' ', '\u00a0') }) : fija; let guion = [], duerme = false;
 const luego = (s, f) => guion.push(setTimeout(f, s * 1000));
 function empezar() { guion.forEach(clearTimeout); guion = []; duerme = false; luego(5.5, () => A.mostrar('cae', true)); luego(8.5, () => { duerme = true; }); }
 A.montar($('personaje')); A.pintarDeNuevo(); A.mostrar('calma'); N.lugar($('globo')); N.decir(frase); Bo.montar(); empezar();
