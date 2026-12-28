@@ -17,7 +17,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 #globo, .globo, #proNube { flex: none; position: relative; z-index: 1; text-align: center; text-wrap: balance; } .nube span, .leyenda span { display: block; position: relative; } .nube .contorno { position: absolute; pointer-events: none; }
 .nube { margin: 0 0 -6px; padding: 16px 14px 40px; } .nube span { padding: 12px 22px; max-width: 18.5rem; } .leyenda span { padding: 6px 0 4px; max-width: 20rem; }
 .escena span { padding: 4px 16px; } .suenito { display: block; width: var(--sueno); height: calc(var(--sueno) * .66); } #piensa.alta { min-height: 118px; align-items: flex-end; }
-#mandar { position: absolute; right: 0; bottom: 2px; } .avion { min-height: 44px; display: flex; align-items: center; gap: 5px; } #compartirPeriodo { margin: -14px auto 10px; } .avion svg { width: 21px; height: 21px; }
+#mandar { position: absolute; right: 0; bottom: -38px; z-index: 2; } .avion { min-height: 44px; display: flex; align-items: center; gap: 5px; } #compartirPeriodo { margin: -14px auto 10px; } .avion svg { width: 21px; height: 21px; }
 #hora { position: relative; } #editar { position: absolute; left: calc(100% - 8px); top: 50%; width: 44px; height: 44px; margin-top: -24px; display: grid; place-items: center; }
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
@@ -71,7 +71,7 @@ dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; wid
 #nota { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
 
 @media (max-height: 780px) { #tiempo { --n: clamp(3.4rem, min(27vw, 14vh), 7.6rem); } .pastillas { margin-top: 16px; padding-bottom: 20px; min-height: 64px; } #segunda, #paginas { height: 36px; } #segunda { min-height: 0; } } /* con las barras del navegador queda bajo: lo que se achica no es el personaje */
-@media (max-height: 780px) { #piensa { --sueno: 140px; } #globo.nube { padding: 13px 4px 22px; margin-bottom: -14px; font-size: 1.1rem; } #globo.nube span { padding: 6px 20px; max-width: 19.5rem; } #globo.escena span { padding: 0 14px; } #piensa.alta { min-height: 82px; } #mandar { bottom: -40px; z-index: 2; } #tiempo.festejo { --n: clamp(3.2rem, min(20vw, 10vh), 6rem); } .festejo + #vuelta { min-height: 2.7em; }
+@media (max-height: 780px) { #piensa { --sueno: 140px; } #globo.nube { padding: 13px 4px 22px; margin-bottom: -14px; font-size: 1.1rem; } #globo.nube span { padding: 6px 20px; max-width: 19.5rem; } #globo.escena span { padding: 0 14px; } #piensa.alta { min-height: 82px; } #tiempo.festejo { --n: clamp(3.2rem, min(20vw, 10vh), 6rem); } .festejo + #vuelta { min-height: 2.7em; }
   .pastillas:not(:has(> :not([hidden]))) { min-height: 20px; margin: 0; padding: 0; } } /* con la nubecita: que no le saque lugar al personaje */
 @media (max-height: 600px) { .pastillas { margin-top: 10px; padding-bottom: 12px; min-height: 56px; } .boton { min-height: 50px; } nav button { min-height: 48px; } }
 @media (max-height: 460px) { #reloj .escenario, #piensa { display: none; } #reloj { justify-content: center; } }
