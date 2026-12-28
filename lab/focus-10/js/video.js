@@ -9,7 +9,7 @@ import { t } from './util.js';
 const W = 360, H = 450, S = 2, FPS = 15, DURA = 5, VUELTA = [0, 3, 1, 4, 2, 5], respira = () => new Promise(ok => setTimeout(ok));
 function renglones(x, texto, ancho) { // en japonés y chino no hay espacios: ahí corta por letra
   const p = /\s/.test(texto) ? texto.split(/(?<=\s)/) : [...texto], hacerlo = a => { const r = ['']; for (const s of p) if (r.at(-1) && x.measureText((r.at(-1) + s).trimEnd()).width > a) r.push(s); else r[r.length - 1] += s; return r.map(s => s.trim()); };
-  const n = hacerlo(ancho).length; let a = ancho; while (a > 60 && hacerlo(a - 6).length === n) a -= 6; return hacerlo(a); // el mismo largo en todos los renglones
+  const n = hacerlo(ancho).length, oraciones = texto.split(/(?<=[.?!])\s+/); if (n > 1 && oraciones.length === n && oraciones.every(s => x.measureText(s).width <= ancho)) return oraciones; let a = ancho; while (a > 60 && hacerlo(a - 6).length === n) a -= 6; return hacerlo(a); // el mismo largo en todos los renglones
 }
 async function escena(frase) {
   const c = document.createElement('canvas'), x = c.getContext('2d', { alpha: false }), letra = getComputedStyle(document.body).fontFamily; c.width = W * S; c.height = H * S; await Promise.all([frase, t('app'), t('queEs')].map(s => document.fonts.load(`40px ${letra}`, s))).catch(() => {});
