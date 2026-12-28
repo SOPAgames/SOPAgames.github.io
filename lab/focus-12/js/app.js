@@ -74,7 +74,7 @@ function ver() {
   const [uno, f1, calmo, dos, f2] = s ? s.estado === 'pausa' ? [t('seguir'), seguir, 0, t('terminar'), terminar] : descansando ? [t('saltar'), terminar, 0] : [t('pausar'), pausar, 1]
     : hecha ? c.descansa ? [t(M.tramoDeDescanso(ciclo, pm) === 'largo' ? 'descansarLargo' : 'descansar'), () => arrancar(M.tramoDeDescanso(ciclo, pm)), 0, t('saltarChico'), listo] : [t('listo'), listo, 0] : [t(en ? 'cambiar' : 'empezar'), () => arrancar(), 0];
   poner('principal', uno); $('principal').onclick = f1; $('principal').classList.toggle('calmo', !!calmo); poner('segunda', dos || ''); $('segunda').onclick = f2 || null; puntos();
-  const [pose, cuando, clave] = situacion(en, hecha, c), mira = pantalla === 'reloj'; if (mira && !$('pro').open) { A.mudar($(suena ? 'durmiendo' : 'escenario')); if (suena) Su.correr($('soñado'), sonado(hecha.id), A.granoDe); else Su.parar(); } if (mira) A.mostrar(pose, true); if (mira && clave !== situo) { situo = clave; pensar(cuando, pose, en); }
+  const [pose, cuando, clave] = situacion(en, hecha, c), mira = pantalla === 'reloj'; if (mira && !$('pro').open) { A.mudar($(suena ? 'durmiendo' : 'escenario')); if (suena) $('globitos').dataset.duerme = pose; if (suena) Su.correr($('soñado'), sonado(hecha.id), A.granoDe); else Su.parar(); } if (mira) A.mostrar(pose, true); if (mira && clave !== situo) { situo = clave; pensar(cuando, pose, en); }
   if (!H.probando.si) S.fondo(concentrado() ? son : null);
   const f = M.finPrevisto(en || {}); P.cancelarAviso(); if (f) P.programarAviso({ fecha: f, titulo: t('app'), texto: t(en.tramo !== 'trabajo' ? 'finDescanso' : 'listo') }); P.relojBloqueado(en);
   pasaAlgo(); latir();
@@ -110,7 +110,7 @@ function saltar(a) { // para probar: arma la situación de verdad, en los datos 
   if (que === 'pro') { guardarAjustes({ pago: null }); recien = true; ver(); return Pro.ofrecer(); } if (que === 'mandar') { recien = true; ver(); return mandar(); }
   if (que === 'abre') { recien = true; return ver(); } if (que === 'descanso') return arrancar('corto'); M.velocidad(60);
   if (que === 'sueno') { arrancar('largo'); guardarCurso({ sesion: { ...ses(), sueno: cual } }); return ver(); }
-  arrancar(); const atras = ms => guardarCurso({ sesion: { ...ses(), inicio: ses().inicio - ms } }); if (que === 'pausa') { atras(8000); pausar(); } if (que === 'corta') { atras(12000); terminar(); } if (que === 'termina') { atras(ses().objetivo / 60); alDia(false); ver(); }
+  arrancar(); const atras = ms => guardarCurso({ sesion: { ...ses(), inicio: ses().inicio - ms } }); if (que === 'pausa') { atras(8000); pausar(); } if (que === 'corta') { atras(12000); terminar(); } if (que === 'termina') { atras(ses().objetivo / 60); alDia(false); ver(); A.alFinal(); }
 }
 let vueltas = '';
 function hora() {
