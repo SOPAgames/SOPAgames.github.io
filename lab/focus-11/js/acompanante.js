@@ -1,0 +1,69 @@
+// Lo que acompaña al reloj. PROVISORIO: el personaje de tinta y color, copiado de la prueba 2.
+// El reloj solo le dice qué pasó (mostrar), y esta pieza decide cómo se ve. Se puede cambiar entera sin tocar lo demás.
+/* global Lapiz, Personaje */
+import * as Asp from './aspecto.js';
+import * as Su from './suenos.js';
+import { taza, lecho, planta, regadera, almohada } from './gestos.js';
+const POSES = { calma: ['calma', 1.2], duerme: ['duerme', 1.8], pausa: ['rasca', 2], cafe: ['cafe', 1], estira: ['estira', 1.2], riega: ['riega', 3], antifaz: ['antifaz', 9], cae: ['cae', 9], cama: ['cama', 9], vuelta: ['vuelta', 9], queja: ['quejoso', 5.3], sueno: ['cuenta', 1.5], contento: ['contento', 1.5] }; // gesto, y el momento que mejor lo muestra
+for (const x of ['duerme', 'antifaz', 'cae']) for (const y of ['contento', 'sobresalto']) POSES[`${y}-${x}`] = [`${y}-${x}`, 9]; // cómo se despierta, según cómo se había dormido
+const RESPIRA = { calma: 1, duerme: 1 }; // movimientos chicos y lentos: alcanza con pocos dibujos por segundo
+const VIDA = .45, TRAZOS = 3; // cuánto vibra el lápiz (el nivel 1 de las pruebas, el que eligió Roque) y cuántas veces por segundo cambia
+const esSueno = p => p?.startsWith('sueno-') ? p.slice(6) : null;
+let alTrazar = null, entera = false; export const cuandoTrace = f => { alTrazar = f; }; // la nubecita vibra al mismo ritmo
+const CORTE = /^(sueno|queja|cama|antifaz|riega|.+-(cae|antifaz))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
+export function conCosas(e, p, t) { // le suma a la escena lo que usa en ese gesto, y dónde está en el segundo t
+  if (p === 'cafe') e.encima = (H, M, T, k, P) => taza(H, M, T, k, P, t); if (p === 'cama') e.fondo = (H, Q, T, k) => lecho(H, Q, T, k, 1 - Lapiz.smooth(.75, 1, t)); if (p.endsWith('cae')) e.fondo = (H, Q, T, k) => almohada(H, Q, T, k, t, p.split('-')[0]);
+  if (p === 'riega') { const Q = (x, y) => [e.cx + x * e.k * .78, e.base - y * e.k * .78]; e.encima = (H, M, T, k) => planta(H, T, k, t, Q); e.delante = (H, M, T, k, P) => regadera(H, M, T, k, P, t, Q); } return e;
+}
+const actor = new Personaje.Actor(), granos = {};
+let cv, cx, ojo, hoja, w = 0, h = 0, pose = null, t = 0, cambio = 0, antes = 0, reloj = 0, turno = 0, trazo = 0, desde = 0, vieja = false, tope = 3, tam = 0, crece = null, grande = false;
+
+export function escenaPara(w, h, conNube, fijo) { // fijo: el tamaño, si no sale del lugar
+  const k = fijo || (conNube ? Math.min((w - 12) / 350, (h - 20) / 462) : Math.min((w - 12) / 430, (h - 24) / 350)), base = Math.round(h - 20 * Math.max(.6, k));
+  return { w, h, cx: w / 2, base, k, nube: { x: w / 2 - 4 * k, y: base - 296 * k * .84 - 60 * k - 64 * k, rx: 140 * k, ry: 64 * k } };
+}
+export const granoDe = s => granos[s] ||= Lapiz.makeGrain(Lapiz.G, s);
+const hojaNueva = (w, h, s) => new Lapiz.Hoja(w, h, s, { ...Asp.hoja(), grain: granoDe(s), imageData: (a, b) => new ImageData(a, b) });
+export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); ojo = new ResizeObserver(medir); ojo.observe(cv.parentElement); }
+export function mudar(lugar) { if (cv.parentElement !== lugar) { ojo.disconnect(); lugar.append(cv); ojo.observe(lugar); tam = 0; } medir(); mover(); } // es uno solo: va a la pantalla que se esté mirando
+export function pintarDeNuevo() { vieja = true; medir(); texturaDelFondo(); } // al arrancar y al pasar de día a noche
+function texturaDelFondo() { // el mismo papel del dibujo, repetido en toda la app: si no, se ve el rectángulo donde está el personaje
+  const s = 2, lado = Lapiz.G / s, H = hojaNueva(lado, lado, s), c = document.createElement('canvas'); c.width = H.W; c.height = H.H; c.getContext('2d').putImageData(H.img, 0, 0);
+  document.documentElement.style.setProperty('--grano', `url(${c.toDataURL()}) 0 0 / ${lado}px`);
+}
+function medir() { // el sueño ocupa todo el ancho de la pantalla; él, no más de 360. Arriba de él sobra un poco de hoja, para que saltar o cambiar de tamaño no lo corte
+  const lugar = cv.parentElement, r = lugar.getBoundingClientRect(), sue = !!esSueno(pose), enReloj = lugar.id === 'escenario', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
+  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { crece = tam && W === w && !grande ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco
+  if (W === w && H === h && sue === grande && !vieja) return; vieja = false; grande = sue;
+  w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
+  hoja = sue ? null : hojaNueva(w, h, s); if (hoja) { hoja.vida = VIDA; hoja.amp = 1.7 * VIDA; } else Su.soltar(); cv.width = sue ? w * s : hoja.W; cv.height = sue ? h * s : hoja.H; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  entera = true; if (pose) pintar();
+}
+const crecer = ya => { if (crece) { const u = Math.min(1, (ya - crece.desde) / 800); tam = crece.de + (crece.a - crece.de) * u * u * (3 - 2 * u); if (u === 1) crece = null; } return tam; };
+function pintar() {
+  const ya = performance.now(), sue = esSueno(pose); if (ya - desde > 1000 / TRAZOS - 25) { desde = ya; cv.trazo = ++trazo; alTrazar?.(trazo); } const va = [0, 3, 1, 4, 2, 5][trazo % 6]; // el trazo lleva su propio ritmo, se dibuje lo que se dibuje: atado a los dibujos, después de cada toque temblaba acelerado
+  if (sue) { if (!Su.listo(sue, 'el')) Su.preparar(sue, w, h, Math.min(3, devicePixelRatio || 1), granoDe, 'el'); entera = true; return Su.pintar(cx, t, va, VIDA); }
+  const g = POSES[pose][0], esc = conCosas(escenaPara(w, h, false, crecer(ya)), pose, t - actor.t0); hoja.variant = va;
+  Personaje.dibujar(hoja, actor.p, esc, t, g, 99);
+  const d = hoja.revelar(); if (entera) { entera = false; cx.putImageData(hoja.img, 0, 0); } else if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
+}
+export function mostrar(p, seguido, deCero) { // seguido: pasa de una pose a la otra; si no, cambia por corte. deCero: viniendo de un sueño, el gesto arranca desde el principio
+  if (p === pose) return; const antesP = esSueno(pose) ? null : pose; pose = p; cv.classList.toggle('sueno', !!esSueno(p)); cambio = performance.now(); if (!!esSueno(p) !== grande) medir(); if (esSueno(p)) return mover(); if (antesP === null) Su.soltar(); const [g, q] = POSES[p];
+  if (!antesP) { actor.gesto(g, RESPIRA[p] || deCero ? t : t - q); actor.asentar(t); } else if (seguido && !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae')) actor.gesto(g, t); else actor.corte(g, t);
+  mover();
+}
+export function alFinal() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto
+export function mover() { const yo = ++turno, ya = performance.now(); if (ya - antes > 1000) antes = ya; clearTimeout(reloj); if (w && pose && seVe()) cuadro(yo); } // el turno deja un solo bucle vivo: sin él, un toque a destiempo sumaba otro
+const seVe = () => !document.hidden && cv.offsetParent !== null;
+export function quieto() { turno++; clearTimeout(reloj); }
+function cuadro(yo) { // no se congela nunca mientras se ve. La batería se cuida con pocos dibujos por segundo
+  if (yo !== turno) return; const ya = performance.now(), dt = Math.min(.4, (ya - antes) / 1000); antes = ya;
+  t += dt; actor.avanzar(dt, t); pintar();
+  const costo = performance.now() - ya; if (costo > 90 && tope > 2) { tope = 2; w = 0; medir(); }
+  if (!seVe()) return; const activo = Personaje.GESTOS[POSES[pose]?.[0]]?.activo, enSueno = esSueno(pose), doble = (activo ? activo(t - actor.t0) : !RESPIRA[pose]) || ya - cambio < 1200; // al cambiar de pose y en los gestos grandes, dos dibujos por trazo
+  reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(10, 1000 / (crece ? 30 : enSueno ? 20 : doble ? 12 : 6) - costo - 8, costo * (enSueno ? .6 : 1.5))); // en los sueños, 20: con 12 los rayos de la bici caían casi en el mismo lugar en cada dibujo, y la rueda parecía quieta. Y en un teléfono lento descansa más de lo que trabaja
+}
+export function retrato(w, alto, p, s, y, h) { // un dibujo suelto, para la tarjeta: ocupa h, desde y, en una hoja del alto entero
+  const H = hojaNueva(w, alto, s), a = new Personaje.Actor(), [g, q] = POSES[p]; H.vida = VIDA; H.amp = 1.7 * VIDA; a.gesto(g, 0); a.asentar(q);
+  const e = escenaPara(w, h, g === 'cuenta'); e.base += y; e.nube.y += y; Personaje.dibujar(H, a.p, e, q, g, 99); H.revelar(); const c = document.createElement('canvas'); c.width = H.W; c.height = H.H; c.getContext('2d').putImageData(H.img, 0, 0); return c;
+}
