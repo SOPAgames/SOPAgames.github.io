@@ -90,14 +90,14 @@ function pensar(cuando, pose, en) { // la nubecita: qué piensa, y en qué momen
 }
 function despierto() { fin.fase = 2; const x = fin.frase ||= F.decir('termina'); decir(() => N.decir(x)); manda(x); }
 function apurar() { // un toque en la pantalla salta derecho a la frase
-  const c = aca(D.curso.cierre); if (pantalla !== 'reloj' || ses() || !c || c.cortada || c.id !== fin.id || fin.fase === 2) return; guion.forEach(clearTimeout); guion = []; fin.fase = 2; ver(); A.yaDespierto(); despierto();
+  const c = aca(D.curso.cierre); if (pantalla !== 'reloj' || ses() || !c || c.cortada || c.id !== fin.id || fin.fase === 2) return; guion.forEach(clearTimeout); guion = []; fin.fase = 2; ver(); A.alFinal(); despierto();
 }
 function saltar(a) { // para probar: arma la situación de verdad, en los datos del tiempo rápido
   const [que, cual, como] = a.split(':'); fijo = [cual, como]; guardarCurso({ sesion: null, cierre: null }); if (que === 'bienvenida') return ir(que); const r = reloj(); if (r.modo !== 'pomodoro') guardarReloj({ ...r, modo: 'pomodoro' }); if (pantalla !== 'reloj') ir('reloj'); situo = null;
   if (que === 'pro') { guardarAjustes({ pago: null }); recien = true; ver(); return Pro.ofrecer(); } if (que === 'mandar') { recien = true; ver(); return H.mandar(pensada, true); }
   if (que === 'abre') { recien = true; return ver(); } if (que === 'descanso') return arrancar('corto'); M.velocidad(60);
   if (que === 'sueno') { arrancar('largo'); guardarCurso({ sesion: { ...ses(), sueno: cual } }); return ver(); }
-  arrancar(); const atras = ms => guardarCurso({ sesion: { ...ses(), inicio: ses().inicio - ms } }); if (que === 'pausa') { atras(8000); pausar(); } if (que === 'corta') { atras(12000); terminar(); } if (que === 'termina') { atras(ses().objetivo / 60); alDia(false); ver(); }
+  arrancar(); const atras = ms => guardarCurso({ sesion: { ...ses(), inicio: ses().inicio - ms } }); if (que === 'pausa') { atras(8000); pausar(); } if (que === 'corta') { atras(12000); terminar(); } if (que === 'termina') { atras(ses().objetivo / 60); alDia(false); ver(); A.alFinal(); }
 }
 let vueltas = '';
 function hora() {

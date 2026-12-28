@@ -50,7 +50,7 @@ export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si
   if (!antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && (sigue(antesP, p) || !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae'))) actor.gesto(g, t); else actor.corte(g, t);
   mover();
 }
-export function yaDespierto() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto
+export function alFinal() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto
 export function mover() { const yo = ++turno, ya = performance.now(); if (ya - antes > 1000) antes = ya; clearTimeout(reloj); if (hoja && pose && seVe()) cuadro(yo); } // el turno deja un solo bucle vivo: sin él, un toque a destiempo sumaba otro
 const seVe = () => !document.hidden && cv.offsetParent !== null;
 export function quieto() { turno++; clearTimeout(reloj); }
