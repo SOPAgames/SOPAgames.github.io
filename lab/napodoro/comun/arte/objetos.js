@@ -83,19 +83,19 @@ const ESCENAS = { // ventana: qué franja de la escena se ve. cosas: [cuál, x, 
     { per: OVEJA.per * 2, y: 251, h: 195, v: OVEJA.v, piso: ['pasto', 180], cosas: [['valla', OVEJA.valla, 180, 1], ['valla', OVEJA.valla + OVEJA.per, 180, 1], ['arbol', 285, 179, 1], ['pasto', 210, 179, 1.1], ['flor', 380, 180, 1.1], ['pasto', 660, 179, 1.2], ['arbol', 742, 179, .8], ['flor', 830, 180, 1]] }] },
   tren: { ventana: [170, 448], ancho: 262, planos: [
     { per: 900, y: 168, h: 80, v: 14, cosas: [['nube', 160, 34, .8], ['nube', 620, 30, .95]] },
-    { per: TREN.per, y: 290, h: 142, v: TREN.v, cosas: [...TREN.paradas.map((x, i) => ['anden', x, 134, 1.12, i]), ['arbol', 90, 136, 1.05], ['poste', 560, 136, 1.05], ['arbol', 700, 136, .85], ['poste', 830, 136, 1.05], ['pino', 1290, 136, 1]] },
+    { per: TREN.per, y: 250, h: 182, v: TREN.v, cosas: [...TREN.paradas.map((x, i) => ['anden', x, 174, 1.12, i]), ['arbol', 90, 176, 1.05], ['poste', 560, 176, 1.05], ['arbol', 700, 176, .85], ['poste', 830, 176, 1.05], ['pino', 1290, 176, 1]] },
     { per: 840, y: 412, h: 32, v: TREN.v, piso: ['via', 14], cosas: [] }] },
   trineo: { ventana: [176, 466], ancho: 262, baja: TRINEO, planos: [
     { per: 900, y: 176, h: 80, v: 18, llano: 1, cosas: [['nube', 250, 30, .85], ['nube', 700, 34, .7]] },
     { per: TRINEO.per, y: 312, h: 180, v: TRINEO.v, piso: ['papeles', 90], cosas: [['carpeta', 150, 92, 1.1], ['taza', 330, 88, 1.2], ['carpeta', 530, 92, 1.15, 2], ['taza', 800, 88, 1]] }] },
   globo: { ventana: [140, 452], ancho: 262, planos: [
     { per: 860, y: 150, h: 170, v: 20, cosas: [['nube', 130, 40, .8], ['nube', 430, 120, .7], ['nube', 700, 50, .95]] },
-    { per: 760, y: 366, h: 84, v: 58, piso: ['pasto', 80], cosas: [['tender', 210, 80, .95], ['arbol', 420, 80, .62], ['tender', 610, 80, .8]] }] },
+    { per: 760, y: 326, h: 124, v: 58, piso: ['pasto', 120], cosas: [['tender', 210, 120, .95], ['arbol', 420, 120, .62], ['tender', 610, 120, .8]] }] },
   buceo: { ventana: [176, 458], ancho: 262, planos: [
     { per: 780, y: 190, h: 150, v: 24, cosas: [['cardumen', 200, 40, .9], ['burbujas', 420, 110, .8], ['cardumen', 600, 84, .7]] },
     { per: 880, y: 300, h: 150, v: BUCEO.v, piso: ['arena', 122], cosas: [['alga', 90, 126, 1.1], ['coral', 260, 126, 1], ['estrella', 390, 134, 1], ['alga', 520, 126, .85], ['burbujas', 640, 100, 1], ['coral', 730, 126, .8]] }] },
   lluvia: { ventana: [142, 456], ancho: 262, planos: [
-    { per: 960, y: 166, h: 246, v, cosas: [['pino', 120, 241, 1.15], ['farol', 400, 241, 1.35], ['arbol', 640, 241, 1.3], ['pino', 830, 241, .9]] },
+    { per: 960, y: 126, h: 286, v, cosas: [['pino', 120, 281, 1.15], ['farol', 400, 281, 1.35], ['arbol', 640, 281, 1.3], ['pino', 830, 281, .9]] },
     { per: 780, y: 354, h: 90, v, piso: ['tierra', 48], cosas: [['pasto', 80, 52, 1.2], ['charco', 200, 74, 1], ['caracol', 330, 56, 1], ['hongo', 450, 54, 1], ['charco', 570, 76, 1.15], ['pasto', 690, 52, 1.1]] }] }
 };
 function plano(h, p) { if (p.piso) PISOS[p.piso[0]](h, p.per, p.piso[1], p.piso[2]); p.cosas.forEach(([c, x, y, e, sd], i) => { for (const d of [-p.per, 0, p.per]) if (x + d > -120 && x + d < p.per + 120) COSAS[c](h, x + d, y, e, sd === undefined ? 40 + i * 13 : sd); }); }

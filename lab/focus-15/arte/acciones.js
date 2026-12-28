@@ -211,7 +211,7 @@ const TECHO = { x: 206, y: 226, r: 1.02 };
 function lluvia1(ho, T, t) { for (let i = 0; i < 32; i++) { const v = t * (1.25 + .3 * hash(i)) + hash(i * 7), f = frac(v), n = Math.floor(v), x = 20 + 380 * hash(n * 13 + i * 5) - 34 * f, y = 70 + 370 * f, l = 13 + 9 * hash(i * 3); if (y > TECHO.y - 40 && Math.abs(x - TECHO.x) < 108) continue; const o = ovalo(x, y, 1.5, l * .6, 8, .12); ho.relleno(o, { white: .9 }); lavado(ho, o, C.mar, 1.1); } }
 function paraguas(ho, T, q, t, dos, uno, atras) { // el tallo va con el brazo de lejos, atrás del cuerpo: así nunca le cruza la cara
   const h = q.S(1.2, 138), E = q.V(h, 44, 10 + 6 * dos), m = marco(E[0] - 54 + 2 * uno, E[1] - 112 - 2 * dos, TECHO.r, .06 * uno - .03), p = vivo(HOJA.map(z => m(z[0], z[1] * .72)), 590, 1.2, 40);
-  if (atras) { brazo(ho, T, q, h, q.V(h, 26, -34), E, { seed: 21, detras: 1 }); const ta = curve([[E[0] - 3, E[1] + 20], [E[0], E[1]], [E[0] + 1, E[1] - 44], [E[0] - 14, E[1] - 88], m(0, 6)], false, 3); T(ta, { w: 8, p: 2.5, seed: 591, wob: .3, tin: 1, tout: 1 }); return; }
+  if (atras) { brazo(ho, T, q, q.V(h, -30, -8), q.V(h, 26, -34), E, { seed: 21, detras: 1 }); const ta = curve([[E[0] - 3, E[1] + 20], [E[0], E[1]], [E[0] + 1, E[1] - 44], [E[0] - 14, E[1] - 88], m(0, 6)], false, 3); T(ta, { w: 8, p: 2.5, seed: 591, wob: .3, tin: 1, tout: 1 }); return; }
   pieza(ho, T, p, C.ocre, 1, { seed: 593, w: 5.4, p: 2.4 }); for (const z of [[0, 72], [-92, 12], [94, 12], [-44, 54], [46, 56]]) T(curve([m(0, -3), m(z[0] * .5, z[1] * .34), m(z[0] * .86, z[1] * .72 * .86)], false, 2), { w: 3.2, p: 1.4, seed: 594 + z[0], wob: .4, tin: 1, tout: 6 });
   for (let i = 0; i < 7; i++) { const v = t * 2.1 + i * .41, f = frac(v), n = Math.floor(v), x = -80 + 160 * hash(n * 7 + i), b = m(x, (58 - Math.abs(x) * .42) * .72), s = hash(n + i) > .5 ? 1 : -1; gota(ho, T, b[0] + s * 13 * f, b[1] - 4 - 52 * f * (1 - f), 2 * (1 - f * .6), 600 + i, 0); } // rebotan arriba
   for (const [x, y, i] of [[-103, 8, 0], [105, 6, 1], [-91, 28, 2]]) { const f = frac(t * .9 + i * .37), b = m(x, y), c = f < .45 ? 0 : Math.pow((f - .45) / .55, 2); gota(ho, T, b[0], b[1] + 5 + c * 170, 1.2 + 2 * smooth(0, .4, f), 610 + i, 1.57); } // y chorrea de las puntas
@@ -316,6 +316,7 @@ function gomon(ho, T, A, q, atras) { // un aro acostado: primero la mitad de atr
 }
 
 // ==================== HERRAMIENTAS DE LOS SUEÑOS QUE SIGUEN ====================
+// El brazo de lejos arranca 30 más adentro que el hombro: si no, asoma la punta cortada al costado del cuerpo
 const marco = (x0, y0, k, rot) => { const c = cos(rot), s = sin(rot); return (x, h) => [x0 + (x * c + h * s) * k, y0 - (-x * s + h * c) * k]; }; // un objeto inclinado: x para adelante, h para arriba
 const pieza = (ho, T, pts, col, d, o) => { ho.relleno(pts, { tapa: 1, white: 1 }); if (col) lavado(ho, pts, col, d); T(cerrar(pts), Object.assign({ w: 4, p: 2, wob: .4, tin: 1, tout: 2 }, o)); };
 const color = (ho, pts, col, w, p, seed) => { for (const [b, i] of [['r', 0], ['v', 1], ['z', 2]]) ho.trazo(pts, { buf: b, w, p: -Math.log(col[i] / 255) * p, seed, wob: .3, tin: 2, tout: 4 }); }; // lápiz de color
@@ -334,7 +335,7 @@ function cama(ho, t) {
   for (const x of [-196, 200]) pieza(ho, T, [m(x - 9, 44), m(x - 7, 4), m(x + 7, 4), m(x + 9, 44)], C.tronco, 1.3, { seed: 806 + x }); // patas de atrás
   pieza(ho, T, vivo(curve([[-262, 6], [-258, 200], [-246, 224], [-224, 224], [-214, 200], [-214, 6]].map(z => m(z[0], z[1])), false, 2), 807, .8, 40), C.tronco, 1.05, { seed: 807 });
   pieza(ho, T, vivo(curve([[-222, 100], [-236, 150], [-226, 208], [-196, 226], [-158, 210], [-150, 150], [-160, 104]].map(z => m(z[0], z[1])), true, 2), 808, 1.2, 40), C.cielo, .5, { seed: 808 }); // almohada
-  { const h = S(1.2, 150); brazo(ho, T, q, h, V(h, lerp(34, 44, ale), lerp(-22, 26, ale)), V(h, lerp(76, 58, ale), lerp(-26, 98 + 7 * sin(t * 12), ale)), { seed: 21, detras: 1 }); }
+  { const h = S(1.2, 150); brazo(ho, T, q, V(h, -30, -8), V(h, lerp(34, 44, ale), lerp(-22, 26, ale)), V(h, lerp(76, 58, ale), lerp(-26, 98 + 7 * sin(t * 12), ale)), { seed: 21, detras: 1 }); }
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
   pieza(ho, T, [[-232, 32], [-232, 66], [236, 66], [236, 32]].map(z => m(z[0], z[1])), C.tronco, 1.05, { seed: 810 });
   // la punta de la frazada flamea atrás; el resto le tapa las piernas
@@ -364,7 +365,7 @@ function oveja(ho, t) {
   { const n = marco(...m(76, 20 + 3 * sin(TAU * f - .5) * (1 - j)), 1, rot + .12), c = vivo(curve([[-15, 13], [2, 18], [17, 10], [28, -6], [25, -17], [12, -18], [-4, -13], [-15, -3]].map(z => n(z[0], z[1])), true, 2), 851, .7, 30);
     pieza(ho, T, c, C.gris, 1.35, { seed: 851, w: 4.6, p: 2.3 }); pieza(ho, T, curve([[-9, 8], [-22, 4 + 5 * lag], [-27, -7 + 6 * lag], [-16, -8 + 3 * lag], [-7, 0]].map(z => n(z[0], z[1])), true, 2), C.gris, 1.9, { seed: 853 });
     pieza(ho, T, rulos(n, -4, 19, 15, 9, 6, 1), C.arena, .3, { seed: 855 }); const e = n(9, 3), o = ovalo(e[0], e[1], 3.4, 3.8, 10); ho.relleno(o, { tapa: 1, white: 1 }); T(cerrar(o), { w: 2.4, p: 1.6, seed: 857, wob: .1, tin: 1, tout: 1 }); T([n(4.5, 4.4), n(13.5, 4)], { w: 4.6, p: 2.4, seed: 858, wob: .2, tin: 1, tout: 1 }); ho.relleno(ovalo(...n(9.6, 1.4), 1.7, 1.7, 8), { add: 3 }); T([n(22, -7), n(24, -9)], { w: 3, p: 1.9, seed: 859, wob: .1, tin: 1, tout: 1 }); T([n(24, -14), n(16, -13)], { w: 3, p: 1.7, seed: 860, wob: .3, tin: 1, tout: 2 }); }
-  { const h = S(1.1, 140), E = V(h, lerp(46, 40, j), lerp(-52, 92, smooth(.35, .8, en))); brazo(ho, T, q, h, V(h, 44, lerp(-20, 22, j)), E, { seed: 21, detras: 1, r: 21 }); }
+  { const h = S(1.1, 140), E = V(h, lerp(46, 40, j), lerp(-52, 92, smooth(.35, .8, en))); brazo(ho, T, q, V(h, -30, -8), V(h, 44, lerp(-20, 22, j)), E, { seed: 21, detras: 1, r: 21 }); }
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
   { const A = q.M(18, 34), E = m(20 + 5 * lag, -17 - 3 * j); pierna(ho, T, q, A, [(A[0] + E[0]) / 2 + 13, (A[1] + E[1]) / 2 - 3], E, .15 - .5 * j * u - rot, { seed: 60 }); }
   { const h = S(-1.15, 138), E = m(44, 33); brazo(ho, T, q, h, V(h, 40, -58), E, { seed: 27, r: 21 }); }
@@ -384,7 +385,7 @@ function tren(ho, t) {
   for (const [x, h, r] of [[-134, 58, -.12], [-114, 60, .2], [-125, 73, .04]]) { const n = marco(...m(x, h - sac * .8), 1, r); pieza(ho, T, vivo(curve([[-17, -8], [-20, 0], [-16, 9], [0, 7], [16, 9], [20, 0], [17, -8], [0, -7]].map(z => n(z[0], z[1])), true, 2), 877 + x, .5, 24), x < -130 ? C.cielo : C.mostaza, .5, { seed: 877 + x }); }
   pieza(ho, T, [[-150, 22], [-153, 54], [-99, 54], [-102, 22]].map(z => m(z[0], z[1])), C.indigo, .8, { seed: 880 }); T([m(-152, 47), m(-100, 47)], { w: 2.6, p: 1.3, seed: 881, wob: .3, tin: 1, tout: 1 });
   const ru = (x, r, sd) => { const c = m(x, r), a = s / r, o = vivo(cerrar(curve(ovalo(c[0], c[1], r, r, 16), true, 2)), sd, .5, 30); ho.relleno(o, { tapa: 1, white: 1 }); lavado(ho, o, C.mostaza, .9); for (let i = 0; i < 5; i++) { const z = a + i / 5 * TAU; T([[c[0] + cos(z) * 2, c[1] + sin(z) * 2], [c[0] + cos(z) * r * .86, c[1] + sin(z) * r * .86]], { w: 3, p: 1.5, seed: sd + i, wob: .2, tin: 1, tout: 1 }); } T(o, { w: 5.4, p: 2.4, seed: sd + 6, wob: .3, tin: 1, tout: 1 }); return [c[0] + cos(a) * r * .55, c[1] + sin(a) * r * .55]; };
-  { const h = S(1.15, 142); brazo(ho, T, q, h, V(h, 40, -10), m(38, 82), { seed: 21, detras: 1, r: 21 }); }
+  { const h = S(1.15, 142); brazo(ho, T, q, V(h, -30, -8), V(h, 40, -10), m(38, 82), { seed: 21, detras: 1, r: 21 }); }
   T([m(36, 60), m(41, 88)], { w: 5.4, p: 2.3, seed: 882, wob: .2, tin: 1, tout: 1 }); // palanca
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
   // caldera, chimenea y cabina abierta: le tapan de la panza para abajo
@@ -413,7 +414,7 @@ function trineo(ho, t) {
   { const c = ba(0, 0); ho.relleno(ovalo(c[0], c[1] + 4, 84, 8, 20, Z.baja), { agua: C.gris, f: () => .8 - .5 * vu }); }
   const pat = (dx, dy, sd) => { T(curve([[-72, 4], [-40, 0], [20, 0], [62, 2], [84, 14], [84, 30], [70, 33], [66, 24]].map(z => m(z[0] + dx, z[1] + dy)), false, 3), { w: 7, p: 2.6, seed: sd, wob: .4, tin: 1, tout: 1 }); for (const x of [-44, 34]) T([m(x + dx, 1 + dy), m(x + dx + 2, 21)], { w: 5, p: 2.2, seed: sd + 3 + x, wob: .2, tin: 1, tout: 1 }); };
   pat(5, 5, 982);
-  { const h = S(1.1, 146), u = vu; brazo(ho, T, q, h, V(h, 44, lerp(-24, 20, u)), V(h, lerp(76, 46, u), lerp(-34, 96, u)), { seed: 21, detras: 1 }); }
+  { const h = S(1.1, 146), u = vu; brazo(ho, T, q, V(h, -30, -8), V(h, 44, lerp(-24, 20, u)), V(h, lerp(76, 46, u), lerp(-34, 96, u)), { seed: 21, detras: 1 }); }
   { const A = q.M(56, 22), E = m(60, 41); pierna(ho, T, q, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 12], E, .95 - rot, { seed: 65, lejos: 1 }); }
   pieza(ho, T, [[-72, 20], [-72, 28], [66, 28], [66, 20]].map(z => m(z[0], z[1])), C.rojo, .95, { seed: 988, w: 4.6 }); pat(0, 0, 990);
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
@@ -441,7 +442,7 @@ function globo(ho, t) {
   { const n = marco(G[0], G[1], 1, .5 * a), c = vivo(curve([[0, 46], [26, 40], [41, 18], [38, -10], [20, -36], [3, -47], [-3, -47], [-20, -36], [-38, -10], [-41, 18], [-26, 40]].map(z => n(z[0], z[1])), true, 3), 1042, 1.1, 60);
     ho.relleno(c, { tapa: 1, white: 1 }); lavado(ho, c, C.ocre, (x, y) => .62 + .5 * smooth(-30, 46, (x - G[0]) * .7 + (y - G[1]) * .7)); for (const s of [-1, 1]) { const f = curve([[s * 8, 45], [s * 20, 20], [s * 18, -12], [s * 3, -46]].map(z => n(z[0], z[1])), false, 3), g = curve([[s * 24, 41], [s * 38, 18], [s * 34, -14], [s * 6, -46]].map(z => n(z[0], z[1])), false, 3); lavado(ho, f.concat(g.reverse()), C.rojo, .55); }
     T(cerrar(c), { w: 5.4, p: 2.4, seed: 1043, wob: .4, tin: 2, tout: 2, weight: luz(.3) }); pieza(ho, T, [[-3, -46], [-7, -55], [7, -55], [3, -46]].map(z => n(z[0], z[1])), C.rojo, .9, { seed: 1044, w: 3.6 }); const b = curve([[-27, 22], [-24, 30], [-17, 35]].map(z => n(z[0], z[1])), false, 2); T(b, { w: 3, p: 1.1, seed: 1045, wob: .3, tin: 2, tout: 4 }); }
-  for (const [x, i, l] of [[34, 1, 1], [-26, 0, 0]]) { const z = sin(t * 2.9 + i * 2.4), A = M(x, 26), E = V(M(x, 10), 12 + 17 * z, -52 + 5 * z); pierna(ho, T, q, A, V(A, 14 + 8 * z, -36), E, -.35 + .3 * z - rot * .5, { seed: 60 + i * 5, lejos: l }); if (l) { const b = S(.95, 150); brazo(ho, T, q, b, V(b, 34, 76), H, { seed: 21, detras: 1, r: 21 }); } }
+  for (const [x, i, l] of [[34, 1, 1], [-26, 0, 0]]) { const z = sin(t * 2.9 + i * 2.4), A = M(x, 26), E = V(M(x, 10), 12 + 17 * z, -52 + 5 * z); pierna(ho, T, q, A, V(A, 14 + 8 * z, -36), E, -.35 + .3 * z - rot * .5, { seed: 60 + i * 5, lejos: l }); if (l) { const b = S(.95, 150); brazo(ho, T, q, V(b, -30, -8), V(b, 34, 76), H, { seed: 21, detras: 1, r: 21 }); } }
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
   las(1);
   { const L = 96, des = [m0.x - 14 - h[0], m0.y - h[1]], n = Math.hypot(des[0], des[1]) || 1, z = Math.min(L * k, Math.max(0, n - 22)), r0 = V(h, -34 + 8 * sin(t * 2.3), -70), E = [lerp(r0[0], h[0] + des[0] / n * z, alc), lerp(r0[1], h[1] + des[1] / n * z, alc)]; brazo(ho, T, q, h, [(h[0] + E[0]) / 2 - 9, (h[1] + E[1]) / 2 + 6], E, { seed: 27, r: 21 }); } // la quiere agarrar, y no llega
@@ -465,7 +466,7 @@ function buceo(ho, t) {
   const q = armar(P), T = lapiz(ho, q.lw), { S, V, M } = q;
   const aleta = (x, i, l) => { const z = sin(w + i * Math.PI), z2 = sin(w + i * Math.PI - 1), A = M(x, 24), E = V(M(x, 6), -20 + 18 * z, -44), F = (u, h) => { const g = -.42 + .26 * z2; return V(E, u * cos(g) - h * sin(g) * -1, h * cos(g) + u * sin(g) * -1); }; tubo(ho, T, A, V(A, 14 * z, -30), E, 22 * k, 17 * k, C.gris, l ? .75 : .3, 1090 + i * 6); pieza(ho, T, vivo(curve([F(-13, 12), F(-17, -14), F(-30, -74), F(0, -84), F(30, -72), F(17, -14), F(13, 12)], true, 2), 1093 + i * 6, .8, 34), C.coral, l ? 1.3 : 1, { seed: 1093 + i * 6, w: 4.6, p: 2.2 }); for (const u of [-9, 9]) T([F(u * .8, -14), F(u * 1.4, -66)], { w: 2.8, p: 1.3, seed: 1095 + i * 6 + u, wob: .3, tin: 1, tout: 2 }); };
   aleta(38, 1, 1); aleta(-34, 0, 0);
-  { const h = S(1.15, 150), z = sin(w * .5), g = sin(t * 11); brazo(ho, T, q, h, V(h, lerp(40, 48, sal), lerp(30 + 10 * z, 24, sal)), V(h, lerp(52 - 26 * z, 58 + 20 * g, sal), lerp(84 + 6 * z, 96 - 6 * g, sal)), { seed: 21, detras: 1 }); } // la de lejos va adelante, como timón, y es la que saluda
+  { const h = S(1.15, 150), z = sin(w * .5), g = sin(t * 11); brazo(ho, T, q, V(h, -30, -8), V(h, lerp(40, 48, sal), lerp(30 + 10 * z, 24, sal)), V(h, lerp(52 - 26 * z, 58 + 20 * g, sal), lerp(84 + 6 * z, 96 - 6 * g, sal)), { seed: 21, detras: 1 }); } // la de lejos va adelante, como timón, y es la que saluda
   cuerpo(ho, T, q); mechon(ho, T, q);
   // la correa y el vidrio van antes que la cara: los ojos quedan adentro
   { const H = 188, ar = [], ab = [], fin = -Math.PI / 2 - P.giro + .04; for (let i = 0; i <= 6; i++) { const a = lerp(-.70, fin, i / 6); ar.push(S(a, H + 9)); ab.push(S(a, H - 9)); } pieza(ho, T, ar.concat(ab.reverse()).map(p => [p[0], p[1]]), C.rojo, .9, { seed: 1104, w: 3.4 }); const ar2 = [], ab2 = [], f2 = Math.PI / 2 - P.giro - .04; if (f2 > .76) { for (let i = 0; i <= 3; i++) { const a = lerp(.70, f2, i / 3); ar2.push(S(a, H + 9)); ab2.push(S(a, H - 9)); } pieza(ho, T, ar2.concat(ab2.reverse()).map(p => [p[0], p[1]]), C.rojo, .9, { seed: 1105, w: 3.4 }); }
