@@ -227,9 +227,10 @@ function hojas(ho, T, t) { // caen despacio y se van con el camino
 // ==================== BICICLETA ====================
 const BICI = { k: .5, y: 424, x: 196, v: 300, R: 62, eje: 122, largo: 1310 }; // largo: cada cuánto se repite el camino, en unidades del personaje
 const camino = x => { const a = x / BICI.largo * TAU, b = ((x % BICI.largo) + BICI.largo) % BICI.largo; return 9 * sin(a) + 5 * sin(2 * a + 1) + 13 * Math.exp(-Math.pow((b - 700) / 30, 2)) + 9 * Math.exp(-Math.pow((b - 790) / 26, 2)); }; // lomas suaves y dos montículos
+const apoya = x => { let m = -99; for (let u = -54; u <= 54; u += 6) m = Math.max(m, camino(x + u) + Math.sqrt(BICI.R * BICI.R - u * u) - BICI.R); return m; }; // a qué altura queda una rueda ahí: es redonda, así que toca el montículo antes de tenerlo debajo
 function bici(ho, t) {
-  const B = BICI, k = B.k, s = t * B.v, c0 = s + B.x / k, hT = camino(c0 - B.eje), hD = camino(c0 + B.eje), rot = -Math.atan2(hD - hT, B.eje * 2), hM = (hT + hD) / 2;
-  const golpe = (camino(c0 + B.eje + 26) - camino(c0 + B.eje - 26)) / 26, tarde = (camino(c0 - B.eje - 10) - camino(c0 - B.eje - 60)) / 26, g = -s / B.R, pe = s / B.R / 1.35, vi = t * 5.4;
+  const B = BICI, k = B.k, s = t * B.v, c0 = s + B.x / k, hT = apoya(c0 - B.eje), hD = apoya(c0 + B.eje), rot = -Math.atan2(hD - hT, B.eje * 2), hM = (hT + hD) / 2;
+  const golpe = (apoya(c0 + B.eje + 26) - apoya(c0 + B.eje - 26)) / 26, tarde = (apoya(c0 - B.eje - 10) - apoya(c0 - B.eje - 60)) / 26, g = -s / B.R, pe = s / B.R / 1.35, vi = t * 5.4;
   const cr = cos(rot), sr = sin(rot), m = (x, h) => [B.x + (x * cr + h * sr) * k, B.y - (hM + (-x * sr + h * cr)) * k], sube = 5 * sin(2 * pe) * .5 - tarde * 6;
   const as = m(-34, 118 + sube), wo = pulse((t + 1.5) % 7, 0, .35, 2.4, 2.8);
   const P = { x: as[0], y: as[1], k, dir: 1, giro: .98 - .16 * wo, rot: rot + .15 + .022 * sin(2 * pe + .6) + golpe * .05, sy: .99 + .012 * sin(2 * pe) - .06 * clamp(tarde, -1, 1), gordo: .03 + .06 * clamp(tarde, -1, 1), lean: .015 * sin(2 * pe),

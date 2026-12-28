@@ -29,7 +29,8 @@ export function pintar(cx, t, variante, vida) {
   const cv = cx.canvas, [y0, y1] = E.ventana, z = zoom(cv.width, cv.height), x0 = (cv.width - W * z) / 2, base = cv.height - (y1 - y0) * z;
   hoja.vida = vida * .88; hoja.amp = 1.3 * vida; hoja.variant = variante; Acciones.version(hoja); Acciones.ACCION[cual](hoja, t);
   const d = hoja.revelar(); actor.getContext('2d').putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]); cx.clearRect(0, 0, cv.width, cv.height);
-  const grupo = del => E.planos.forEach((p, i) => { const im = planos[i]; if (!im || !!p.delante !== del) return; const an = Math.round(p.per * z); for (let x = -Math.round(((p.v * t % p.per) + p.per) % p.per * z); x < cv.width; x += an) if (x + an > 0) cx.drawImage(im, x, Math.round(base + (p.y - y0) * z), an, Math.round(p.h * z)); });
+  // Los planos y él parten del mismo lugar (x0): contando los planos desde el borde de la pantalla, las ruedas subían corridas de la loma
+  const grupo = del => E.planos.forEach((p, i) => { const im = planos[i]; if (!im || !!p.delante !== del) return; const an = Math.round(p.per * z); let x = Math.round(x0 - ((p.v * t % p.per) + p.per) % p.per * z); while (x > 0) x -= an; for (; x < cv.width; x += an) if (x + an > 0) cx.drawImage(im, x, Math.round(base + (p.y - y0) * z), an, Math.round(p.h * z)); });
   grupo(false); cx.drawImage(actor, 0, y0 * S, actor.width, actor.height - y0 * S, x0, base, W * z, (actor.height / S - y0) * z); grupo(true);
   if (E.planos.some(p => p.piso?.[0] === 'agua')) { const g = cx.createLinearGradient(0, cv.height - 85 * z, 0, cv.height); g.addColorStop(0, '#000'); g.addColorStop(1, '#0000'); cx.globalCompositeOperation = 'destination-in'; cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height); cx.globalCompositeOperation = 'source-over'; } // el agua se va borrando: si no, se corta en línea recta
 }

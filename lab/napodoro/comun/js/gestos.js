@@ -22,8 +22,9 @@ function duerme(t) { // cada medio minuto, más o menos, se acomoda para el otro
 duerme.activo = t => cada(t + 20, 32, 4, 11).q >= 0;
 function rasca(t) { // en pausa: medio dormido, con un ojo más cerrado que el otro, se rasca la cabeza, baja la mano un rato y vuelve
   const q = t % 8.6, a = pulso(q, .1, .7, 4.6, 5.3), r = a > .85 ? Math.sin(t * 15) * (Math.sin(t * 2.6) > -.35 ? 1 : 0) : 0;
-  return { ...brazos, sy: 1 + .01 * Math.sin(t * 1.8), fy: .635, fx: -8 * a, tilt: .05 * a, lean: -.02 * a, aRx: 128 - 26 * a + 7 * r, aRy: 72 + 196 * a + 5 * r, aRm: 26 + 26 * a, hoS: 140 + 24 * a, lx: -.5 * a, ly: -.2 * a, lidL: Math.max(.66 + .06 * Math.sin(t * .9), guino(t)), lidR: Math.max(.40 + .05 * Math.sin(t * .9 + 1), guino(t)), slope: -.30, brow: .55, browY: 7, browT: -.3, mw: 9, mc: .25, mr: 1, mo: .22 + .1 * Math.sin(t * .8), blush: .85, tuL: .1 * r - .15 * a, tuD: .18 * a };
+  return { ...brazos, sy: 1 + .01 * Math.sin(t * 1.8), fy: .635, fx: -8 * a, tilt: .05 * a, lean: -.02 * a, aRx: 128 - 26 * a + 7 * r, aRy: 72 + 196 * a + 5 * r, aRm: 26 + 26 * a, hoS: 140 + 24 * a, lx: -.5 * a, ly: -.2 * a, lidL: Math.max(.61 + .04 * Math.sin(t * .9), guino(t)), lidR: Math.max(.40 + .05 * Math.sin(t * .9 + 1), guino(t)), slope: -.30, brow: .55, browY: 7, browT: -.3, mw: 9, mc: .25, mr: 1, mo: .22 + .1 * Math.sin(t * .8), blush: .85, tuL: .1 * r - .15 * a, tuD: .18 * a };
 }
+// lidL no pasa de .66: desde .7, ojo() le saca el brillo y el borde del párpado, y en cada vaivén se le iban y volvían
 rasca.activo = t => t % 8.6 < 5.6;
 const sorbo = t => pulso(t % 9.4, 3.2, 3.9, 5.4, 6.1);
 function cafe(t) { // descanso: toma algo caliente, con las dos manos
