@@ -196,7 +196,7 @@ function bosque(ho, t) {
   pata(0, -22, 5);
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
   // tirante de la mochila: sale de arriba, pasa por delante del hombro y vuelve por abajo del brazo hasta la espalda. El brazo sale por el medio
-  { const z = [[-2.28, 196], [-1.80, 224], [-1.26, 220], [-.74, 184], [-.62, 142], [-.82, 104], [-1.30, 78], [-1.85, 66], [-2.35, 62]], eje = curve(z.map(p => S(p[0], p[1])), false, 3), a = [], b = [], g = 6.5 * k;
+  { const z = [[-2.28, 196], [-1.86, 218], [-1.44, 208], [-1.10, 178], [-.98, 142], [-1.08, 106], [-1.44, 80], [-1.9, 67], [-2.35, 62]], eje = curve(z.map(p => S(p[0], p[1])), false, 3), a = [], b = [], g = 6.5 * k;
     eje.forEach((p, i) => { const u = eje[Math.max(0, i - 1)], v = eje[Math.min(eje.length - 1, i + 1)], l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, x = -(v[1] - u[1]) / l * g, y = (v[0] - u[0]) / l * g; a.push([p[0] + x, p[1] + y]); b.push([p[0] - x, p[1] - y]); });
     const cinta = a.concat(b.slice().reverse()); ho.relleno(cinta, { tapa: 1, white: 1 }); lavado(ho, cinta, C.ocre, 1); T(a, { w: 3.6, p: 1.9, seed: 520, wob: .5, tin: 3, tout: 3 }); T(b, { w: 3.6, p: 1.9, seed: 528, wob: .5, tin: 3, tout: 3 }); }
   { const [w, u] = br(1), A = S(-1.32, 146), E = V(A, 14 + 46 * w, -76 + 22 * u + 7 * Math.max(0, -w)); brazo(ho, T, q, A, V(A, 0 + 5 * w, -46), E, { seed: 27 }); }
