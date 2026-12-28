@@ -3,6 +3,7 @@
 const PRUEBAS = [
   { id: 'fondos-1', serie: 'fondos', nombre: 'Tres fondos para los sueños', fecha: '27 de diciembre, 1:57', nota: 'La misma bici con objetos sueltos, en una mancha de acuarela y adentro de la nubecita.' },
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
+  { id: 'focus-12', serie: 'app', nombre: 'Napodoro 12', fecha: '28 de diciembre, 13:00', nota: 'Duerme abajo mientras sueña arriba, el descanso lo empezás vos, y la frase se manda como un link animado.' },
   { id: 'focus-11', serie: 'app', nombre: 'Napodoro 11', fecha: '28 de diciembre, 11:20', nota: 'Al terminar lo ves soñar a pantalla completa y lo despertás vos. Bosque y riego corregidos, y en gratis queda un sueño y el ruido blanco.' },
   { id: 'focus-10', serie: 'app', nombre: 'Napodoro 10', fecha: '28 de diciembre, 2:45', nota: 'Se acuesta en una almohada, al terminar va primero el sueño y después la frase, y se manda la frase que estás viendo.' },
   { id: 'focus-9', serie: 'app', nombre: 'Napodoro 9', fecha: '28 de diciembre, 2:10', nota: 'Con su nombre: bienvenida, pop up de suscripción, animaciones y frases que se turnan, y la frase del día en video para mandar.' },
