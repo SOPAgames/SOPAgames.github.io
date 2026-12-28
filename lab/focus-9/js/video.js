@@ -14,11 +14,11 @@ function renglones(x, texto, ancho) { // en japonés y chino no hay espacios: ah
 async function escena(frase) {
   const c = document.createElement('canvas'), x = c.getContext('2d', { alpha: false }), letra = getComputedStyle(document.body).fontFamily; c.width = W * S; c.height = H * S; await Promise.all([frase, t('app'), t('queEs')].map(s => document.fonts.load(`40px ${letra}`, s))).catch(() => {});
   x.font = `${25 * S}px ${letra}`; const r = renglones(x, frase, 262 * S), alto = 30, w = Math.max(...r.map(s => x.measureText(s).width)) / S + 44, n = hacer(Math.round(w), r.length * alto + 22, Asp.DIA), nubes = n.cuadros.map(im => { const k = document.createElement('canvas'); k.width = im.width; k.height = im.height; k.getContext('2d').putImageData(im, 0, 0); return k; });
-  const arriba = 14, y0 = arriba + r.length * alto + 22 + 34, h = H - 74 - y0, o = new Lapiz.Hoja(W, H, S, { ...Asp.DIA, grain: granoDe(S), imageData: (a, b) => new ImageData(a, b) }), a = new Personaje.Actor(), e = escenaPara(W, h); o.vida = .45; o.amp = .77; e.base += y0; a.gesto('cae', 0); a.asentar(0); let antes = 0;
+  const arriba = 14, y0 = arriba + r.length * alto + 22 + 34, h = H - 82 - y0, o = new Lapiz.Hoja(W, H, S, { ...Asp.DIA, grain: granoDe(S), imageData: (a, b) => new ImageData(a, b) }), a = new Personaje.Actor(), e = escenaPara(W, h); o.vida = .45; o.amp = .77; e.base += y0; a.gesto('cae', 0); a.asentar(0); let antes = 0;
   const renglon = (s, yy, px, color) => { x.font = `${px * S}px ${letra}`; x.fillStyle = color; x.textAlign = 'center'; x.fillText(s, W * S / 2, yy * S); };
   return { c, cuadro(q) { // q: segundos
     const v = Math.floor(q * 3); a.avanzar(Math.max(0, q - antes), q); antes = q; o.variant = VUELTA[v % 6]; Personaje.dibujar(o, a.p, e, q, 'cae', 99); o.revelar(); x.putImageData(o.img, 0, 0);
-    x.drawImage(nubes[v % 3], Math.round((W - n.W) / 2 * S), (arriba - 6) * S); r.forEach((s, i) => renglon(s, arriba - 6 + n.borde + 11 + alto * (i + .74), 25, '#1e1b1f')); renglon(t('app'), H - 34, 34, '#1e1b1f'); renglon(t('queEs'), H - 13, 17, '#6a636c');
+    x.drawImage(nubes[v % 3], Math.round((W - n.W) / 2 * S), (arriba - 6) * S); r.forEach((s, i) => renglon(s, arriba - 6 + n.borde + 11 + alto * (i + .74), 25, '#1e1b1f')); renglon(t('app'), H - 42, 34, '#1e1b1f'); renglon(t('queEs'), H - 14, 17, '#6a636c');
   } };
 }
 const imagen = c => new Promise(ok => c.toBlob(b => ok(new File([b], t('archivoFrase') + '.png', { type: 'image/png' })), 'image/png'));

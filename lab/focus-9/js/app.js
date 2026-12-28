@@ -76,7 +76,7 @@ function otroGesto(k) { const u = D.ajustes.ultimos || {}, l = GESTOS[k].filter(
 let alTerminar = {}; const gestoFinal = id => alTerminar.id === id ? alTerminar.x : (alTerminar = { id, x: otroGesto('termina') }).x;
 function situacion(en, hecha, c) { // pose, de dónde sale su frase, y cuándo se elige otra
   if (en) { if (en.estado === 'pausa') return ['pausa', null, 'pausa']; if (en.tramo === 'largo') { const s = SUENOS.includes(en.sueno) ? en.sueno : SUENOS[0]; return ['sueno-' + s, 'sueno ' + s, en.id + s]; } return en.tramo === 'corto' ? [en.gesto || 'cafe', 'descanso', en.id] : en.pausas.length ? ['duerme', null, 'duerme'] : [en.gesto || 'duerme', 'arranca', en.id]; }
-  if (hecha) return c.cortada ? ['queja', 'corta', hecha.id] : [gestoFinal(hecha.id), 'termina', hecha.id]; return ['calma', recien ? 'abre' : null, recien ? 'abre' : 'calma'];
+  if (hecha) return c.cortada ? ['queja', 'corta', 'fin ' + hecha.id] : [gestoFinal(hecha.id), 'termina', 'fin ' + hecha.id]; return ['calma', recien ? 'abre' : null, recien ? 'abre' : 'calma'];
 }
 function pensar(cuando, pose, en) { // la nubecita: qué piensa, y en qué momento
   guion.forEach(clearTimeout); guion = []; const luego = (s, f) => guion.push(setTimeout(f, s * 1000)), decir = x => { if (pantalla !== 'reloj') return; N.lugar($('globo')); x(); }, manda = si => { $('mandar').hidden = !si; }; manda(cuando === 'abre');
@@ -158,7 +158,7 @@ async function empezar() {
   if (existe(ses()?.reloj)) guardarAjustes({ reloj: ses().reloj }); A.montar($('personaje')); Dt.montar($('detalle')); deslizar(); Asp.poner(); A.pintarDeNuevo(); P.alCambiarModo(aspecto); S.volumen(D.ajustes.volumen);
   $('irRegistro').lastElementChild.textContent = t('registro'); $('compartir').setAttribute('aria-label', t('compartir'));
   $('irOpciones').lastElementChild.textContent = t('opciones'); $('irOpciones').onclick = () => ir('opciones'); $('irReloj').onclick = () => ir('reloj'); $('irRegistro').onclick = () => ir('registro');
-  $('tiempo').onclick = $('editar').onclick = () => H.tiempo(ver); $('editar').setAttribute('aria-label', t('editarReloj')); $('mandar').lastElementChild.textContent = t('mandar'); $('mandar').onclick = () => H.mandar(F.delDia(P.ahora())); Pro.alVolver(() => ir(pantalla)); Bo.montar();
+  $('tiempo').onclick = $('editar').onclick = () => H.tiempo(ver); $('editar').setAttribute('aria-label', t('editarReloj')); $('mandar').lastElementChild.textContent = t('mandar'); $('mandar').onclick = () => H.mandar(F.delDia(P.ahora())); Pro.alVolver(() => { if (pantalla !== 'bienvenida') ir(pantalla); }); Bo.montar();
   $('que').onclick = () => { const s = aca(ses()), h = !s && aca(D.curso.cierre)?.id, r = reloj(); if (!s && !h) return H.tiempo(ver); if (!pago()) return; // listo para arrancar se elige todo; después, solo a qué va lo que se está contando
     H.etiquetas(s ? s.etiqueta : D.historial.get(h).etiqueta, id => { if (D.relojes.length < 2) guardarReloj({ ...r, etiqueta: id }); if (s) guardarCurso({ sesion: { ...ses(), etiqueta: id } }); else if (h) guardarSesion({ ...D.historial.get(h), etiqueta: id }); ver(); }); };
   $('sonido').onclick = () => H.sonido(ver, concentrado);
