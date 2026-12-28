@@ -177,7 +177,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   T(curve([M(-99, 5), M(-62, 0), M(-20, 2.5), M(22, 2), M(64, 0), M(104, 6)], false, 3), { w: 4.6, p: 2.4, seed: 6, wob: .8, tin: 12, tout: 16 });
 
   mechon(hoja, P, M, T, k);
-  if (!P.nuca) cara(hoja, P, M, T, k, lw);
+  if (P.nuca < 1) cara(hoja, P, M, T, k, lw);
   if (P.antifaz) antifaz(hoja, P, M, T, k);
   if (P.manta > .06) manta(hoja, P, M, T, k, cu, base);
 
@@ -190,7 +190,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
     return brazo(S, M(ex + s * m * Math.abs(dh) / l, eh - m * Math.abs(dx) / l), H, 24 * k, 22 * k);
   };
   const orden = [[-1, P.aLx, P.aLy, P.aLm], [1, P.aRx, P.aRy, P.aRm]];
-  if (P.manta < .5) for (const [s, hx, hh, m] of orden) {
+  if (P.manta < .5 && !P.nuca) for (const [s, hx, hh, m] of orden) { // de espaldas no se ven
     const b = yo(s, hx, hh, m), u = vivo(b.u, 21 + s, 1.9 * lw, 46);
     const eje = b.c, R = b.r, tramo = (x, y) => { let m = 1e9, q = 0, n = 0; for (let i = 0; i < 12; i++) { const a = eje[i], c = eje[i + 1], vx = c[0] - a[0], vy = c[1] - a[1], l = vx * vx + vy * vy || 1, f = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / l, 0, 1), px = a[0] + vx * f, py = a[1] + vy * f, d = (px - x) * (px - x) + (py - y) * (py - y); if (d < m) { m = d; q = i + f; n = (x - px) * .45 + (y - py) * .9; } } return [q / 12, n / R]; };
     hoja.relleno(u, { tapa: 1, white: 1, f: (x, y) => smooth(.02, .30, tramo(x, y)[0]) }); // cerca del hombro se funde con el cuerpo

@@ -84,7 +84,7 @@ const sobresalto = cual => t => { // sigue de largo, y de golpe se da cuenta
   return { ...e, manta: 0, ...(cual === 'antifaz' ? puesto(1 - smooth(0, .12, q)) : {}), ...(cual === 'cae' ? { rot: 1.5 * r, curva: .7 * r, apoyo: r, cojin: 44 * r, zoom: .92, dx: -32 - 18 * (1 - r) } : {}), hop: 42 * s * (menosMovimiento?.matches ? .3 : 1) + (cual === 'cae' ? canto(1.5 * r) + 6 * s : 0), sy: 1 + .08 * s - (aire ? 0 : .16 * reb), gordo: aire ? -.02 : .06 * reb, eye: 1 + .14 * susto, lidL: susto > .1 ? 0 : e.lidL, lidR: susto > .1 ? 0 : e.lidR, fx: 20 * mira * susto + e.fx * (1 - susto), lx: 1.4 * mira * susto + e.lx * (1 - susto), brow: susto, browY: 12 * susto, browT: -.3 * susto, mo: aire ? .9 : .25 * susto, mr: susto > .1 ? 1 : 0, mw: 11 + 6 * (1 - susto), mc: .1 + .45 * (1 - susto), blush: .85 + .4 * (1 - susto) * pulso(q, 2, 2.6, 4, 6),
     aLx: -128 - 52 * aire, aLy: 72 + 120 * aire, aRx: 128 + 52 * aire, aRy: 72 + 120 * aire, hoS: 140 + 20 * aire, tuD: -.4 * s, tuS: 1 + .15 * susto };
 };
-export const DESPIERTA = { contento: { duerme: 2.4, antifaz: 2.1, cae: 3 }, cama: 3, sobresalto: { duerme: 3.2, antifaz: 3.2, cae: 3.2 } }; // cuántos segundos hasta que ya está despierto y puede pensar algo
+export const DESPIERTA = { contento: { duerme: 2.4, antifaz: 2.1, cae: 3 }, cama: 3, despertador: 3.4, pegada: 4.2, sobresalto: { duerme: 3.2, antifaz: 3.2, cae: 3.2 } }; // cuántos segundos hasta que ya está despierto y puede pensar algo
 // ---------- en el descanso corto ----------
 function estira(t) { // se estira para arriba y para los dos lados
   const q = t % 8.4, a = pulso(q, .3, 1.1, 4.6, 5.3), l = pulso(q, 1.5, 2, 2.6, 3) - pulso(q, 3, 3.5, 4.1, 4.6), tie = a > .9 ? Math.sin(q * 30) * .004 : 0, ah = pulso(q, 5.2, 5.5, 6.6, 7.1);
@@ -97,6 +97,191 @@ function riega(t) { // riega la planta; la planta contesta creciendo un poco
   return { ...brazos, zoom: .78, dx: -66, sy: 1 + .012 * Math.sin(t * 1.8), lean: .05 * a, tilt: -.02 * a, fx: 15, fy: .63 - .012 * a, lx: 1.2, ly: .9 - .9 * h, aRx: 150, aRy: 122 + 62 * a, aRm: 8, hoS: 140 + 12 * a, lidL: h > .5 ? 1 : guino(t), lidR: h > .5 ? 1 : guino(t), arc: -1, mw: 15, mc: .5 + .25 * h, mwv: .3 * a, blush: .85 + .25 * h, tuL: .06 * Math.sin(t) };
 }
 riega.activo = t => t % 9 > 1 && t % 9 < 6.4;
+// ---------- más del descanso corto ----------
+const mezcla = (a, b, f) => a + (b - a) * f, SOPA = 11, estirado = t => pulso(t % SOPA, 3.3, 5, 7.1, 7.9); // cuánto levantó el fideo que no se termina
+function fideos(t) { // come fideos, y hay uno que no se termina nunca: lo levanta todo lo que puede, y sigue en el bol
+  const q = t % SOPA, saca = pulso(q, .3, .8, 2.7, 3.1), come = pulso(q, 1.9, 2.1, 2.9, 3.2), e = estirado(t), pie = pulso(q, 5.2, 5.5, 6.8, 7.1), para = pulso(q, 8.1, 8.4, 9.9, 10.4), s = come * Math.sin(t * 13), brinca = pie * Math.abs(Math.sin((q - 5.3) * 6));
+  return { ...brazos, zoom: .84, sy: 1 + .07 * e + .03 * brinca - .04 * para + .008 * s, hop: 7 * brinca, fy: .675 + .012 * e, my: 5, tilt: .02 * para - .02 * e, lean: .035 * e, aLx: -62, aLy: 34, aLm: 36, aRx: 86 - 22 * saca + 74 * e, aRy: 70 + 46 * saca + 226 * e, aRm: 34 - 40 * e, hoS: 134 + 34 * e, hoX: 112,
+    mr: 1, mw: 10 + 1.4 * s, mo: Math.max(.38 * come + .06 * s, .34 * pie), mc: .2 * (1 - para) - .4 * para, mwv: .4 * para, cheek: .5 * come + .25 * s * come, eye: 1 + .10 * e, fx: 12 * e, lx: 1.3 * e, ly: come + .6 * (1 - e) * (1 - para) - 1.4 * e, lidL: para > .6 ? .5 : guino(t) * (1 - e), lidR: para > .6 ? .5 : guino(t) * (1 - e), brow: Math.max(e, para), browY: 9 * e + 2 * para, browT: -.35, blush: .9 + .35 * e, tuL: .05 * s - .15 * e, tuD: .1 * come };
+}
+fideos.activo = t => t % SOPA < 8.4;
+const BOCA = (P, dy) => [P.fx, P.fy * 296 - 31 + P.my + (dy || 0)], punta = (P, e) => [mezcla(P.aRx - 58, P.aRx - 44, e), mezcla(66, P.aRy + 30, e)];
+function tazon(h, M, T, k, P, t) { // el bol, y los fideos que suben
+  const q = t % SOPA, b = BOCA(P), R = (x, y) => M(-2 + x, 6 + y * .88), lleva = pulso(q, .8, 1.4, 1.9, 1.95), sube = smooth(2, 2.9, q), Y = TINTE.mostaza, e = estirado(t);
+  const hilo = (a, z, on, fase, sd, w, com) => { const p = []; for (let i = 0; i <= 18; i++) { const u = i / 18; p.push(M(mezcla(a[0], z[0], u) + (com || 0) * Math.sin(u * Math.PI) + on * Math.sin(u * 11 + fase) * Math.sin(Math.min(1, u * 4) * 1.57), mezcla(a[1], z[1], u))); } const c = curve(p, false, 2); T(c, { w: w + 3.4, p: 2.3, seed: sd, wob: .2, tin: 1, tout: 1 }); const g = [], f = []; c.forEach((v, i) => { const m = c[Math.max(0, i - 1)], n = c[Math.min(c.length - 1, i + 1)], l = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, x = -(n[1] - m[1]) / l * w * .42 * Math.max(.72, k), y = (n[0] - m[0]) / l * w * .42 * Math.max(.72, k); g.push([v[0] + x, v[1] + y]); f.push([v[0] - x, v[1] - y]); }); const z2 = g.concat(f.reverse()); h.relleno(z2, blanco); h.relleno(z2, { agua: Y, f: () => 1.1 }); };
+  const fondo = curve(ovalo(R(0, 62)[0], R(0, 62)[1], 66 * k, 16 * k, 18), true, 2); pieza(h, T, fondo, Y, () => .5, 900, { w: 3.4 });
+  for (let i = 0; i < 5; i++) { const x = -44 + i * 22, l = curve([[x - 15, 60], [x - 8, 72 + 4 * Math.sin(i * 2)], [x + 8, 73], [x + 15, 60]].map(p => R(...p)), false, 2); pieza(h, T, l, Y, () => 1, 901 + i, { w: 3, p: 1.7 }); }
+  if (q > .8 && q < 2.9) for (const i of [-1, 0, 1]) { const top = q < 1.95 ? [mezcla(P.aRx - 48, b[0], smooth(1.4, 1.95, q)) + 5 * i, mezcla(66, b[1], lleva)] : [b[0] + 4 * i, b[1]], bajo = [13 * i, mezcla(62, b[1] - 4, sube)]; hilo(top, bajo, 5 * (1 - sube), t * 9 + i, 908 + i, 5); }
+  if (e > .02) { const z = punta(P, e); hilo(z, [18, 62], 9 * (1 - e) + 1.5, t * 5, 912, 6, 20 * e); } // el que no se termina
+  const c = curve([[-74, 64], [-68, 30], [-44, 6], [-30, 0], [30, 0], [44, 6], [68, 30], [74, 64], [40, 53], [0, 49], [-40, 53]].map(p => R(...p)), true, 2), o = R(0, 0); pieza(h, T, c, TINTE.rojo, (x, y) => .7 + .35 * smooth(-20, 60, (x - o[0]) / k), 914, { w: 4.6, p: 2.4 });
+  T(curve([[-66, 40], [-34, 28], [0, 25], [34, 28], [66, 40]].map(p => R(...p)), false, 2), { w: 3, p: 1.3, seed: 915, wob: .4, tin: 2, tout: 3 });
+  for (let i = 0; i < 2; i++) { const f = (t * .26 + i * .5) % 1, p = []; for (let j = 0; j <= 5; j++) { const u = j / 5; p.push(R(-60 + i * 20 + 6 * Math.sin(u * 5 + t * 1.4 + i * 2), 78 + 24 * f + 26 * u)); } T(curve(p, false, 2), { w: 2.6, p: 1.1 * Math.sin(f * Math.PI), seed: 917 + i, wob: .4, tin: 6, tout: 10 }); }
+}
+function palitos(h, M, T, k, P, t) { const q = t % SOPA, l = pulso(q, .8, 1.4, 1.9, 2.4), e = estirado(t), a = [P.aRx + 2, P.aRy + 2], v = punta(P, e), z = [mezcla(v[0], P.fx + 10, l), mezcla(v[1], P.fy * 296 - 32, l)]; for (const i of [0, 1]) { const dx = z[0] - a[0], dy = z[1] - a[1], n = Math.hypot(dx, dy) || 1, p = [M(a[0] - dx / n * 40 + 7 * i, a[1] - dy / n * 40 + 9 * i), M(z[0] + 3 * i, z[1] + 4 * i)]; T(p, { w: 7.4, p: 2.3, seed: 920 + i, wob: .3, tin: 1, tout: 1 }); } }
+
+const VISITA = 14, posado = t => pulso(t % VISITA, 2.3, 2.35, 10.8, 10.85);
+function pajaro(t) { // se le posa un pájaro en la cabeza, y no se anima ni a respirar
+  const q = t % VISITA, ve = pulso(q, .9, 1.5, 2.2, 2.5), p = pulso(q, 2.35, 2.6, 10.9, 11.3), toca = golpeSuelo(q - 2.35) * (q < 4 ? 1 : 0), ah = pulso(q, 11.7, 12.1, 13, 13.6), pica = picotea(q), busca = p * Math.sin(q * 1.15);
+  return { ...brazos, zoom: .84, sy: 1 - .05 * toca + (.012 * Math.sin(t * 1.9)) * (1 - p) + .03 * p - .06 * ah, gordo: .03 * p, fy: .635 + .012 * (ve + p) - .02 * ah, fx: 14 * ve, lx: 1.6 * ve + .9 * busca, ly: -1.5 * p - 1.2 * ve - .3 * pica, eye: 1 + .13 * p, lidL: p > .1 ? 0 : ah > .4 ? 1 : guino(t), lidR: p > .1 ? 0 : ah > .4 ? 1 : guino(t), arc: 1, brow: Math.max(p, ve), browY: 9 * p + 3 * pica, browT: -.4, mr: 1, mw: 13 - 5 * p, mc: .35 - .6 * p, mwv: .8 * p, mo: .55 * ah, cheek: .8 * p, blush: .8 + .35 * p,
+    aLx: -128 - 30 * p, aLy: 72 + 34 * p + 2 * p * Math.sin(t * 17), aRx: 128 + 30 * p, aRy: 72 + 34 * p + 2 * p * Math.sin(t * 17 + 1), aLm: 26 - 20 * p, aRm: 26 - 20 * p, tuS: 1 - .22 * p, tuD: .1 * p + .12 * pica };
+}
+const picotea = q => q > 5 && q < 6.3 ? Math.max(0, Math.sin((q - 5) * 9.7)) : 0; pajaro.activo = t => { const q = t % VISITA; return q > .8 && q < 12.2; };
+function ave(h, M, T, k, P, t) {
+  const q = t % VISITA; if (q < .9 || q > 12.6) return; const llega = smooth(.9, 2.35, q), va = smooth(10.85, 12.4, q), vuela = q < 2.35 || q > 10.85, salta = pulso(q, 7.4, 7.5, 7.6, 7.8), pica = picotea(q), mira = q > 7.6 ? 1 : -1, x0 = -4, y0 = 322 + 14 * Math.sin(Math.min(1, Math.max(0, (q - 7.4) / .4)) * Math.PI);
+  const c = M(x0 + 250 * (1 - llega) - 260 * va, y0 + 70 * Math.pow(1 - llega, 1.5) + 90 * va * va), d = vuela ? -1 : mira, r = 1.12, g = (vuela ? .12 : 0) - .75 * pica + (salta ? .1 : 0) + (!vuela && q > 3.2 && q < 4.6 ? -.22 : 0), C = Math.cos(g), S = Math.sin(g), R = (x, y) => [c[0] + d * (x * C + y * S) * k * r, c[1] - (y * C - x * S + 4) * k * r];
+  if (!vuela) for (const x of [-5, 6]) T([[c[0] + x * k * r, c[1] - 9 * k], [c[0] + x * k * r, c[1] + 5 * k]], { w: 3.6, p: 2, seed: 930 + x, wob: .2, tin: 1, tout: 1 });
+  pieza(h, T, curve([[-18, 14], [-42, 25], [-44, 15], [-20, 6]].map(p => R(...p)), true, 1.5), TINTE.indigo, () => 1, 932, { w: 3.6 });
+  pieza(h, T, curve([[-24, 14], [-14, 32], [2, 40], [10, 50], [24, 51], [31, 39], [28, 22], [16, 7], [-6, 4]].map(p => R(...p)), true, 2), TINTE.cielo, (x, y) => .8 + .3 * smooth(-20, 30, (y - c[1]) / k + 30), 933, { w: 4.4, p: 2.3 }); const pa = curve([[26, 26], [16, 9], [-2, 6], [6, 20]].map(p => R(...p)), true, 2); h.relleno(pa, blanco); h.relleno(pa, { agua: TINTE.mostaza, f: () => .7 });
+  pieza(h, T, [R(30, 43), R(44, 37), R(30, 34)], TINTE.ocre, () => 1.2, 935, { w: 3, wob: .2 }); h.relleno(ovalo(...R(21, 42), 2.9 * k * r, (guino(t * 1.7) ? .7 : 3.2) * k * r, 10), { add: 3 });
+  const al = vuela ? Math.sin(t * 24) : -.5; pieza(h, T, curve([[4, 26], [-6, 26 + 34 * al], [-26, 24 + 38 * al], [-18, 16 + 6 * al]].map(p => R(...p)), true, 2), TINTE.indigo, () => .95, 936, { w: 3.6 });
+  const su = pulso(q, 3.4, 3.7, 9.6, 10); if (su > .1) for (const [i, x, y] of [[0, 118, 262], [1, -122, 246]]) { const f = (q * .42 + i * .5) % 1, g2 = M(x + (i ? -1 : 1) * 16 * f, y - 44 * f), a = Math.sin(f * Math.PI) * su; if (a > .2) { const o = curve([[0, 9], [5.5, -1], [0, -6], [-5.5, -1]].map(p => [g2[0] + p[0] * 1.7 * k, g2[1] - p[1] * 1.7 * k]), true, 2); pieza(h, T, o, TINTE.cielo, () => .8, 940 + i, { w: 2.8, p: 1.7 * a }); } } // transpira
+}
+
+const PULSO = .62; // un golpe de la música
+function baila(t) {
+  const b = t / PULSO, n = Math.floor(b / 8) % 3, g = b % 1, baja = Math.pow(Math.abs(Math.cos(b * Math.PI)), 1.6), lado = Math.sin(b * Math.PI), l4 = Math.sin(b * Math.PI / 2), r = { ...brazos, zoom: .90, sy: 1.02 - .075 * baja, gordo: .03 * baja, hop: 9 * (1 - baja), fy: .64, tuL: -.35 * lado, tuD: .2 * baja - .1, lidL: 1, lidR: 1, arc: -1, mw: 17, mc: .7, blush: 1, mo: 0, pie: 0 };
+  if (n === 0) return { ...r, lean: .10 * lado, tilt: .05 * lado, fx: 12 * lado, aLx: -112 + 12 * lado, aLy: 104 + 26 * lado, aLm: 40, aRx: 112 + 12 * lado, aRy: 104 - 26 * lado, aRm: 40, hoS: 142 }; // se hamaca
+  if (n === 1) { const d = l4 > 0 ? 1 : -1; return { ...r, lean: .07 * d, tilt: -.05 * d, fx: 16 * d, mo: .3, mc: .8, aLx: d < 0 ? -168 : -86, aLy: d < 0 ? 262 + 10 * baja : 88, aLm: d < 0 ? -8 : 34, aRx: d > 0 ? 168 : 86, aRy: d > 0 ? 262 + 10 * baja : 88, aRm: d > 0 ? -8 : 34, hoS: 156 }; } // un brazo arriba, y el otro
+  return { ...r, hop: 18 * (1 - baja), lean: .045 * lado, fx: 7 * lado, mo: .55 * (g < .5 ? 1 : .6), mc: .8, aLx: -158 - 8 * lado, aLy: 226 + 22 * lado, aLm: -12, aRx: 158 - 8 * lado, aRy: 226 - 22 * lado, aRm: -12, hoS: 158 }; // los dos arriba
+}
+baila.activo = () => true;
+function auriculares(h, M, T, k, P, t) {
+  const v = [[-150, 196], [-146, 238], [-118, 280], [-70, 309], [0, 321], [70, 311], [116, 280], [144, 238], [148, 196]], w = v.map(([x, y]) => [x * .945, y - 13]), c = curve(v.map(p => M(...p)), false, 3).concat(curve(w.map(p => M(...p)), false, 3).reverse()); pieza(h, T, c, TINTE.rojo, () => .95, 950, { w: 4 });
+  for (const s of [-1, 1]) { const m = (x, y) => M(s * (143 + x), 190 + y); pieza(h, T, curve([m(-15, 30), m(-17, 0), m(-14, -31), m(2, -33), m(4, 0), m(3, 32)], true, 2), TINTE.gris, () => 1.7, 952 + s, { w: 3.6 }); pieza(h, T, curve([m(1, 25), m(17, 18), m(21, -1), m(16, -21), m(1, -27)], true, 2), TINTE.rojo, () => 1.1, 955 + s, { w: 4.2 }); }
+  for (let i = 0; i < 3; i++) { const f = (t * .42 + i / 3) % 1, n = Math.floor(t * .42 + i / 3), s = (n + i) % 2 ? 1 : -1, a = Math.sin(Math.min(1, f * 1.15) * Math.PI), p = M(s * (168 + 26 * f), 222 + 74 * f), x = p[0] + 8 * k * Math.sin(f * 9 + i), y = p[1], z = 1.5 * k; if (a < .12) continue; const o = curve(ovalo(x, y, 7 * z, 5 * z, 10, -.4), true, 2); T(cerrar(o), { w: 4, p: 2.2 * a, seed: 966 + i, wob: .2, tin: 1, tout: 1 }); T([[x - 3.5 * z, y + z], [x + 3.5 * z, y - z]], { w: 9 * k, p: 2.4 * a, seed: 969 + i, wob: .1, tin: 1, tout: 1 }); T([[x + 6 * z, y - 1], [x + 7.5 * z, y - 25 * z]], { w: 3.4, p: 2.1 * a, seed: 960 + i, wob: .3, tin: 1, tout: 1 }); T(curve([[x + 7.5 * z, y - 25 * z], [x + 15 * z, y - 20 * z], [x + 16 * z, y - 12 * z]], false, 1), { w: 4.4, p: 2.1 * a, seed: 963 + i, wob: .3, tin: 1, tout: 3 }); }
+}
+
+const HOJEA = 11;
+function lee(t) { // lee muy concentrado, con el libro al revés
+  const q = t % HOJEA, ren = (q * .62) % 1, va = ren < .82 ? ren / .82 : 1 - (ren - .82) / .18, pasa = pulso(q, 4.6, 5, 5.5, 5.9), ladea = pulso(q, 6.6, 7.3, 9, 9.6), si = q > 9.6 && q < 10.8 ? Math.sin((q - 9.6) * 10.5) : 0, duda = pulso(q, 6.4, 6.9, 9, 9.5);
+  return { ...brazos, zoom: .96, sy: 1 + .012 * Math.sin(t * 1.7) - .012 * si, fy: .655 - .014 * si, fx: 5 * (va - .5) + 10 * ladea, tilt: .16 * ladea, lean: .07 * ladea, lx: (2.6 * (va - .5)) * (1 - pasa), ly: 1.35, lidL: guino(t) || .26 + .1 * duda, lidR: guino(t) || .26 - .12 * duda, brow: .9, browY: 2 + 6 * duda, browT: .1 - .3 * duda, slope: -.05, mw: 12, mr: 1, mc: .12 + .5 * Math.abs(si), mwv: .35 * duda, mo: .10 * duda, blush: .85,
+    aLx: -98, aLy: 74 + 2 * Math.sin(t * 1.7), aLm: 30, aRx: 98 - 42 * pasa, aRy: 74 + 34 * pasa, aRm: 30, hoS: 134, hoX: 112, tuL: -.12 * ladea, tuD: .05 };
+}
+lee.activo = t => { const q = t % HOJEA; return q > 4.4 && q < 10.9; };
+function libro(h, M, T, k, P, t) {
+  const q = t % HOJEA, a = q > 4.8 && q < 5.9 ? smooth(4.8, 5.8, q) : -1, y = 2 * Math.sin(t * 1.7), R = (x, v) => M(x, 38 + v + y);
+  pieza(h, T, curve([[-86, 92], [-46, 101], [0, 91], [46, 101], [86, 92], [86, 80], [0, 78], [-86, 80]].map(p => R(...p)), false, 1), TINTE.arena, () => .35, 970, { w: 3.2 }); // las hojas asoman arriba
+  if (a >= 0) { const x = Math.cos(a * Math.PI) * 84, u = 30 * Math.sin(a * Math.PI); pieza(h, T, curve([[0, 90], [x * .5, 104 + u], [x, 92 + u], [x, 60], [0, 60]].map(p => R(...p)), false, 1.5), TINTE.arena, () => .2, 971, { w: 3 }); }
+  for (const s of [-1, 1]) pieza(h, T, curve([[0, 90], [s * 48, 97], [s * 92, 89], [s * 94, 46], [s * 92, -2], [s * 48, 5], [0, 0]].map(p => R(...p)), false, 1), TINTE.verde, (x) => .8 + .3 * smooth(-90, 90, (x - R(0, 0)[0]) / k), 973 + s, { w: 4.6, p: 2.4 });
+  T([R(-5, 91), R(-5, 1)], { w: 3, p: 1.7, seed: 976, wob: .3, tin: 1, tout: 1 }); T([R(5, 91), R(5, 1)], { w: 3, p: 1.7, seed: 977, wob: .3, tin: 1, tout: 1 });
+  // la tapa, patas para arriba: una casa con su chimenea y su humo, y el título abajo
+  const V = (x, v) => R(-46 - x * 1.22, 50 - v * 1.22), z = (p, c, f, sd) => pieza(h, T, p.map(e => V(...e)), c, () => f, sd, { w: 3, p: 1.8, tin: 1, tout: 1, wob: .3 }); z([[11, 12], [11, 33], [18, 33], [18, 8]], TINTE.gris, 1.4, 978); z([[-21, -22], [-21, 8], [21, 8], [21, -22]], TINTE.arena, .3, 979); z([[-29, 7], [0, 31], [29, 7]], TINTE.rojo, 1, 980); z([[-6, -22], [-6, -4], [6, -4], [6, -22]], TINTE.indigo, 1, 981); T([V(-16, 38), V(10, 38)], { w: 5, p: 2.2, seed: 982, wob: .4, tin: 1, tout: 1 });
+}
+
+const VUELTAS = 13;
+function yoyo(t) { // juega al yoyó, y termina envuelto
+  const q = t % VUELTAS, j = 1 - smooth(5, 5.5, q) + smooth(11.6, 12.4, q), tira = Math.max(0, Math.cos(baj(q) * Math.PI)), gira = pulso(q, 5, 5.3, 7, 7.3), a = pulso(q, 6.7, 7.2, 10.7, 10.85), w = a * Math.sin(q * 9) * pulso(q, 8.2, 8.5, 10.4, 10.7), th = giro(q), uf = golpeSuelo(q - 10.85) * (q > 10.85 ? 1 : 0), mira = pulso(q, 7.3, 7.6, 8.1, 8.4);
+  return { ...brazos, zoom: .88, sy: 1 + .012 * Math.sin(t * 2) + .02 * tira * j - .03 * a + .07 * pulso(q, 10.3, 10.7, 10.8, 10.9) - .06 * uf, gordo: -.03 * a + .10 * pulso(q, 10.3, 10.75, 10.8, 10.95), lean: .11 * w + .05 * gira * Math.cos(th), tilt: .05 * w, fy: .64, fx: 14 * j + 26 * gira * Math.cos(th) + 6 * w, lx: 1.2 * j + 1.6 * gira * Math.cos(th), ly: (1.6 * Math.sin(baj(q) * Math.PI) - .1) * j, lidL: mira > .3 || a > .5 ? .0 : guino(t), lidR: mira > .3 || a > .5 ? .0 : guino(t), eye: 1 + .08 * (gira + mira), brow: Math.max(gira, a), browY: 8 * gira + 5 * mira - 5 * a * (1 - mira), browT: -.3 + .45 * a * (1 - mira), mw: 15 - 4 * a, mr: a > .2 || gira > .3 ? 1 : 0, mc: .6 - .75 * a, mwv: .7 * a, mo: .3 * gira + .12 * Math.abs(w), blush: .85 + .4 * a, cheek: .5 * pulso(q, 10.2, 10.5, 10.8, 11),
+    aLx: -128 + 22 * a, aLy: 72 + 8 * a, aLm: 26 - 8 * a, aRx: mezcla(154, 106, a) * 1 + 10 * gira * Math.cos(th), aRy: mezcla(176 + 14 * tira, 80, a) + 34 * gira, aRm: mezcla(20, 18, a), hoS: 142, tuL: .1 * w - .2 * gira * Math.cos(th), tuD: -.3 * uf };
+}
+yoyo.activo = () => true;
+const baj = q => q < 5 ? (q / 1.25) % 1 : q > 12.3 ? 0 : 0, giro = q => 6.283 * 3 * smooth(5, 7.1, q); // baj: 0 en la mano, .5 abajo de todo
+function hilo(h, M, T, k, P, t) {
+  const q = t % VUELTAS, th = giro(q), ata = q > 5 && q < 10.85, mano = [P.aRx + 6, P.aRy - 8], c0 = (x, y, a) => { const e = M(x, y), r = 21 * k, o = curve(ovalo(e[0], e[1], r, r, 16), true, 2); pieza(h, T, o, TINTE.rojo, (X, Y) => .8 + .35 * smooth(-14, 18, (X - e[0]) / k), 990, { w: 4.4, p: 2.3 }); pieza(h, T, curve(ovalo(e[0], e[1], r * .5, r * .5, 12), true, 2), TINTE.mostaza, () => 1.1, 991, { w: 2.8 }); T([[e[0] - Math.cos(a) * r * .8, e[1] - Math.sin(a) * r * .8], [e[0] - Math.cos(a) * r * .55, e[1] - Math.sin(a) * r * .55]], { w: 4, p: 2, seed: 992, wob: .1, tin: 1, tout: 1 }); }, L = { w: 3.6, p: 2.2, wob: .3, tin: 1, tout: 1 };
+  if (!ata) { const vuelve = q > 10.85, y = vuelve ? mezcla(30, mano[1] - 22, smooth(11.3, 12.4, q)) : mano[1] - 22 - (mano[1] - 50) * Math.sin(baj(q) * Math.PI), x = mano[0] + (vuelve ? 26 * Math.sin((q - 10.85) * 6) * (1 - smooth(11.6, 12.4, q)) : 0); T(curve([M(...mano), M((mano[0] + x) / 2, (mano[1] + y) / 2), M(x, y)], false, 2), { ...L, seed: 993 }); c0(x, y, q * 14); if (vuelve && q < 11.5) for (let i = 0; i < 3; i++) { const f = (q - 10.85) / .65, s = i % 2 ? 1 : -1; T(curve([[-40, 0], [-10, 12], [20, -10], [46, 4]].map(p => M(p[0] + s * 120 * f, 128 - i * 30 + p[1] - 90 * f * f + 20 * f)), false, 2), { ...L, seed: 995 + i, p: 2 * (1 - f) }); } return; } // el hilo salta
+  const N = th / 6.283, alt = i => 158 - 27 * i, ar = (i, u) => [mezcla(146, -146, u) * (1 + .012 * i), alt(i) - 9 * u - 26 * Math.sin(u * Math.PI)], libre = Math.min(3, N); // cada vuelta pasa por delante de derecha a izquierda y vuelve por atrás
+  for (let i = 0; i < 3; i++) { const u = Math.min(1, Math.max(0, (libre - i) * 2)); if (u <= .02) continue; const p = []; for (let j = 0; j <= 14; j++) p.push(M(...ar(i, u * j / 14))); T(curve(p, false, 2), { ...L, w: 4.4, p: 2.4, seed: 996 + i }); }
+  if (N < 2.98) { const f = N % 1, i = Math.floor(N), an = f * 6.283, x = 196 * Math.cos(an), y = alt(i) - 20 * f - 22 * Math.sin(an); if (f < .5 || Math.abs(x) > 158) { const d = f < .5 ? ar(i, Math.max(0, f * 2 - .12)) : [Math.sign(x) * 150, alt(i) - 9]; T([M(...d), M(x, y)], { ...L, seed: 999 }); c0(x, y, q * 14); } if (i === 0 && f < .5) T([M(...mano), M(146, alt(0))], { ...L, seed: 1000 }); return; }
+  const s = 20 * Math.sin(q * 3.2) * Math.exp(-(q - 7) * .35), d = ar(2, .5); T(curve([M(...d), M(d[0] + s * .4, d[1] - 24), M(d[0] + s, d[1] - 50)], false, 2), { ...L, seed: 1001 }); c0(d[0] + s, d[1] - 52, q * 3); // y queda colgando adelante
+}
+// ---------- más para arrancar, terminar, pausar y cortar ----------
+const TERCERA = 4.1;
+function ovejas(t) { // cuenta ovejas, y cae en la segunda
+  const cuenta = pulso(t, .7, .95, 1.5, 1.8) + .7 * pulso(t, 2.2, 2.5, 2.8, 3.1), x = t < 1.9 ? 1 - 2 * smooth(.3, 1.7, t) : 1 - 2 * smooth(1.95, 3.2, t), sigue = pulso(t, .2, .5, 2.5, 3), s = smooth(.4, 3, t), z = .84 + .16 * smooth(6.6, 7.6, t);
+  if (t > 3.45) return { ...duerme(t), zoom: z, dx: -46 * smooth(3.45, 4.1, t) * (1 - smooth(8, 9, t)) }; // le hace lugar a la tercera
+  return { ...quieto(t), zoom: z, sy: 1 - .16 * smooth(2.8, 3.4, t) + .02 * cuenta, fx: 20 * x * sigue, lx: 1.5 * x * sigue, ly: -1.1 * sigue, fy: .64 - .05 * smooth(2.7, 3.4, t), lidL: Math.min(1, .2 + .5 * s + .4 * smooth(2.7, 3.1, t)), lidR: Math.min(1, .15 + .45 * s + .5 * smooth(2.8, 3.2, t)), mr: 1, mw: 10, mc: .3, mo: .35 * cuenta, tilt: .07 * smooth(2.6, 3.3, t), aRx: 128 + 24 * cuenta, aRy: 72 + 120 * cuenta, aRm: 26 - 16 * cuenta, tuD: .3 * smooth(2.6, 3.3, t) };
+}
+function lana(h, T, c, k, d, gi, pasos, sd) { // una oveja chiquita, vista de costado
+  const C = Math.cos(gi), S = Math.sin(gi), R = (x, y) => [c[0] + d * (x * C + y * S) * k, c[1] - (y * C - x * S) * k], o = { w: 3.4, p: 1.9, wob: .3, tin: 1, tout: 1 };
+  for (const [x, f] of [[-20, 0], [-11, .5], [12, .25], [21, .75]]) { const g = pasos === null ? (x < 0 ? -11 : 11) : 6 * Math.sin((pasos + f) * 6.283); T([R(x, 14), R(x + g, 1)], { ...o, w: 7.4, p: 2.3, seed: sd + x }); }
+  const l = []; for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const a = (i + j / 4) / 9 * 6.283, r = .84 + .18 * Math.sin(j / 4 * Math.PI); l.push(R(Math.cos(a) * 35 * r, 27 + Math.sin(a) * 20 * r)); } pieza(h, T, curve(l, true, 2), TINTE.arena, () => .5, sd + 1, { ...o, w: 4 });
+  pieza(h, T, curve([[28, 42], [40, 43], [51, 31], [47, 24], [34, 27], [28, 33]].map(p => R(...p)), true, 2), TINTE.gris, () => 1.5, sd + 2, o); pieza(h, T, curve([[30, 40], [21, 36], [22, 30], [31, 34]].map(p => R(...p)), true, 2), TINTE.gris, () => 2, sd + 3, { ...o, w: 3 }); const e = R(40, 36); h.relleno(ovalo(e[0], e[1], 2.6 * k, 3 * k, 8), blanco); h.relleno(ovalo(e[0], e[1], 1.5 * k, 1.9 * k, 8), { add: 3 });
+}
+function rebano(h, Q, T, k, P, t) { // van por atrás de él: dos saltan, y la tercera llega y no hay nadie contando
+  const salto = (a, b, n) => { const f = (t - a) / (b - a); if (f < 0 || f > 1) return; const x = 250 - 500 * f, y = 352 * Math.sin(f * Math.PI) ** .72; lana(h, T, Q(x, y - 14), k * 1.15, -1, -.75 * Math.cos(f * Math.PI), null, 1100 + n * 40); };
+  salto(.25, 1.75, 0); salto(1.95, 3.35, 1);
+  if (t > TERCERA && t < 8.2) { const x = 300 - 88 * smooth(TERCERA, TERCERA + .9, t) + 100 * smooth(6.9, 8.1, t), anda = t < TERCERA + .9 || t > 6.9; lana(h, T, Q(x, 0), k * 1.15, t > 6.8 ? 1 : -1, t > 5.4 && t < 6 ? .16 * Math.sin((t - 5.4) * 10) : 0, anda ? t * 2 : 0, 1180); }
+}
+function numero(h, M, T, k, P, t) { // uno, dos
+  const v = (a, b, p, sd) => { const o = pulso(t, a, a + .15, b, b + .4); if (o < .1) return; for (const l of p) T(curve(l.map(([x, y]) => M(196 + x, 208 + y + 14 * smooth(a, b + .4, t))), false, 2), { w: 6.4, p: 2.4 * o, seed: sd, wob: .5, tin: 2, tout: 3 }); };
+  v(.95, 1.7, [[[-9, 20], [2, 30], [1, -16]]], 1220); v(2.45, 3.0, [[[-13, 18], [-3, 30], [11, 20], [2, 2], [-14, -14], [14, -14]]], 1221);
+}
+ovejas.activo = t => t < 8.4 || duerme.activo(t);
+
+const INFLA = 3.7, soplo = t => .16 + .26 * smooth(.6, 1.15, t) + .28 * smooth(1.6, 2.15, t) + .3 * smooth(2.6, 3.35, t);
+function infla(t) { // infla la almohada a pulmón, se marea y cae encima
+  if (t > INFLA) { const c = cae(t - INFLA + .95), v = 1 - smooth(INFLA, INFLA + .35, t); return { ...c, blush: Math.max(c.blush || 0, 1.25 - .5 * smooth(INFLA + 2, INFLA + 4, t)), aLx: mezcla(c.aLx, -70, v), aLy: mezcla(c.aLy, 96, v), aRx: mezcla(c.aRx, 70, v), aRy: mezcla(c.aRy, 96, v) }; }
+  const s = pulso(t, .55, .65, 1.1, 1.2) + pulso(t, 1.55, 1.65, 2.1, 2.2) + pulso(t, 2.55, 2.65, 3.3, 3.45), i = pulso(t, .1, .4, .5, .6) + pulso(t, 1.2, 1.45, 1.5, 1.6) + pulso(t, 2.2, 2.45, 2.5, 2.6), f = soplo(t), r = smooth(.6, 3.3, t), tie = s * Math.sin(t * 40) * .004 * (1 + 2 * r);
+  return { ...brazos, zoom: .92, dx: -32 * smooth(.2, 1, t), sy: 1 + .07 * i - .06 * s, gordo: .03 * i, lean: tie + .03 * r * Math.sin(t * 3), fy: .65 + .02 * i - .012 * s, lidL: s > .4 ? 1 : .2 + .3 * r, lidR: s > .4 ? 1 : .2 + .2 * r, arc: 1, brow: Math.max(s, i), browY: 7 * i - 5 * s, browT: .2 * s - .3 * i, mr: 1, mw: 9 + 3 * i, mc: 0, mo: .7 * i + .2 * s, cheek: .3 + 1 * s, blush: .7 + .75 * r, aLx: -44 - 26 * f, aLy: 92, aLm: 30, aRx: 44 + 26 * f, aRy: 92, aRm: 30, hoS: 134, hoX: 112, tuD: -.35 * i + .1 * s, tuS: 1 + .06 * s };
+}
+infla.activo = t => t < INFLA + 3.7 || acostado.activo(t);
+const vuelaCojin = t => clamp((t - INFLA) / .42);
+function soplada(h, M, T, k, P, t) { // mientras la infla la tiene agarrada, con el pico en la boca; cuando la suelta cae al costado
+  const f = vuelaCojin(t); if (f >= 1) return; const a = soplo(t), b = BOCA(P), A = .48 + .52 * a, B = .22 + .78 * a, g = -.12 * Math.sin(t * 5) * (1 - f) + .5 * Math.sin(f * 3.14), C = Math.cos(g), S = Math.sin(g), cx = mezcla(b[0], 158, f), cy = mezcla(b[1] - 14 - 34 * B, 32, f * f) + 46 * Math.sin(f * Math.PI);
+  if (!f) T([M(b[0], b[1] + 2), M(b[0], b[1] - 16)], { w: 9, p: 2.3, seed: 1230, wob: .2, tin: 1, tout: 1 }); cojin(h, (x, y) => { const X = (x - 142) * A * 1.06, Y = (y - 32) * B * 1.12; return M(cx + X * C + Y * S, cy + Y * C - X * S); }, T, k, -.25 * a, 1231);
+}
+function enElPiso(h, Q, T, k, P, t) { if (vuelaCojin(t) >= 1) almohada(h, Q, T, k, t - INFLA + .95, 'cae'); }
+
+const RING = 1.25, PALMO = 1.62; // hasta cuándo suena, y cuándo le pega
+function conreloj(t) { return { ...dormido(t), zoom: .84, dx: -52 }; }
+function despertador(t) { // suena, y le pega un manotazo sin abrir los ojos
+  const d = dormido(t), z = { zoom: .84, dx: -52 }, r = pulso(t, .3, .35, 1.5, 1.62), q = t - PALMO, g = golpeSuelo(q); if (t < .75) return { ...d, ...z, zz: 0, lean: d.lean + .012 * r * Math.sin(t * 50), mo: 0, mc: -.3, brow: r, browY: -4, browT: .3 };
+  const s = smooth(.75, 1.15, t), sube = pulso(t, .8, RING + .1, PALMO - .1, PALMO), queda = 1 - smooth(3, 3.6, t), e = calma(t), l = smooth(2.6, 3.2, t);
+  return { ...e, ...z, sy: .9 + .10 * s + .05 * sube - .09 * g * (1 - l), lean: .10 * smooth(PALMO - .15, PALMO, t) * queda - .05 * sube + e.lean * l, tilt: 0, fx: 22 * smooth(1.8, 2.2, t) * queda + e.fx * l, fy: .62 + .02 * s, lidL: t < 2 ? 1 : t < 2.5 ? .55 : e.lidL, lidR: t < 2.15 ? 1 : t < 2.6 ? .45 : e.lidR, lx: 1.4 * smooth(2, 2.3, t) * queda, ly: .8 * smooth(2, 2.3, t) * queda, brow: 1 - l, browY: -5 * (1 - l), browT: .25 * (1 - l), mw: 13, mc: -.3 + .85 * l, mo: 0, blush: .85, aRx: mezcla(128, mezcla(mezcla(128, 190, sube), 206, q > -.12 ? 1 : 0), queda * smooth(.8, 1, t)), aRy: mezcla(72, q > -.12 ? 62 + 10 * g : mezcla(72, 262, sube), queda * smooth(.8, 1, t)), aRm: 6, hoS: 140 + 14 * sube, tuL: -.25 * sube + .3 * g * (1 - l), tuD: 0 };
+}
+despertador.activo = t => t < 3.8 || calma.activo(t);
+function relojito(h, Q, T, k, P, t) { // el despertador, en el piso; en "conreloj" todavía no sonó
+  const vive = t < 90, s = vive ? pulso(t, .3, .35, 1.55, PALMO) : 0, q = vive ? t - PALMO : -9, ap = q > -.04 ? .42 + .16 * golpeSuelo(q) : 0, j = s * Math.sin(t * 62) * 3.4, x0 = 164 + j, R = (x, y) => Q(x0 + x * (1 + .55 * ap), y * (1 - ap) + 8 * s * Math.abs(Math.sin(t * 31))), O = (x, y, a, b) => { const p = []; for (let i = 0; i < 18; i++) p.push(R(x + a * Math.cos(i / 18 * 6.283), y + b * Math.sin(i / 18 * 6.283))); return curve(p, true, 2); }, o = { w: 3.6, tin: 1, tout: 1, wob: .3 };
+  for (const e of [-1, 1]) T([R(e * 17, 16), R(e * 25, 0)], { w: 6, p: 2.3, seed: 1240 + e, wob: .2, tin: 1, tout: 1 });
+  for (const e of [-1, 1]) pieza(h, T, curve([[e * 6, 66], [e * 12, 78], [e * 26, 74], [e * 29, 60]].map(p => R(...p)), true, 2), TINTE.mostaza, () => 1.1, 1242 + e, o); T([R(0, 66), R(3 * Math.sin(t * 62) * s, 82)], { w: 5, p: 2.3, seed: 1245, wob: .1, tin: 1, tout: 1 });
+  pieza(h, T, O(0, 38, 34, 32), TINTE.coral, () => 1, 1246, { ...o, w: 4.6 }); pieza(h, T, O(0, 38, 25, 23), TINTE.arena, () => .2, 1247, o); T([R(0, 38), R(0, 55)], { w: 3.4, p: 2.2, seed: 1248, wob: .1, tin: 1, tout: 1 }); T([R(0, 38), R(11, 32)], { w: 4, p: 2.2, seed: 1249, wob: .1, tin: 1, tout: 1 });
+  if (s > .3) for (const [x, y, a] of [[-38, 82, 2.4], [0, 98, 1.57], [38, 82, .75]]) { const b = 10 * Math.sin(t * 25 + x), p = Q(164 + x + b * .2, y); T([p, [p[0] + Math.cos(a) * (15 + b * .5) * k, p[1] - Math.sin(a) * (15 + b * .5) * k]], { w: 4, p: 2 * s, seed: 1250 + x, wob: .3, tin: 1, tout: 3 }); }
+  if (q > 0 && q < .9) for (let i = 0; i < 4; i++) { const f = q / .9, a = .5 + i * .72, c = Q(164 + Math.cos(a) * 95 * f, 40 + Math.sin(a) * 110 * f - 60 * f * f), r = 14 * k * (1 - f * .4), p = []; for (let j = 0; j < 10; j++) { const u = j / 10 * 6.283 + f * 4, m = j % 2 ? r * .45 : r; p.push([c[0] + Math.cos(u) * m, c[1] + Math.sin(u) * m]); } if (f < .85) pieza(h, T, p, TINTE.mostaza, () => 1.1, 1255 + i, { ...o, w: 2.8, p: 1.8 }); }
+  if (q > 1.2 && q < 2.4) { const u = pulso(q, 1.2, 1.25, 2.1, 2.4); T([Q(130, 62), Q(120, 74)], { w: 3, p: 1.4 * u, seed: 1260, wob: .2, tin: 1, tout: 2 }); }
+}
+
+const SUELTA = 3.35, enpegada = t => acostado(t);
+function pegada(t) { // se levanta, y la almohada viene pegada a la cara
+  const b = G['contento-cae'](Math.min(t, 1.3)); if (t < 1.3) return b; const e = calma(t + 1), q = t - SUELTA, tira = pulso(t, 2.6, 2.9, 3.2, 3.35), l = smooth(3.7, 4.3, t), busca = Math.sin((t - 1.4) * 2.9) * pulso(t, 1.4, 1.7, 2.3, 2.6), n = pulso(t, 2.35, 2.6, 3.3, 3.5), ay = golpeSuelo(q);
+  return { ...e, zoom: .92, dx: -50, sy: 1 + .012 * Math.sin(t * 2) - .03 * tira + .05 * ay * (1 - l), lean: -.05 * tira + .03 * busca + .02 * (1 - l) * smooth(1.3, 1.6, t), tilt: .06 * (1 - smooth(SUELTA, SUELTA + .2, t)), fx: mezcla(-14 * busca + 16 * n, e.fx, l), lx: mezcla(-1.2 * busca + 2.4 * n, e.lx, l), ly: 0, fy: .635, lidL: t < 1.7 ? .45 : l > .5 ? e.lidL : guino(t), lidR: q < 0 ? .5 : q < .45 ? .8 : e.lidR, brow: 1 - l, browY: 5 * n + 6 * smooth(0, .1, q) * (1 - l), browT: -.25, mr: 1 - l > .5 ? 1 : 0, mw: 11 + 5 * l, mc: .1 + .45 * l, mwv: .5 * (1 - l) * smooth(1.3, 1.6, t), mo: .35 * pulso(q, 0, .06, .35, .6), blush: .85 + .5 * smooth(0, .2, q) * (1 - smooth(1.5, 3, q)), aLx: -128, aLy: 72, aRx: mezcla(128, 168, tira), aRy: mezcla(72, 172, tira), aRm: mezcla(26, 4, tira), tuL: mezcla(-.25, e.tuL, l) };
+}
+pegada.activo = t => t < 5 || calma.activo(t + 1);
+function pegote(h, M, T, k, P, t) { // va con la cabeza, rotada y todo
+  const sube = smooth(.55, 1.2, t); if (t < .62 || t > SUELTA) return; const T2 = (p, o) => h.trazo(p, { ...o, w: (o.w || 3) * .9 }), tira = pulso(t, 2.6, 2.9, 3.3, 3.35), x0 = mezcla(168, 86, sube) + 18 * tira, y0 = 196 + 2 * Math.sin(t * 9) * sube * (t < 1.7 ? 1 : 0), g = .10 + .10 * tira;
+  cojin(h, (x, y) => { const X = (x - 142) * .92, Y = (y - 32) * .98, C = Math.cos(1.5708 + g), S = Math.sin(1.5708 + g); return M(x0 + X * C - Y * S, y0 + X * S + Y * C); }, T2, k, .35, 1270);
+  if (tira > .2) for (const d of [-34, 0, 34]) T2([M(x0 - 44, y0 + d), M(x0 - 44 - 13 * tira, y0 + d * 1.1)], { w: 3, p: 1.6 * tira, seed: 1275 + d, wob: .3, tin: 1, tout: 1 });
+}
+function suelta(h, Q, T, k, P, t) { // antes de levantarse, y después de despegarse
+  if (t < .62 || t > 90) return cojin(h, (x, y) => Q((x - 142) * 1.12 + 126, y * 1.25 + 3), T, k, 1 - smooth(.5, .7, t > 90 ? 0 : t), 880); const q = t - SUELTA; if (q < 0) return; const f = Math.min(1, q / .4), g = 1.67 * (1 - f), reb = golpeSuelo(q - .4), C = Math.cos(g), S = Math.sin(g), cx = mezcla(70, 142, f), cy = mezcla(196, 40, f * f) + 24 * Math.sin(f * Math.PI);
+  cojin(h, (x, y) => { const X = (x - 142) * 1.05, Y = (y - 32) * 1.2 * (1 - .2 * (f === 1 ? reb : 0)); return Q(cx + X * C - Y * S, cy + X * S + Y * C); }, T, k, 0, 880);
+}
+
+const GOLPEA = 6.6;
+function espera(t) { // en pausa, de brazos cruzados, moviendo el pie
+  const q = t % GOLPEA, toca = q < 4.4 ? Math.max(0, Math.sin(q / .44 * 6.283)) : 0, mira = pulso(q, 1.6, 1.9, 3.4, 3.7), sus = pulso(q, 4.7, 5.1, 5.3, 5.5), ex = pulso(q, 5.35, 5.5, 5.8, 6.3), ab = pulso(q, 3.7, 3.9, 4.5, 4.8);
+  return { ...brazos, sy: .98 + .012 * Math.sin(t * 1.8) + .045 * sus - .035 * ex + .004 * toca, gordo: .02 * sus, lean: .03 - .05 * mira + .003 * toca, tilt: -.02 + .03 * mira, fx: 6 - 26 * mira, fy: .635 + .015 * sus - .01 * ex, lx: -1.5 * mira, ly: .9 * ab, lidL: Math.max(.46 - .1 * mira, guino(t)), lidR: Math.max(.52 - .1 * mira, guino(t)), slope: -.05, brow: 1, browY: 1 + 5 * mira + 4 * sus, browT: -.06, mw: 12, mc: -.28, mwv: .25, mx: 5 * (1 - mira), mr: 1, mo: .3 * ex, cheek: .6 * sus, blush: .85, aLx: 36, aLy: 84, aLm: 20, aRx: -40, aRy: 68, aRm: 20, hoS: 114, hoX: 110, baja: 1, pie: 1.7 * toca, tuL: .1 - .15 * mira, tuD: .06 * toca - .1 * sus };
+}
+espera.activo = t => t % GOLPEA < 6.4;
+
+const ESPIA = 8.4;
+function espalda(t) { // cortó antes: se da vuelta, enojado
+  const gira = smooth(.75, 1.1, t), q = (t - 1.2) % ESPIA, esp = t > 1.2 ? pulso(q, 5, 5.25, 6.6, 6.85) : 0, res = t > 1.2 ? pulso(q, 2.2, 2.6, 2.8, 3.3) : 0, m = pulso(t, .7, .85, .95, 1.15) + pulso(q, 4.95, 5.08, 5.1, 5.3) * (t > 1.2 ? 1 : 0) + pulso(q, 6.6, 6.72, 6.74, 6.95) * (t > 1.2 ? 1 : 0), toca = t > 1.6 && (q < 2 || (q > 3.4 && q < 4.8)) ? Math.max(0, Math.sin(q / .4 * 6.283)) : 0;
+  const cara = { lidL: .42, lidR: .42, slope: .22, brow: 1, browY: -8, browT: .42, mw: 12, mc: -.75, mr: 1, blush: 1.1, cheek: .5 };
+  if (t < .92) return { ...brazos, ...cara, zoom: .84, sy: .97 - .05 * m, fx: 54 * smooth(.55, .95, t), fy: .625, baja: 1, aLx: 36, aLy: 84, aLm: 20, aRx: -40, aRy: 68, aRm: 20, hoS: 114, hoX: 110, tuL: -.3 * gira };
+  return { ...brazos, ...cara, zoom: .84, nuca: esp > .5 ? .5 : 1, fx: esp > .5 ? 40 + 6 * esp : 46, lx: 1.7, fy: .63, sy: .97 - .06 * m + .045 * res - .02 * pulso(q, 2.8, 3, 3.1, 3.6) + .008 * Math.sin(t * 2), gordo: .02 + .02 * res, lean: -.02 + .045 * esp, tilt: .02 * esp, pie: 1.6 * toca, tuL: .2 - .5 * esp, tuD: .05 };
+}
+espalda.activo = () => true;
+function codos(h, Q, T, k, P, t) { if (t < .92) return; for (const s of [-1, 1]) { const p = curve([[s * 118, 146], [s * 152, 132], [s * 172, 104], [s * 156, 84], [s * 120, 82]].map(([x, y]) => Q(x + P.lean * y, y * P.sy)), false, 2); pieza(h, T, p, TINTE.gris, () => s > 0 ? .6 : .25, 1280 + s, { w: 4.4 }); } }
+function bronca(h, M, T, k, P, t) { // el garabato: un nudo de lápiz que tiembla arriba de la cabeza
+  const f = smooth(1.05, 1.7, t); if (f <= 0) return; const n = Math.floor(t * 9), c = M(62, 352), j = i => hash(n * 17 + i) - .5, L = 74, p = [], late = 1 + .07 * Math.sin(t * 7); for (let i = 0; i <= L * f; i++) { const u = i / L, a = u * 6.283 * 6.3 + .5 * Math.sin(u * 23), r = (15 + 15 * Math.abs(Math.sin(u * 9.7 + 1)) + 3.4 * j(i)) * late, x = 1.42 * r * Math.cos(a) + 15 * Math.sin(u * 14) + 3 * j(i + 99), y = .82 * r * Math.sin(a) + 7 * Math.cos(u * 11) + 3 * j(i + 199); p.push([c[0] + x * k, c[1] - y * k]); } if (p.length > 2) T(curve(p, false, 2), { w: 4.2, p: 2.3, seed: 1290, wob: .6, tin: 2, tout: 3 });
+  for (const [x, y, a] of [[112, 338, -.2], [100, 392, .8], [6, 392, 2.4]]) { const q = M(x + 3 * j(x), y + 3 * j(y)); if (f > .9) T([q, [q[0] + Math.cos(a) * 15 * k, q[1] - Math.sin(a) * 15 * k]], { w: 4, p: 1.9, seed: 1291 + x, wob: .4, tin: 1, tout: 3 }); }
+}
+
+export const ASI = { ovejas: 'duerme', infla: 'cae' }; // cómo queda dormido, para saber cómo se despierta
+export const DUERME = { cama: 'encama', despertador: 'conreloj', pegada: 'enpegada' }; // estos finales ya se ven venir mientras sueña: si no, las cosas aparecían de la nada
+export const USA = { fideos: { encima: tazon, delante: palitos }, pajaro: { encima: ave }, baila: { encima: auriculares }, lee: { encima: libro }, yoyo: { delante: hilo },
+  ovejas: { fondo: rebano, encima: numero }, infla: { fondo: enElPiso, encima: soplada }, conreloj: { fondo: (h, Q, T, k, P) => relojito(h, Q, T, k, P, 99) }, despertador: { fondo: relojito }, enpegada: { fondo: (h, Q, T, k, P) => suelta(h, Q, T, k, P, 99) }, pegada: { fondo: suelta, encima: pegote }, espalda: { fondo: codos, encima: bronca } }; // lo que lleva cada uno: encima va entre el cuerpo y los brazos; delante, sobre las manos
+
 function vuelta(t) { // al suscribirse: se da vuelta y sigue durmiendo
   const d = dormido(t), m = pulso(t, .5, .85, 1.15, 1.6), n = smooth(.6, 1.2, t); return { ...d, sy: d.sy + .10 * m, fx: -7 + 46 * n, lean: -.045 + .10 * n, tilt: .035 - .08 * n, lidL: 1, lidR: 1, nuca: t > 1 ? 1 : 0, tuL: -.2 + .5 * n, mo: d.mo * (1 - m) };
 }
@@ -132,5 +317,5 @@ function cojin(h, R, T, k, peso, sd) { // de x 74 a 210 y 64 de alto; peso: cuá
   const y = v => v * (1 - .30 * peso), p = curve([[74, 6], [66, 34], [78, y(58) + 6 * peso], [108, y(62)], [142, 64 - 32 * peso], [176, y(62) + 4 * peso], [206, y(58) + 8 * peso], [218, 34], [210, 6], [176, 0], [108, 0]].map(q => R(...q)), true, 2), b = R(142, 0)[1];
   pieza(h, T, p, TINTE.cielo, (x, yy) => .30 + .55 * smooth(44, 4, (b - yy) / k), sd); for (const [x, s] of [[82, 1], [203, -1]]) T(curve([R(x, 36), R(x + 9 * s, 32), R(x + 17 * s, 31)], false, 2), { w: 2.6, p: 1.3, seed: sd + x, wob: .3, tin: 2, tout: 8 });
 }
-Object.assign(G, { calma, duerme, rasca, cafe, antifaz, cae, encama, cama, estira, riega, vuelta, contento: festeja });
+Object.assign(G, { calma, duerme, rasca, cafe, antifaz, cae, encama, cama, estira, riega, fideos, pajaro, baila, lee, yoyo, ovejas, infla, conreloj, despertador, enpegada, pegada, espera, espalda, vuelta, contento: festeja });
 for (const x of Object.keys(dormia)) { G['contento-' + x] = contento(x); G['sobresalto-' + x] = sobresalto(x); G['contento-' + x].activo = t => t < 4 || t % 5.2 < 4.4; G['sobresalto-' + x].activo = t => (t > .8 && t < 4.4) || (t >= 4.4 && calma.activo(t)); }

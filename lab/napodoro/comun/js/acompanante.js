@@ -3,15 +3,16 @@
 /* global Lapiz, Personaje */
 import * as Asp from './aspecto.js';
 import * as Su from './suenos.js';
-import { taza, lecho, planta, regadera, almohada } from './gestos.js';
-const POSES = { calma: ['calma', 1.2], duerme: ['duerme', 1.8], pausa: ['rasca', 2], cafe: ['cafe', 1], estira: ['estira', 1.2], riega: ['riega', 3], antifaz: ['antifaz', 9], cae: ['cae', 9], encama: ['encama', 9], cama: ['cama', 9], vuelta: ['vuelta', 9], queja: ['quejoso', 5.3], sueno: ['cuenta', 1.5], contento: ['contento', 1.5] }; // gesto, y el momento que mejor lo muestra
+import { taza, lecho, planta, regadera, almohada, USA } from './gestos.js';
+const POSES = { calma: ['calma', 1.2], duerme: ['duerme', 1.8], pausa: ['rasca', 2], cafe: ['cafe', 1], estira: ['estira', 1.2], riega: ['riega', 3], fideos: ['fideos', 5], pajaro: ['pajaro', 6], baila: ['baila', 1], lee: ['lee', 2], yoyo: ['yoyo', 8], ovejas: ['ovejas', 12], infla: ['infla', 12], conreloj: ['conreloj', 2], despertador: ['despertador', 9], enpegada: ['enpegada', 2], pegada: ['pegada', 9], espera: ['espera', 2], espalda: ['espalda', 4], antifaz: ['antifaz', 9], cae: ['cae', 9], encama: ['encama', 9], cama: ['cama', 9], vuelta: ['vuelta', 9], queja: ['quejoso', 5.3], sueno: ['cuenta', 1.5], contento: ['contento', 1.5] }; // gesto, y el momento que mejor lo muestra
 for (const x of ['duerme', 'antifaz', 'cae']) for (const y of ['contento', 'sobresalto']) POSES[`${y}-${x}`] = [`${y}-${x}`, 9]; // cómo se despierta, según cómo se había dormido
 const RESPIRA = { calma: 1, duerme: 1 }; // movimientos chicos y lentos: alcanza con pocos dibujos por segundo
 const VIDA = .45, TRAZOS = 3; // cuánto vibra el lápiz (el nivel 1 de las pruebas, el que eligió Roque) y cuántas veces por segundo cambia
 const esSueno = p => p?.startsWith('sueno-') ? p.slice(6) : null;
 let alTrazar = null, entera = false; export const cuandoTrace = f => { alTrazar = f; }; // la nubecita vibra al mismo ritmo
-const CORTE = /^(sueno|queja|cama|encama|antifaz|riega|.+-(cae|antifaz))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
+const CORTE = /^(sueno|queja|cama|encama|antifaz|riega|ovejas|infla|conreloj|despertador|enpegada|pegada|espalda|.+-(cae|antifaz))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
 export function conCosas(e, p, t) { // le suma a la escena lo que usa en ese gesto, y dónde está en el segundo t
+  for (const z in USA[p]) e[z] = (H, M, T, k, P) => USA[p][z](H, M, T, k, P, t);
   if (p === 'cafe') e.encima = (H, M, T, k, P) => taza(H, M, T, k, P, t); if (p === 'cama' || p === 'encama') e.fondo = (H, Q, T, k) => lecho(H, Q, T, k, p === 'cama' ? 1 - Lapiz.smooth(.75, 1, t) : 1); if (p.endsWith('cae')) e.fondo = (H, Q, T, k) => almohada(H, Q, T, k, t, p.split('-')[0]);
   if (p === 'riega') { const Q = (x, y) => [e.cx + x * e.k * .78, e.base - y * e.k * .78]; e.encima = (H, M, T, k) => planta(H, T, k, t, Q); e.delante = (H, M, T, k, P) => regadera(H, M, T, k, P, t, Q); } return e;
 }
