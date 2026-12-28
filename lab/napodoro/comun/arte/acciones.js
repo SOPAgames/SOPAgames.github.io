@@ -205,16 +205,20 @@ function andar(ho, t, llueve) { // camina por el bosque con la mochila, o abajo 
   if (sil > .3) for (let i = 0; i < 2; i++) nota(T, S(.02, 158), (t * .7 + i * .5) % 1, i, k); // va silbando
 }
 const bosque = (ho, t) => andar(ho, t, false), lluvia = (ho, t) => andar(ho, t, true);
-// Una hoja de otoño, con puntas y agarrada del tallo
-const HOJA = [[0, -6], [-26, -14], [-64, -12], [-52, 2], [-104, 10], [-80, 22], [-92, 42], [-54, 40], [-46, 62], [-22, 52], [0, 80], [20, 54], [48, 66], [52, 42], [94, 44], [80, 24], [106, 8], [54, 2], [64, -14], [26, -14]];
-const TECHO = { x: 206, y: 226, r: 1.02 };
-function lluvia1(ho, T, t) { for (let i = 0; i < 32; i++) { const v = t * (1.25 + .3 * hash(i)) + hash(i * 7), f = frac(v), n = Math.floor(v), x = 20 + 380 * hash(n * 13 + i * 5) - 34 * f, y = 70 + 370 * f, l = 13 + 9 * hash(i * 3); if (y > TECHO.y - 40 && Math.abs(x - TECHO.x) < 108) continue; const o = ovalo(x, y, 1.5, l * .6, 8, .12); ho.relleno(o, { white: .9 }); lavado(ho, o, C.mar, 1.1); } }
+// Una hoja seca, grande y curva, apoyada en la cabeza: la mitad de atrás asoma arriba, la de adelante le cae sobre la frente, y el tallo da la vuelta hasta la mano
+const NERVIO = [[-122, -23], [-104, -9], [-66, 7], [-14, 17], [42, 16], [88, 5]];
+const LEJOS = [[-122, -23], [-101, 3], [-88, 13], [-66, 27], [-50, 31], [-26, 42], [6, 47], [22, 46], [44, 50], [74, 44], [98, 30], [104, 16], [88, 5]], CERCA = [[88, 5], [104, 2], [115, -12], [109, -29], [90, -40], [66, -42], [52, -38], [28, -40], [-6, -36], [-22, -30], [-52, -27], [-84, -25], [-104, -28], [-122, -23]];
+const SECO = [186, 122, 88], TECHO = { x: 188, y: 219 };
+function lluvia1(ho, T, t) { for (let i = 0; i < 32; i++) { const v = t * (1.25 + .3 * hash(i)) + hash(i * 7), f = frac(v), n = Math.floor(v), x = 20 + 380 * hash(n * 13 + i * 5) - 34 * f, y = 130 + 310 * f, l = 13 + 9 * hash(i * 3), nace = smooth(146, 196, y); if (nace < .06 || (y > TECHO.y - 26 && x > TECHO.x - 112 && x < TECHO.x + 118)) continue; const o = ovalo(x, y, 1.5, l * .6 * (.5 + .5 * nace), 8, .12); ho.relleno(o, { white: .9 * nace }); lavado(ho, o, C.mar, 1.1 * nace); } } // aparecen de a poco: si no, se cortaban en línea recta arriba
 function paraguas(ho, T, q, t, dos, uno, atras) { // el tallo va con el brazo de lejos, atrás del cuerpo: así nunca le cruza la cara
-  const h = q.S(1.2, 138), E = q.V(h, 44, 10 + 6 * dos), m = marco(E[0] - 54 + 2 * uno, E[1] - 112 - 2 * dos, TECHO.r, .06 * uno - .03), p = vivo(HOJA.map(z => m(z[0], z[1] * .72)), 590, 1.2, 40);
-  if (atras) { brazo(ho, T, q, q.V(h, -30, -8), q.V(h, 26, -34), E, { seed: 21, detras: 1 }); const ta = curve([[E[0] - 3, E[1] + 20], [E[0], E[1]], [E[0] + 1, E[1] - 44], [E[0] - 14, E[1] - 88], m(0, 6)], false, 3); T(ta, { w: 8, p: 2.5, seed: 591, wob: .3, tin: 1, tout: 1 }); return; }
-  pieza(ho, T, p, C.ocre, 1, { seed: 593, w: 5.4, p: 2.4 }); for (const z of [[0, 72], [-92, 12], [94, 12], [-44, 54], [46, 56]]) T(curve([m(0, -3), m(z[0] * .5, z[1] * .34), m(z[0] * .86, z[1] * .72 * .86)], false, 2), { w: 3.2, p: 1.4, seed: 594 + z[0], wob: .4, tin: 1, tout: 6 });
-  for (let i = 0; i < 7; i++) { const v = t * 2.1 + i * .41, f = frac(v), n = Math.floor(v), x = -80 + 160 * hash(n * 7 + i), b = m(x, (58 - Math.abs(x) * .42) * .72), s = hash(n + i) > .5 ? 1 : -1; gota(ho, T, b[0] + s * 13 * f, b[1] - 4 - 52 * f * (1 - f), 2 * (1 - f * .6), 600 + i, 0); } // rebotan arriba
-  for (const [x, y, i] of [[-103, 8, 0], [105, 6, 1], [-91, 28, 2]]) { const f = frac(t * .9 + i * .37), b = m(x, y), c = f < .45 ? 0 : Math.pow((f - .45) / .55, 2); gota(ho, T, b[0], b[1] + 5 + c * 170, 1.2 + 2 * smooth(0, .4, f), 610 + i, 1.57); } // y chorrea de las puntas
+  const h = q.S(1.2, 138), E = q.V(h, 40, 8 + 6 * dos), m0 = marco(TECHO.x + 2 * uno, TECHO.y - 3 * dos, 1, .035 * uno), m = (x, y) => m0(x, y + 3.5 * sin(t * 2.3 + x * .02) * Math.pow(Math.abs(x) / 120, 2)); // las puntas flamean apenas
+  if (atras) { brazo(ho, T, q, q.V(h, -30, -8), q.V(h, 26, -34), E, { seed: 21, detras: 1 }); const ta = curve([m(80, 6), m(106, 17), m(134, 12), m(148, -14), m(142, -52), [E[0] + 13, E[1] - 20], [E[0], E[1]], [E[0] - 8, E[1] + 13]], false, 3); T(ta, { w: 8.4, p: 2.5, seed: 591, wob: .3, tin: 1, tout: 2 }); T(ta.map(z => [z[0] - .6, z[1] - .6]), { w: 3, p: 1.6, seed: 592, wob: .3, tin: 1, tout: 2 }); return; }
+  const seca = (pts, d, sd) => { const p = vivo(curve(pts.map(z => m(z[0], z[1])), true, 2), sd, 1.1, 40), o = m(0, 0); ho.relleno(p, { tapa: 1, white: 1 }); lavado(ho, p, C.ocre, (x, y) => d * (.86 + .2 * noise((x - o[0]) * .05 + 3, sd) + .2 * noise((y - o[1]) * .09 + 5, sd + 1))); ho.relleno(p, { agua: SECO, f: (x, y) => .5 * smooth(45, 120, Math.abs(x - o[0] + 4)) + .3 * smooth(.1, .7, noise((x - o[0]) * .07 + 9, sd) * .6 + noise((y - o[1]) * .1 + (x - o[0]) * .03, sd + 2) * .6) }); return p; };
+  const nervio = curve(NERVIO.map(z => m(z[0], z[1])), false, 2), en = (l, u) => { const c = curve(l.map(z => m(z[0], z[1])), false, 2); return c[Math.round(clamp(u, 0, 1) * (c.length - 1))]; };
+  for (const [l, d, sd] of [[LEJOS, 1.3, 593], [CERCA, .95, 595]]) { const p = seca(l, d, sd), ce = l === CERCA; for (const u of [.2, .36, .52, .68, .84]) { const a = en(NERVIO, u), b = en(l, ce ? 1 - u * .93 : u * .9), x = lerp(a[0], b[0], .5) + 5, y = lerp(a[1], b[1], .5) + (ce ? 1 : -3); T(curve([a, [x, y], [lerp(a[0], b[0], .86), lerp(a[1], b[1], .86)]], false, 2), { w: 3, p: 1.25, seed: sd + 8 + u * 40, wob: .4, tin: 1, tout: 7 }); } T(cerrar(p), { w: 5, p: 2.3, seed: sd, wob: .5, tin: 1, tout: 1, weight: luz(.3) }); }
+  T(nervio, { w: 5, p: 2.2, seed: 597, wob: .3, tin: 5, tout: 1 }); for (const [x, y] of [[-40, -8], [20, -20], [62, -14], [-10, 30], [52, 33]]) { const c = m(x, y); ho.relleno(ovalo(c[0], c[1], 3.4, 2.4, 8, x), { agua: SECO, f: () => 1.5 }); }
+  for (let i = 0; i < 7; i++) { const v = t * 2.1 + i * .41, f = frac(v), n = Math.floor(v), b = en(LEJOS, .12 + .72 * hash(n * 7 + i)), s = hash(n + i) > .5 ? 1 : -1; gota(ho, T, b[0] + s * 13 * f, b[1] - 3 - 46 * f * (1 - f), 2 * (1 - f * .6), 600 + i, 0); } // rebotan arriba
+  for (const [x, y, i] of [[-121, -25, 0], [112, -22, 1], [-50, -28, 2]]) { const f = frac(t * .9 + i * .37), b = m(x, y), c = f < .45 ? 0 : Math.pow((f - .45) / .55, 2); gota(ho, T, b[0], b[1] + 5 + c * 150, 1.2 + 2 * smooth(0, .4, f), 610 + i, 1.57); } // y chorrea de los bordes
 }
 function nota(T, o, f, i, k) {
   const x = o[0] + 22 + f * 44 + 6 * sin(f * 7 + i), y = o[1] - 6 - f * 62, a = 1.9 * smooth(0, .15, f) * (1 - smooth(.7, 1, f)), z = .8 + .3 * i; if (a < .1) return;
@@ -367,8 +371,8 @@ function oveja(ho, t) {
     pieza(ho, T, rulos(n, -4, 19, 15, 9, 6, 1), C.arena, .3, { seed: 855 }); const e = n(9, 3), o = ovalo(e[0], e[1], 3.4, 3.8, 10); ho.relleno(o, { tapa: 1, white: 1 }); T(cerrar(o), { w: 2.4, p: 1.6, seed: 857, wob: .1, tin: 1, tout: 1 }); T([n(4.5, 4.4), n(13.5, 4)], { w: 4.6, p: 2.4, seed: 858, wob: .2, tin: 1, tout: 1 }); ho.relleno(ovalo(...n(9.6, 1.4), 1.7, 1.7, 8), { add: 3 }); T([n(22, -7), n(24, -9)], { w: 3, p: 1.9, seed: 859, wob: .1, tin: 1, tout: 1 }); T([n(24, -14), n(16, -13)], { w: 3, p: 1.7, seed: 860, wob: .3, tin: 1, tout: 2 }); }
   { const h = S(1.1, 140), E = V(h, lerp(46, 40, j), lerp(-52, 92, smooth(.35, .8, en))); brazo(ho, T, q, V(h, -30, -8), V(h, 44, lerp(-20, 22, j)), E, { seed: 21, detras: 1, r: 21 }); }
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
-  { const A = q.M(18, 34), E = m(20 + 5 * lag, -17 - 3 * j); pierna(ho, T, q, A, [(A[0] + E[0]) / 2 + 13, (A[1] + E[1]) / 2 - 3], E, .15 - .5 * j * u - rot, { seed: 60 }); }
-  { const h = S(-1.15, 138), E = m(44, 33); brazo(ho, T, q, h, V(h, 40, -58), E, { seed: 27, r: 21 }); }
+  { const A = q.M(38, 26), E = m(14 + 4 * lag, 5 - 3 * j); pierna(ho, T, q, A, [(A[0] + E[0]) / 2 + 4, (A[1] + E[1]) / 2 - 1], E, .15 - .5 * j * u - rot, { seed: 60 }); }
+  { const h = S(-.95, 132), E = m(35, 39); brazo(ho, T, q, h, V(h, 22, -52), E, { seed: 27, r: 21 }); }
 }
 function pisada2(p) { p = frac(p); if (p < .5) return [.5 - p * 2, 0]; const q = (p - .5) * 2; return [q * q * (3 - 2 * q) - .5, 15 * sin(q * Math.PI)]; } // mitad del tiempo apoyada, y ahí va justo a la velocidad del piso
 
@@ -415,10 +419,10 @@ function trineo(ho, t) {
   const pat = (dx, dy, sd) => { T(curve([[-72, 4], [-40, 0], [20, 0], [62, 2], [84, 14], [84, 30], [70, 33], [66, 24]].map(z => m(z[0] + dx, z[1] + dy)), false, 3), { w: 7, p: 2.6, seed: sd, wob: .4, tin: 1, tout: 1 }); for (const x of [-44, 34]) T([m(x + dx, 1 + dy), m(x + dx + 2, 21)], { w: 5, p: 2.2, seed: sd + 3 + x, wob: .2, tin: 1, tout: 1 }); };
   pat(5, 5, 982);
   { const h = S(1.1, 146), u = vu; brazo(ho, T, q, V(h, -30, -8), V(h, 44, lerp(-24, 20, u)), V(h, lerp(76, 46, u), lerp(-34, 96, u)), { seed: 21, detras: 1 }); }
-  { const A = q.M(56, 22), E = m(60, 41); pierna(ho, T, q, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 12], E, .95 - rot, { seed: 65, lejos: 1 }); }
+  { const A = q.M(104, 20), E = m(55, 38); pierna(ho, T, q, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 3], E, .95 - rot, { seed: 65, lejos: 1 }); }
   pieza(ho, T, [[-72, 20], [-72, 28], [66, 28], [66, 20]].map(z => m(z[0], z[1])), C.rojo, .95, { seed: 988, w: 4.6 }); pat(0, 0, 990);
   cuerpo(ho, T, q); mechon(ho, T, q); cara(ho, T, q);
-  { const A = q.M(26, 24), E = m(48, 36); pierna(ho, T, q, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 13], E, .85 - rot, { seed: 60 }); }
+  { const A = q.M(66, 20), E = m(39, 33); pierna(ho, T, q, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 4], E, .85 - rot, { seed: 60 }); }
   if (te > 4.6 && te < 7.2) { const c = S(.05, 190), en = smooth(4.6, 5.05, te), se = smooth(6.35, 7.2, te), x = lerp(lerp(410, c[0], en), -40, se), y = lerp(lerp(150, c[1], en), 170, se); hoja(ho, T, x, y, 21, -.15 + .12 * sin(t * 16) * pega + (1 - en) * 5 - se * 6, (1 - pega) * t * 9 + .3 * pega * sin(t * 18), 996); }
   { const h = S(-1.15, 146), g = smooth(5.2, 5.6, te) * (1 - smooth(6.3, 6.6, te)), u = Math.max(vu, 0), E = [V(h, 78, -30), V(h, -44, 94), V(h, 62 + 12 * sin(t * 15), 26)], a = [lerp(E[0][0], E[1][0], u), lerp(E[0][1], E[1][1], u)]; brazo(ho, T, q, h, V(h, lerp(30, -42, u * (1 - g)), lerp(-46, 22, u * (1 - g))), [lerp(a[0], E[2][0], g), lerp(a[1], E[2][1], g)], { seed: 27 }); }
 }

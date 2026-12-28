@@ -3,6 +3,7 @@
 const PRUEBAS = [
   { id: 'fondos-1', serie: 'fondos', nombre: 'Tres fondos para los sueños', fecha: '27 de diciembre, 1:57', nota: 'La misma bici con objetos sueltos, en una mancha de acuarela y adentro de la nubecita.' },
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
+  { id: 'focus-17', serie: 'app', nombre: 'Napodoro 17', fecha: '28 de diciembre, 18:05', nota: 'La hoja de la lluvia rehecha, piernas cortas en la oveja y el trineo, y corregidos los fideos, el enojo, el pájaro, el baile y el libro.' },
   { id: 'focus-16', serie: 'app', nombre: 'Napodoro 16', fecha: '28 de diciembre, 17:35', nota: 'Once animaciones nuevas, para arrancar, terminar, descansar, pausar y cortar, y las frases corregidas. Trae también los siete sueños de la 15.' },
   { id: 'focus-15', serie: 'app', nombre: 'Napodoro 15', fecha: '28 de diciembre, 17:15', nota: 'Siete sueños nuevos: la cama que vuela, la oveja, el trencito, el trineo, el globo, el buceo y la lluvia. Con los tres de antes, ya son diez.' },
   { id: 'focus-14', serie: 'app', nombre: 'Napodoro 14', fecha: '28 de diciembre, 16:45', nota: 'Suena al tocar el botón y al despertarlo, tu tiempo se comparte con un link, y los fondos se distinguen más, de día y de noche.' },

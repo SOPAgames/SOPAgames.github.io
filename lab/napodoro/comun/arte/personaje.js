@@ -16,7 +16,7 @@ const BASE = {
   brow: 0, browY: 0, browT: 0, blush: .55, cheek: 0,
   aLx: -128, aLy: 72, aLm: 26, aRx: 128, aRy: 72, aRm: 26, dedos: 1, hoS: 140, hoX: 108,
   tuD: 0, tuL: 0, tuS: 1, pie: 0, pies: 1,
-  zz: 0, puff: 0, dream: 0, talk: 0, baja: 0, manta: 0, antifaz: 0, antB: 0, seco: 0, rot: 0, curva: 0, aplasta: 0, apoyo: 0, piso: 0, cojin: 0, dx: 0, nuca: 0 // acostado: curva es cuánto dobla la cabeza hacia arriba, aplasta el golpe, apoyo cuánto se achata contra lo que tiene abajo, piso a qué altura está eso, y cojin cuánto levanta la almohada; antB: el antifaz baja a los ojos; rot: girado entero, en radianes; dx: corrido de costado; nuca: de espaldas, sin cara; baja: los brazos cruzan por abajo; seco: parpadea sin medias tintas, para no parecer adormilado
+  zz: 0, puff: 0, dream: 0, talk: 0, baja: 0, manta: 0, antifaz: 0, antB: 0, seco: 0, rot: 0, curva: 0, aplasta: 0, apoyo: 0, piso: 0, cojin: 0, dx: 0, nuca: 0, br: 0, hom: 0 // br: el brillo de los ojos, arriba del todo; hom: el brazo levantado tapa lo que lleva en la cabeza; acostado: curva es cuánto dobla la cabeza hacia arriba, aplasta el golpe, apoyo cuánto se achata contra lo que tiene abajo, piso a qué altura está eso, y cojin cuánto levanta la almohada; antB: el antifaz baja a los ojos; rot: girado entero, en radianes; dx: corrido de costado; nuca: de espaldas, sin cara; baja: los brazos cruzan por abajo; seco: parpadea sin medias tintas, para no parecer adormilado
 };
 const pulse = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
 const parpadeo = (t, every, seed) => { const i = Math.floor(t / every), o = (t - i * every) - (0.6 + L.hash(i + seed * 99) * (every - 1.3)); return o > 0 && o < 0.17 ? 1 : 0; };
@@ -55,7 +55,7 @@ const GESTOS = {
 };
 
 // Cada parte llega con su propio peso: los ojos primero, los brazos y el mechón después
-const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, antifaz: null, manta: [130, .62], seco: null, baja: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1], rot: null, curva: null, aplasta: null, apoyo: null, piso: null, cojin: null, dx: null, nuca: null, antB: null };
+const RES = { sy: [120, .5], gordo: [120, .6], lean: [80, .55], tilt: [80, .55], aLx: [95, .68], aLy: [95, .62], aRx: [85, .68], aRy: [85, .62], aLm: [90, .8], aRm: [90, .8], hoS: [110, .8], hoX: [110, .8], tuD: [70, .28], tuL: [70, .28], zoom: [60, .85], dream: [70, .68], lidL: [900, 1], lidR: [900, 1], pie: [900, .8], mo: [420, .9], puff: null, talk: null, antifaz: null, manta: [130, .62], seco: null, baja: null, arc: [260, 1], fx: [130, .8], fy: [130, .7], zz: [30, 1], rot: null, curva: null, aplasta: null, apoyo: null, piso: null, cojin: null, dx: null, nuca: null, hom: null, antB: null };
 
 class Actor {
   constructor() { this.p = Object.assign({}, BASE); this.v = {}; for (const k in BASE) this.v[k] = 0; this.g = 'duerme'; this.t0 = 0; this.vy = 0; }
@@ -124,6 +124,12 @@ function brazo(S, M, H, r0, r1) { // hombro, codo, mano: devuelve el contorno en
   return { u: curve(izq.filter((_, i) => i % 3 === 0).concat(punta.filter((_, i) => i % 2 === 0), der.filter((_, i) => i % 3 === 0).reverse()), false, 2.5), dir, H, r: r1, c };
 }
 
+const mano = (P, s) => { // dónde queda la mano de verdad: si pasa muy cerca del hombro, sale para afuera
+  let hx = s < 0 ? P.aLx : P.aRx, hh = s < 0 ? P.aLy : P.aRy; const D = Math.hypot(hx - s * P.hoX, hh - P.hoS);
+  if (D < 74) { const f = 1 - D / 74, a = Math.atan2(hh - P.hoS + (P.baja ? -110 : 12) * f, hx - s * P.hoX + s * 74 * f); hx = s * P.hoX + Math.cos(a) * 74; hh = P.hoS + Math.sin(a) * 74; }
+  return [hx, hh];
+};
+
 /* escena: {w,h,cx,base,k, texto:{s,y,xh}} en px de pantalla */
 function dibujar(hoja, P, esc, t, gesto, tg) {
   VERSION = hoja.variant; VIDA = hoja.vida === undefined ? 1 : hoja.vida;
@@ -184,8 +190,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   if (esc.encima) esc.encima(hoja, M, gira ? (p, o) => plana.trazo(p, Object.assign({}, o, { w: (o.w || 3) * lw })) : T, k, P); // algo que sostiene: va entre el cuerpo y las manos
   // brazos
   const yo = (s, hx, hh, m) => { // m: cuánto se dobla el codo hacia afuera
-    const D = Math.hypot(hx - s * P.hoX, hh - P.hoS); // si la mano pasa muy cerca del hombro, la saca para afuera
-    if (D < 74) { const f = 1 - D / 74, a = Math.atan2(hh - P.hoS + (P.baja ? -110 : 12) * f, hx - s * P.hoX + s * 74 * f); hx = s * P.hoX + Math.cos(a) * 74; hh = P.hoS + Math.sin(a) * 74; }
+    [hx, hh] = mano(P, s);
     const S = M(s * P.hoX, P.hoS), H = M(hx, hh), ex = (s * P.hoX + hx) / 2, eh = (P.hoS + hh) / 2, dx = hx - s * P.hoX, dh = hh - P.hoS, l = Math.hypot(dx, dh) || 1;
     return brazo(S, M(ex + s * m * Math.abs(dh) / l, eh - m * Math.abs(dx) / l), H, 24 * k, 22 * k);
   };
@@ -193,7 +198,7 @@ function dibujar(hoja, P, esc, t, gesto, tg) {
   if (P.manta < .5 && !P.nuca) for (const [s, hx, hh, m] of orden) { // de espaldas no se ven
     const b = yo(s, hx, hh, m), u = vivo(b.u, 21 + s, 1.9 * lw, 46);
     const eje = b.c, R = b.r, tramo = (x, y) => { let m = 1e9, q = 0, n = 0; for (let i = 0; i < 12; i++) { const a = eje[i], c = eje[i + 1], vx = c[0] - a[0], vy = c[1] - a[1], l = vx * vx + vy * vy || 1, f = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / l, 0, 1), px = a[0] + vx * f, py = a[1] + vy * f, d = (px - x) * (px - x) + (py - y) * (py - y); if (d < m) { m = d; q = i + f; n = (x - px) * .45 + (y - py) * .9; } } return [q / 12, n / R]; };
-    hoja.relleno(u, { tapa: 1, white: 1, f: (x, y) => smooth(.02, .30, tramo(x, y)[0]) }); // cerca del hombro se funde con el cuerpo
+    const al = P.hom * smooth(30, 60, hh - P.hoS); hoja.relleno(u, { tapa: 1, white: 1, f: (x, y) => smooth(lerp(.02, .04, al), lerp(.30, .17, al), tramo(x, y)[0]) }); // cerca del hombro se funde con el cuerpo
     // rayado de la sombra del brazo
     hoja.relleno(u, { agua: COLOR.gris, f: (x, y) => { const q = tramo(x, y); return .62 * smooth(0, 1.15, q[1]) * smooth(.12, .5, q[0]); } });
     T(corte(u, 0, .60), { w: 4.1, p: 2.2, cortes: .16, seed: 21 + s, wob: .75, tin: 30 * k, tout: 16, weight: luz(.28) });
@@ -279,7 +284,7 @@ function ojo(hoja, P, M, T, k, s, H, sep, per) {
   for (let i = 1; i < 7; i++) { const j = i * 2 - 1, a = top[Math.min(12, j + 1)], b = bot[j]; if (b[1] - a[1] > 5) T([[a[0], a[1] + 2], [b[0], b[1] - 2]], { w: 3.0, p: .75, wob: .5, tin: 2, tout: 3, seed: 410 + i + s * 8 }); }
   T(curve(bot.filter((_, i) => i % 2 === 0), false, 2), { w: 2.5, p: 1.35, wob: .35, tin: 1, tout: 2, seed: 430 + s });
   T(curve(top.filter((_, i) => i % 2 === 0), false, 2), { w: 2.5, p: 1.35, wob: .35, tin: 1, tout: 2, seed: 433 + s });
-  const bx = c[0] + rx * .24, by = c[1] - ry * .40, cut = c[1] + (corteY + sl * .24) * ry; // brillo
+  const bx = c[0] + rx * .24 * (1 - P.br), by = c[1] - ry * (.40 + .24 * P.br), cut = c[1] + (corteY + sl * .24) * ry; // brillo
   if (lid < .25 || by - rx * .3 > cut + 1) { const r = rx * .31; hoja.relleno(ovalo(bx, by, r, r * 1.2, 14, .3), { tapa: 1, white: 1 }); }
   else if (lid < .7) { const r = rx * .2; hoja.relleno(ovalo(bx, cut + ry * .42, r, r, 12), { tapa: 1, white: 1 }); }
   if (lid > .1) { // párpado
@@ -386,6 +391,6 @@ function escena(w, h, reservaAbajo, arriba) {
     frase: { quejoso: 'Cinco minutos más...', cuenta: 'Soñé que era una nube.' } };
 }
 
-const api = { Actor, GESTOS, dibujar, escena, BASE };
+const api = { Actor, GESTOS, dibujar, escena, mano, CUERPO, BASE };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Personaje = api;
 })(this);
