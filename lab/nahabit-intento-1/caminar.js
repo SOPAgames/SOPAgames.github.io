@@ -5,13 +5,13 @@
 import { conMuebles } from './app/js/sillon.js';
 const { smooth, curve, lerp, clamp } = Lapiz, { C, ovalo, cerrar, vivo, lavado, luz, armar, lapiz, brazo, pierna, cuerpo, mechon, cara, sombra, pisada, gota } = Acciones, { COSAS } = Objetos, G = Personaje.GESTOS;
 const sin = Math.sin, cos = Math.cos, abs = Math.abs, TAU = Math.PI * 2, k = .6; // k: el tamaño del cuerpo, igual en los dos dibujos
-export const ALTO = 380, PISO = 304, DURA = 15.6, NUBE = [2, 262]; // NUBE: de dónde sale lo que piensa al final, ya sentado (x, altura)
+export const ALTO = 380, PISO = 304, DURA = 15.8, NUBE = [2, 262]; // NUBE: de dónde sale lo que piensa al final, ya sentado (x, altura)
 const FONDO = PISO - 14, CORDON = PISO + 24, CALLE = PISO + 52, PARADA = 338, BANCO = 540, POSTE = 676, ESQUINA = 712;
 const tramo = (t, ...z) => { for (let i = 2; i < z.length; i += 2) if (t < z[i]) return lerp(z[i - 1], z[i + 1], smooth(z[i - 2], z[i], t)); return z[z.length - 1]; }; // segundo, valor, segundo, valor...
 const pulso = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t)), rebote = (t, a) => t < a ? 0 : Math.exp(-(t - a) * 6) * cos((t - a) * 17);
 
 // ---------- los tiempos ----------
-const SALTA = 2.55, CAE = 3.12, VINCHA = 3.62, GIRA = 4.42, LLEGA = 7.35, SE_SIENTA = 9.28, SENTADO = 9.68, MANO = 10.75, TAXI = 11.75, SALE = 12.2, SILLON = 13.75, SE_VA = 14.05;
+const SALTA = 2.55, CAE = 3.12, VINCHA = 3.62, GIRA = 4.42, LLEGA = 7.35, SE_SIENTA = 9.28, SENTADO = 9.68, MANO = 10.75, TAXI = 11.75, SALE = 12.2, SILLON = 13.75, SE_VA = 14.3;
 const paso = t => tramo(t, 4.62, 0, 4.86, 168, 5.85, 168, 6.45, 72, 7.05, 56, LLEGA, 0), SALIDA = 58; // sale con todo y a mitad de camino ya le pesa
 const DIST = [0]; for (let i = 1; i < 900; i++) DIST.push(DIST[i - 1] + paso(i / 100) / 100); const fin = DIST[899], andado = t => { const i = clamp(t * 100, 0, 898), n = Math.floor(i); return lerp(DIST[n], DIST[n + 1], i - n) / fin * (PARADA - SALIDA); };
 const viaje = t => tramo(t, SALE, 0, SILLON, 1); // el taxi, del banco al sillón
@@ -19,7 +19,7 @@ const taxiX = t => t < TAXI ? lerp(BANCO + 640, BANCO, 1 - Math.pow(1 - clamp((t
 export function camara(t) { // x: el medio de lo que se ve; w: cuánto entra a lo ancho
   // al dudar se le acerca
   const sigue = lerp(6, SALIDA + andado(t) + 26, smooth(SALTA, 4.7, t)), llega = smooth(6.2, 7.4, t), duda = pulso(t, 7.6, 8.7, 9.2, 9.75), x = lerp(lerp(sigue, 486, llega), 418, duda);
-  return { x: t < SALE ? x : tramo(t, SALE, 486, 12.95, 296, 13.5, 258, SE_VA + .1, 236, 15.2, 0), w: t < 9.8 ? lerp(tramo(t, 0, 326, SALTA, 326, 3.4, 350, 6.1, 340, 7.4, 500), 344, duda) : tramo(t, SALE, 500, 12.95, 664, SE_VA + .1, 640, 15.2, 326) };
+  return { x: t < SALE ? x : tramo(t, SALE, 486, 12.95, 296, 13.7, 206, SE_VA + .15, 196, 15.35, 0), w: t < 9.8 ? lerp(tramo(t, 0, 326, SALTA, 326, 3.4, 350, 6.1, 340, 7.4, 500), 344, duda) : tramo(t, SALE, 500, 12.95, 664, 13.7, 700, SE_VA + .15, 700, 15.35, 326) };
 }
 
 // ---------- lo que está quieto: se pinta una vez ----------
@@ -60,7 +60,7 @@ function vincha(h, T, S, alto, vuela, lado, t) { // S(ángulo desde el frente, a
 const sentado = t => { const q = Math.max(0, t - DURA - 1.5), b = G.sillon(q); return { ...b, sy: b.sy - .014 * sin(q * 1.5) + .014 * sin(t * 1.5), lidL: q ? b.lidL : .30, lidR: q ? b.lidR : .34 }; }; // la pose de la app. Los gestos sueltos (mira, suspira) vuelven cuando la escena terminó
 const pestaneo = (t, ...a) => a.some(x => t > x && t < x + .13) ? 1 : 0;
 function deFrente(ho, t, x0, P, o = {}) { // el cuerpo de la app. P: lo que cambia de la pose sentado
-  const p = { ...Personaje.BASE, ...P, zoom: 1 }, X = (o.x || 0) - x0, e = { cx: X, base: o.base || PISO, k, fondo: o.fondo, encima: (h, M, T, kk, q) => { if (o.vincha) vincha(h, T, (a, y) => M(ANCHO(y) * sin(a) * .97, y), o.vincha, o.vuela || 0, 1, t); o.encima?.(h, M, T, kk, q); } };
+  const p = { ...Personaje.BASE, ...P, zoom: 1 }, X = (o.x || 0) - x0, e = { cx: X, base: o.base || PISO, k, fondo: o.fondo, encima: (h, M, T, kk, q) => { if (o.vincha) vincha(h, T, (a, y) => M(ANCHO(y) * sin(a) * .97, y), o.vincha, o.vuela || 0, o.lado || -1, t); o.encima?.(h, M, T, kk, q); } };
   Personaje.dibujar(ho, p, e, t, 'sillon', 99);
 }
 function silla(ho, x0) { const e = conMuebles({ cx: -x0, base: PISO, k: k / .8 }, 'sillon', 0); return e; }
@@ -121,11 +121,11 @@ export function dibujar(ho, t, x0, visto = true) { // x0: qué x del mundo cae e
   }
   if (!llega) { if (visto) suelta(ho, e, t)(); dePerfil(ho, t, x0); return; }
   // sentado: en el banco, en el taxi y otra vez en el sillón es la misma pose. No se baja nunca
-  const v = viaje(t), va = t > SALE && t < SILLON, x = lerp(BANCO, 0, v), b = sentado(t), vel = Math.max(0, (viaje(t + .02) - viaje(t - .02)) / .04) / 1.25, golpe = rebote(t, SENTADO) , ah = pulso(t, 9.95, 10.12, 10.3, 10.6), sus = pulso(t, 9.8, 9.98, 10.0, 10.12), mano = pulso(t, MANO, MANO + .16, TAXI - .1, TAXI + .15), arr = rebote(t, SALE + .06) * (t > SALE + .06 ? 1 : 0), fren = rebote(t, SILLON) * (t > SILLON ? 1 : 0), abre = smooth(14.75, 14.85, t), hunde = pulso(t, 15.2, 15.4, 15.5, 15.75), enSillon = t > 13.2;
-  const cerrado = t > 9.9 && !abre, P = { ...b, sy: b.sy - .13 * golpe * (t < 10.8) + .045 * sus - .035 * ah - .05 * hunde + .03 * (va ? sin(t * 21) * .35 * vel : 0), gordo: b.gordo + .05 * golpe * (t < 10.8) + .02 * ah + .02 * hunde, lidL: cerrado ? 1 : Math.max(b.lidL, pestaneo(t, 15.3)), lidR: cerrado ? 1 : Math.max(b.lidR, pestaneo(t, 15.3)), arc: 1, mo: .22 * ah + .16 * hunde, mr: ah + hunde > .1 ? 1 : 0, cheek: .5 * sus, mw: 15, mc: .5, lean: -.05 * fren * .8 + .06 * vel * .6 + .05 * arr * .4, tilt: 0, fy: b.fy + .012 * smooth(SALE - .2, SALE, t) * (1 - abre), tuD: .85 * -vel * 0 + .1 * hunde - .2 * golpe, tuL: .75 * vel + .12 * vel * sin(t * 15) + .3 * fren * (t < 15),
+  const v = viaje(t), va = t > SALE && t < SILLON, x = lerp(BANCO, 0, v), b = sentado(t), vel = Math.max(0, (viaje(t + .02) - viaje(t - .02)) / .04) / 1.25, golpe = rebote(t, SENTADO) , ah = pulso(t, 9.95, 10.12, 10.3, 10.6), sus = pulso(t, 9.8, 9.98, 10.0, 10.12), mano = pulso(t, MANO, MANO + .16, TAXI - .1, TAXI + .15), arr = rebote(t, SALE + .06) * (t > SALE + .06 ? 1 : 0), fren = rebote(t, SILLON) * (t > SILLON ? 1 : 0), abre = smooth(14.95, 15.05, t), hunde = pulso(t, 15.35, 15.52, 15.6, 15.8), enSillon = t > 13.2;
+  const cerrado = t > 9.9 && !abre, P = { ...b, sy: b.sy - .13 * golpe * (t < 10.8) + .045 * sus - .035 * ah - .05 * hunde + .03 * (va ? sin(t * 21) * .35 * vel : 0), gordo: b.gordo + .05 * golpe * (t < 10.8) + .02 * ah + .02 * hunde, lidL: cerrado ? 1 : Math.max(b.lidL, pestaneo(t, 15.2)), lidR: cerrado ? 1 : Math.max(b.lidR, pestaneo(t, 15.2)), arc: 1, mo: .22 * ah + .16 * hunde, mr: ah + hunde > .1 ? 1 : 0, cheek: .5 * sus, mw: 15, mc: .5, lean: -.05 * fren * .8 + .06 * vel * .6 + .05 * arr * .4, tilt: 0, fy: b.fy + .012 * smooth(SALE - .2, SALE, t) * (1 - abre), tuD: .85 * -vel * 0 + .1 * hunde - .2 * golpe, tuL: .75 * vel + .12 * vel * sin(t * 15) + .3 * fren * (t < 15),
     aRx: lerp(b.aRx, 214, mano), aRy: lerp(b.aRy, 270 + 8 * sin(t * 9) * pulso(t, 10.9, 11, 11.4, 11.5), mano), aRm: lerp(b.aRm, -8, mano) };
-  const banda = { x, vincha: 246, vuela: clamp(vel, 0, 1) }; if (enTaxi && t < 14.6) { P.hop = b.hop + 3 * arr; }
+  const banda = { x, lado: t > SALE + .12 ? 1 : -1, vincha: 246, vuela: clamp(vel, 0, 1) }; if (enTaxi && t < SE_VA) { P.hop = b.hop + 3 * arr; }
   if (enSillon) deFrente(ho, t, x0, P, { ...banda, fondo: (h, _, T) => { const z = silla(ho, x0); z.fondo(h, _, T); }, encima: t > SILLON - .05 ? (h, M, T, q, p) => silla(ho, x0).encima(h, M, T, q, p) : (h, M, T) => silla(ho, x0).encima(h, M, T) });
   else { if (visto) suelta(ho, e, t)(); deFrente(ho, t, x0, P, banda); }
-  if (enTaxi && t < SE_VA + 1.15) { const X = taxiX(t); taxi(ho, X - x0, t, CALLE + (va || t > SE_VA ? 1.2 * sin(t * 23) : 0), .022 * rebote(t, TAXI - .08) * (t > TAXI - .08 ? 1 : 0) - .02 * arr + .024 * fren * (t < 14.3 ? 1 : 0)); humo(ho, X - x0 + 186, CALLE, (t - SALE) / .8); humo(ho, X - x0 + 186, CALLE, (t - SE_VA) / .8); }
+  if (enTaxi && t < SE_VA + 1.15) { const X = taxiX(t); taxi(ho, X - x0, t, CALLE + (va || t > SE_VA ? 1.2 * sin(t * 23) : 0), .022 * rebote(t, TAXI - .08) * (t > TAXI - .08 ? 1 : 0) - .02 * arr + .024 * fren * (t < SE_VA ? 1 : 0)); humo(ho, X - x0 + 186, CALLE, (t - SALE) / .8); humo(ho, X - x0 + 186, CALLE, (t - SE_VA) / .8); }
 }
