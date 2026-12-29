@@ -57,12 +57,15 @@ function deslizar(li, e, f) { // de costado, para cualquiera de los dos lados. H
 // ---------- Hábitos ----------
 function verElegir() {
   const p = primera(); $('recibe').hidden = !p; $('pie').hidden = !p || pantalla !== 'elegir'; $('elegir').querySelector('h1').textContent = t(p ? 'elegi' : 'habitos'); $('empezar').disabled = !elegidos().length;
-  $('todos').replaceChildren(...HABITOS.map(id => {
-    const h = habito(id), si = !!h?.activo, libre = id === 'libre', poner = c => { guardarHabito(id, c); verElegir(); }, llave = el('input', { type: 'checkbox', className: 'llave', checked: si, onchange: () => { poner({ activo: llave.checked }); if (libre && llave.checked) $('todos').querySelector('input[type=text]').focus(); else $('todos').children[HABITOS.indexOf(id)].querySelector('.llave').focus(); } });
-    const escribe = libre && si ? el('input', { type: 'text', value: h.nombre || '', placeholder: t('habito_libre'), maxLength: 22, enterKeyHint: 'done', autocomplete: 'off', 'aria-label': t('habito_libre'), oninput: () => guardarHabito(id, { nombre: escribe.value.trim() }), onkeydown: k => { if (k.key === 'Enter') escribe.blur(); } }) : null;
-    return el('li', {}, escribe ? el('div', { className: 'fila' }, escribe, llave) : el('label', { className: 'fila' }, el('span', { textContent: libre && h?.nombre || t('habito_' + id) }), llave),
-      si ? el('div', { className: 'semana' }, ...Array.from({ length: 7 }, (_, i) => { const d = (semanaEmpieza + i) % 7; return el('button', { type: 'button', textContent: H.letra(d), 'aria-label': H.largoDe(d), 'aria-pressed': !!h.dias[d], onclick: () => { const x = [...h.dias]; x[d] = x[d] ? 0 : 1; if (x.some(Boolean)) { poner({ dias: x }); $('todos').children[HABITOS.indexOf(id)].querySelectorAll('.semana button')[i].focus(); } } }); })) : null);
-  }));
+  $('todos').replaceChildren(...HABITOS.map(filaElegir));
+}
+function filaElegir(id) {
+  const h = habito(id), si = !!h?.activo, libre = id === 'libre', li = el('li'), poner = (c, foco) => { guardarHabito(id, c); const n = filaElegir(id); li.replaceWith(n); n.querySelector(foco)?.focus({ preventScroll: true }); $('empezar').disabled = !elegidos().length; }; // cambia solo su renglón
+  const llave = el('input', { type: 'checkbox', className: 'llave', checked: si, onchange: () => poner({ activo: llave.checked }, libre && llave.checked ? 'input[type=text]' : '.llave') });
+  const escribe = libre && si ? el('input', { type: 'text', value: h.nombre || '', placeholder: t('habito_libre'), maxLength: 22, enterKeyHint: 'done', autocomplete: 'off', 'aria-label': t('habito_libre'), oninput: () => guardarHabito(id, { nombre: escribe.value.trim() }), onkeydown: k => { if (k.key === 'Enter') escribe.blur(); } }) : null;
+  li.append(escribe ? el('div', { className: 'fila' }, escribe, llave) : el('label', { className: 'fila' }, el('span', { textContent: libre && h?.nombre || t('habito_' + id) }), llave));
+  if (si) li.append(el('div', { className: 'semana' }, ...Array.from({ length: 7 }, (_, i) => { const d = (semanaEmpieza + i) % 7; return el('button', { type: 'button', textContent: H.letra(d), 'aria-label': H.largoDe(d), 'aria-pressed': !!h.dias[d], onclick: () => { const x = [...h.dias]; x[d] = x[d] ? 0 : 1; if (x.some(Boolean)) poner({ dias: x }, `.semana button:nth-child(${i + 1})`); } }); }))); // al menos un día queda
+  return li;
 }
 function empezar() { guardarAjustes({ empezo: hoy, visto: hoy }); ir('hoy'); Dev.montar(f => { ir('hoy'); decir(f); }); }
 
