@@ -1,0 +1,28 @@
+/* Lo propio de esta app. El resto (estructura.css, piel.css, letra.css) es copia de Napodoro. */
+h1, h3 { font-weight: 400; margin: 0; }
+#hoy { display: flex; flex-direction: column; align-items: center; }
+#hoy #piensa { min-height: 112px; margin-top: 0; align-items: flex-end; } #hoy .escenario { flex: 1 1 0; min-height: 130px; }
+#fecha { align-self: flex-start; font-size: 1.12rem; color: var(--suave); padding: 6px 4px; } #fecha::first-letter { text-transform: uppercase; }
+#mios { flex: 0 1 auto; width: 100%; max-height: 47%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 12px; }
+#mios ul { display: grid; gap: 7px; } #pista { text-align: center; padding: 8px 0 0; } #pista:empty { display: none; }
+.habito { position: relative; border-radius: 16px; overflow: hidden; background: var(--hundido); touch-action: pan-y; }
+.habito > p { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; color: var(--suave); } .habito.pasa > p { color: var(--tinta); }
+.habito > div { position: relative; display: flex; background: var(--tarjeta); border: 1.5px solid var(--raya); border-radius: 16px; }
+.habito button { min-height: 52px; touch-action: pan-y; background: none; }
+#mios .marca { flex: 1; min-width: 0; width: auto; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 12px; text-align: left; font-size: 1.16rem; } .marca span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .marca small { color: var(--suave); font-size: 1rem; flex: none; }
+.marca svg { width: 30px; height: 30px; stroke-width: 1.7; } .aro { stroke: var(--suave); } .si, .no { stroke-width: 2.6; opacity: 0; }
+.hecho .aro { stroke: var(--azul); fill: color-mix(in srgb, var(--azul) 18%, transparent); } .hecho .si { opacity: 1; stroke: var(--azul); } .salteado .no { opacity: 1; stroke: var(--suave); } .salteado .marca span { color: var(--suave); }
+#mios .cuantos { flex: none; width: auto; min-width: 58px; padding: 0 14px 0 6px; display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: var(--suave); } .cuantos em { font: 1.2rem Cifras, var(--letra); color: var(--tinta); } .cuantos::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); opacity: .6; }
+#globoInicio { flex: none; position: relative; z-index: 1; text-align: center; text-wrap: balance; font-size: 1.2rem; line-height: 1.25; min-height: 80px; }
+#elegir { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 20px; } #elegir h1, #ajustes h1 { font-size: 1.6rem; margin: 6px 0 8px; min-height: 44px; display: flex; align-items: center; } #recibe { display: flex; flex-direction: column; align-items: center; } #recibe .escenario { height: 190px; flex: none; } #recibe + h1 { margin-top: 10px; }
+#todos { margin: 0; } #todos li + li { border-top: 1px solid var(--raya); } #todos .fila { min-height: 54px; font-size: 1.14rem; } #todos .fila input[type=text] { flex: 1; max-width: none; text-align: left; color: var(--tinta); border-bottom: 1.5px solid var(--raya); border-radius: 0; padding: 0; }
+.semana { display: flex; justify-content: space-between; padding: 0 12px 12px; max-width: 360px; } .semana button { width: 40px; height: 40px; border-radius: 50% 47% 52% 48% / 48% 52% 47% 51%; border: 1.5px solid var(--raya); color: var(--suave); text-transform: uppercase; } .semana button[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+#pie { flex: none; width: 100%; max-width: 480px; margin: 0 auto; padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; border-top: 1px solid var(--raya); }
+#ajustes { overflow-y: auto; } #ajustes > p { text-align: center; margin: -4px 0 14px; } .fila input[type=time] { appearance: none; -webkit-appearance: none; min-width: 5.500em; }
+.rachas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .rachas div { background: var(--tarjeta); border-radius: 16px; padding: 8px 6px 11px; display: grid; justify-items: center; } .rachas strong { font: 3.100rem/1 Cifras, var(--letra); } .rachas span, .rachas small { color: var(--suave); font-size: 1.05rem; }
+#hoja .periodo { margin: 8px -6px 2px; } #hoja h3 { font-size: 1.2rem; } #hoja h3::first-letter { text-transform: uppercase; }
+.mes { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; row-gap: 3px; } .mes small { color: var(--suave); text-transform: uppercase; line-height: 26px; } .dia { width: 40px; height: 40px; border-radius: 50% 47% 52% 48% / 48% 52% 47% 51%; font-family: Cifras, var(--letra); border: 1.5px solid transparent; position: relative; }
+.dia.libre { color: var(--suave); } .dia:disabled { opacity: .35; } .dia.hoy { border-color: var(--tinta); } .dia.hecho { background: var(--azul); color: #fff; } [data-noche] .dia.hecho { color: #1e1b1f; } .dia.salteado::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 5px; border-bottom: 2.400px solid var(--suave); border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .hecho .si { stroke-dasharray: 1; } }
+@media (max-height: 780px) { #hoy #piensa { min-height: 88px; } } @media (max-height: 600px) { #hoy .escenario { min-height: 112px; } #mios { max-height: 40%; } }
+@media (max-height: 460px) { #hoy #piensa, #hoy .escenario { display: none; } #mios { max-height: none; } }

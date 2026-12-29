@@ -1,0 +1,20 @@
+// Lo que queda guardado: ajustes, los hábitos elegidos y las marcas, partidas por mes.
+import * as P from './puente.js';
+export const HABITOS = ['leer', 'agua', 'caminar', 'ejercicio', 'meditar', 'madrugar', 'cama', 'estudiar', 'diario', 'estirar', 'hilo', 'agradecer', 'libre']; // los 12 y el libre; el nombre de cada uno está en la planilla, con "habito_" adelante
+const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false }; // empezo: el primer día; visto: el último día que se abrió
+export const D = { ajustes: null, habitos: [], marcas: new Map(), falla: null };
+export async function cargar() {
+  D.ajustes = { ...AJUSTES, ...await P.leer('ajustes') }; D.habitos = await P.leer('habitos') || []; D.marcas = new Map();
+  for (const k of (await P.claves('dias:')).sort()) for (const [d, m] of Object.entries(await P.leer(k) || {})) D.marcas.set(d, m);
+}
+const escribir = (k, v) => P.guardar(k, v).then(ok => { if (!ok) D.falla?.(); });
+export const guardarAjustes = c => { Object.assign(D.ajustes, c); return escribir('ajustes', D.ajustes); };
+export const habito = id => D.habitos.find(h => h.id === id);
+export const elegidos = () => HABITOS.map(habito).filter(h => h?.activo);
+export function guardarHabito(id, c) { // sacar uno no borra lo que tenía marcado: si vuelve, vuelve con su racha
+  let h = habito(id); if (!h) D.habitos.push(h = { id, dias: [1, 1, 1, 1, 1, 1, 1], activo: false }); Object.assign(h, c); return escribir('habitos', D.habitos);
+}
+export function marcar(id, dia, v) { // v: 1 hecho, 0 salteado, null nada
+  const m = { ...D.marcas.get(dia) }; if (v === null) delete m[id]; else m[id] = v; if (Object.keys(m).length) D.marcas.set(dia, m); else D.marcas.delete(dia);
+  const mes = dia.slice(0, 7); return escribir('dias:' + mes, Object.fromEntries([...D.marcas].filter(([d]) => d.startsWith(mes))));
+}
