@@ -13,7 +13,7 @@ h1, h3 { font-weight: 400; margin: 0; }
 .marca svg { width: 30px; height: 30px; stroke-width: 1.7; } .aro { stroke: var(--suave); } .si, .no { stroke-width: 2.6; opacity: 0; }
 .hecho .aro { stroke: var(--azul); fill: color-mix(in srgb, var(--azul) 18%, transparent); } .hecho .si { opacity: 1; stroke: var(--azul); } .salteado .no { opacity: 1; stroke: var(--suave); } .salteado .marca span { color: var(--suave); }
 #mios .cuantos { flex: none; width: auto; min-width: 58px; padding: 0 14px 0 6px; display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: var(--suave); } .cuantos em { font: 1.2rem Cifras, var(--letra); color: var(--tinta); } .cuantos::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); opacity: .6; }
-#proNube { font-size: 1.2rem; line-height: 1.25; } #pro.pagado #proNube { margin-top: auto; } #pro.pagado #proEscena { margin-top: 0; } .nube.titulo i { font-style: normal; } .nube.titulo i + i { color: #8b838d; }
+#bienvenida .lema { text-wrap: balance; padding-bottom: 12px; } #proNube { font-size: 1.2rem; line-height: 1.25; } #proNube.nube span { max-width: 12.4rem; } #pro.pagado #proNube { margin-top: auto; } #pro.pagado #proEscena { margin-top: 0; } .nube.titulo i { font-style: normal; } .nube.titulo i + i { color: #8b838d; }
 #tope { margin: -8px 0 10px; } .fila.cerrada { color: var(--suave); }
 #elegir { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 20px; } #elegir h1, #ajustes h1 { font-size: 1.6rem; margin: 6px 0 8px; min-height: 44px; display: flex; align-items: center; }
 #todos { margin: 0; } #todos li + li { border-top: 1px solid var(--raya); } #todos .fila { min-height: 54px; font-size: 1.14rem; } #todos .fila input[type=text] { flex: 1; max-width: none; text-align: left; color: var(--tinta); border-bottom: 1.5px solid var(--raya); border-radius: 0; padding: 0; }
@@ -28,4 +28,4 @@ h1, h3 { font-weight: 400; margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .hecho .si { stroke-dasharray: 1; } }
 @media (max-height: 780px) { #hoy #piensa { min-height: 88px; } } @media (max-height: 600px) { #hoy .escenario { min-height: 112px; } #mios { max-height: 40%; } }
 @media (max-height: 460px) { #hoy #piensa, #hoy .escenario { display: none; } #mios { max-height: none; } }
-@media (max-width: 360px) { #globo.nube span, #proNube.nube span { max-width: 14.6rem; } }
+@media (max-width: 360px) { #globo.nube span { max-width: 14.6rem; } #proNube.nube { margin-left: 40px; } #proNube.nube span { padding: 12px 16px; } #proTexto { font-size: 1rem; } .lleva { font-size: 1rem; } #proTexto .boton { font-size: 1.2rem; } }
