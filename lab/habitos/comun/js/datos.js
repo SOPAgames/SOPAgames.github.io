@@ -1,8 +1,9 @@
 // Lo que queda guardado: ajustes, los hábitos elegidos y las marcas, partidas por mes.
 import * as P from './puente.js';
 export const HABITOS = ['leer', 'agua', 'caminar', 'ejercicio', 'meditar', 'madrugar', 'cama', 'estudiar', 'diario', 'estirar', 'hilo', 'agradecer', 'libre']; // los 12 y el libre; el nombre de cada uno está en la planilla, con "habito_" adelante
-// PROVISORIO, propuesta de Claude: qué va gratis. Cambiarlo es cambiar este renglón. FRASES_PAGAS son números de textos/personaje.csv
-export const HABITOS_GRATIS = 3, FRASES_PAGAS = ['4', '11', '13'];
+// Qué va gratis, aprobado por Roque el 29 de diciembre: tres hábitos con la app entera y la semana de "Cómo nos fue". El mes y el año, en la completa.
+// FRASES_PAGAS son números de textos/personaje.csv: vacío hasta que haya muchas más que las 16 de base
+export const HABITOS_GRATIS = 3, FRASES_PAGAS = [];
 const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false, pago: null, ofrecido: false }; // pago: qué plan tiene; ofrecido: si ya vio la pantalla de pago; empezo: el primer día; visto: el último día que se abrió
 export const D = { ajustes: null, habitos: [], marcas: new Map(), falla: null };
 export async function cargar() {

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="only light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="arte/icono-192.png">
+<link rel="apple-touch-icon" href="arte/icono-180.png">
+<title>Nahabit</title>
+<script>try { const a = JSON.parse(localStorage.getItem('nah:ajustes')).aspecto; if (a === 'noche' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-noche', ''); } catch { /* todavía no hay nada guardado */ }</script><!-- lo mismo que aspecto.js, antes del primer dibujo: si no, de noche abría con un fogonazo -->
+<link rel="preload" href="letras/patrick-hand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/cifras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/letra.css">
+<link rel="stylesheet" href="css/estructura.css">
+<link rel="stylesheet" href="css/piel.css">
+<link rel="stylesheet" href="css/habitos.css">
+</head>
+<body>
+<button id="prueba" type="button" hidden></button>
+<main id="bienvenida" class="vista" hidden></main>
+<main id="hoy" class="vista">
+  <div id="piensa"><p id="globo" class="" role="status"></p><button id="mandar" class="avion" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4 3.5 10.6l6.4 2.6M20.5 4l-6 16-4.6-6.8M20.5 4 9.9 13.2"/></svg><span></span></button></div>
+  <div id="escenario" class="escenario"><canvas id="personaje" aria-hidden="true"></canvas></div>
+  <h1 id="fecha"></h1>
+  <div id="mios"><ul></ul><p id="pista" class="suave"></p></div>
+</main>
+<main id="elegir" class="vista" hidden>
+  <h1></h1>
+  <p id="tope" class="suave"></p>
+  <ul id="todos" class="grupo"></ul>
+</main>
+<div id="pie" hidden><button id="empezar" class="boton" type="button"></button></div>
+<main id="fue" class="vista" hidden>
+  <div class="cabeza"><h1></h1><button id="fueMandar" class="avion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4 3.5 10.6l6.4 2.6M20.5 4l-6 16-4.6-6.8M20.5 4 9.900 13.2"/></svg><span></span></button></div>
+  <div id="fueVistas" class="tramos"></div>
+  <div id="fueCual" class="periodo"></div>
+  <p id="fueNube" class="" role="status"></p>
+  <div id="fueEscena" class="escenario"></div>
+  <div id="fueDibujo"></div>
+  <p id="duelo"></p><p id="empates" class="suave"></p>
+  <div id="firmes" class="rachas"></div>
+</main>
+<main id="ajustes" class="vista" hidden></main>
+<nav>
+  <button id="irHoy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.4 3.6C7.2 3.4 3.4 7.2 3.5 12.2c.1 4.9 3.8 8.5 8.7 8.4 4.9-.1 8.5-3.9 8.4-8.800C20.5 7.1 16.8 3.6 11.4 3.900M8 12.500l3 3.2 5.4-7"/></svg><span></span></button>
+  <button id="irElegir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.200h11M9.5 12.200h10.500M9.5 18h11M4 6.200h.6M4 12.200h.6M4 18h.6"/></svg><span></span></button>
+  <button id="irFue" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.800 5.200 18M10 5.500l-.2 12.700M14.300 5.900l-.1 12.200M18.700 5.500l-.3 12.600M2.800 15.500 21.300 8.300"/></svg><span></span></button>
+  <button id="irAjustes" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17.5 7.500H20M4 16.500h2.500M11 16.500h9"/><circle cx="15.3" cy="7.5" r="2.3"/><circle cx="8.8" cy="16.5" r="2.3"/></svg><span></span></button>
+</nav>
+<dialog id="pro"><button id="proCerrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p id="proNube" class=""></p><div id="proEscena" class="escenario"></div><div id="proTexto"></div></dialog>
+<dialog id="hoja" aria-labelledby="titulo"><div class="tapa"><h2 id="titulo"></h2><button id="cerrar" class="enlace" type="button"></button></div><div id="adentro"></div></dialog>
+<div id="nota" role="status" hidden><span></span><button type="button" class="enlace"></button></div>
+<script src="arte/lapiz.js"></script>
+<script src="arte/personaje.js"></script>
+<script src="arte/acciones.js"></script>
+<script src="arte/objetos.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

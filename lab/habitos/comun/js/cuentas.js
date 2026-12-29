@@ -22,3 +22,21 @@ export function momentoDe(marcas, h, dia) { // qué tiene de especial haberlo ma
 export function delMes(mes, empieza) { // las casillas del calendario: null son los huecos de antes del 1
   const uno = mes + '-01', huecos = (semana(uno) - empieza + 7) % 7, l = Array(huecos).fill(null); for (let d = uno; d.startsWith(mes); d = mas(d, 1)) l.push(d); return l;
 }
+
+// ---------- "Cómo nos fue" ----------
+export function periodo(vista, dia, empieza) { // todos los días de la semana, el mes o el año en que cae ese día
+  if (vista === 'semana') { const a = mas(dia, -((semana(dia) - empieza + 7) % 7)); return Array.from({ length: 7 }, (_, i) => mas(a, i)); }
+  const pre = dia.slice(0, vista === 'mes' ? 7 : 4), l = []; for (let d = pre + (vista === 'mes' ? '-01' : '-01-01'); d.startsWith(pre); d = mas(d, 1)) l.push(d); return l;
+}
+export const vecino = (dias, n) => n < 0 ? mas(dias[0], -1) : mas(dias.at(-1), 1); // un día del período de al lado
+export const primerDia = (marcas, empezo) => [...marcas.keys()].reduce((a, d) => d < a ? d : a, empezo); // lo más viejo que hay para ver
+export function resumen(marcas, habitos, dias, empezo, hoy) { // habitos: los elegidos hoy. Cuenta todo lo marcado, también de uno que después se sacó
+  const suma = {}, porDia = dias.map(dia => { let n = 0, salteado = 0; if (dia <= hoy) for (const [id, v] of Object.entries(marcas.get(dia) || {})) if (v === 1) { n++; suma[id] = (suma[id] || 0) + 1; } else if (v === 0) salteado++; return { dia, n, salteado }; });
+  const total = porDia.reduce((n, d) => n + d.n, 0), salteados = porDia.reduce((n, d) => n + d.salteado, 0), orden = Object.keys(suma).sort((a, b) => suma[b] - suma[a] || racha(marcas, b, hoy) - racha(marcas, a, hoy)), desde = primerDia(marcas, empezo);
+  let tocaban = 0; for (const d of dias) if (d >= desde && d <= hoy) for (const h of habitos) if (toca(h, d) && marca(marcas, h.id, d) !== 0) tocaban++; // lo salteado no cuenta como que faltó
+  return { total, salteados, porDia, firme: orden.length ? { id: orden[0], n: suma[orden[0]] } : null, cerrado: dias.at(-1) <= hoy, intenso: total > 0 && total * 2 >= tocaban };
+}
+export function porMes(porDia) { const l = Array.from({ length: 12 }, () => ({ n: 0 })); for (const d of porDia) l[+d.dia.slice(5, 7) - 1].n += d.n; return l; }
+export function evita(habitos, firme, dia) { // el que él "mejor evita": evita todos por igual, así que va rotando entre los tuyos, uno por período, y no es el más firme si hay otro
+  const l = habitos.filter(h => h.id !== firme), k = l.length ? l : habitos; return k[Math.floor(entre('2026-01-05', dia) / 7 + 5200) % k.length] || null;
+}
