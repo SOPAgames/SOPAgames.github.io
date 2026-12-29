@@ -27,3 +27,4 @@ h1, h3 { font-weight: 400; margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .hecho .si { stroke-dasharray: 1; } }
 @media (max-height: 780px) { #hoy #piensa { min-height: 88px; } } @media (max-height: 600px) { #hoy .escenario { min-height: 112px; } #mios { max-height: 40%; } }
 @media (max-height: 460px) { #hoy #piensa, #hoy .escenario { display: none; } #mios { max-height: none; } }
+@media (max-width: 360px) { #globo.nube span, #globoInicio.nube span { max-width: 14.6rem; } }
