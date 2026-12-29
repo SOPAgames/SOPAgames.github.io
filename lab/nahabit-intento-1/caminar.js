@@ -36,11 +36,11 @@ function poste(h, x, y) { // el cartel de la esquina: dos chapas cruzadas, con r
 const DOBLA = [[ESQUINA - 46, CORDON], [ESQUINA - 12, CORDON - 4], [ESQUINA + 8, CORDON - 20], [ESQUINA + 20, FONDO - 4]];
 function vereda(h, x0) { // una línea atrás y el cordón adelante, que en la esquina dobla; después, la senda para cruzar
   const X = p => [p[0] - x0, p[1]], raya = (p, o) => h.trazo(p.map(X), { wob: .5, tin: 6, tout: 8, ...o }), recta = (y, a, b, f) => { const p = []; for (let x = a; x <= b; x += 12) p.push([x, y + 1.3 * sin(x * .021 + f)]); return p; };
-  raya(recta(FONDO, -720, ESQUINA + 20, 0), { w: 3, p: 1.6, seed: 740, cortes: .26 });
-  for (const d of [0, 9]) raya(recta(CORDON + d, -720, ESQUINA - 46, 1).concat(curve(DOBLA.map(p => [p[0] + d * .7, p[1] + d * (p[1] < CORDON - 8 ? .2 : 1)]), false, 3)), { w: d ? 2.4 : 3.2, p: d ? 1.2 : 1.9, seed: 742 + d, cortes: .1 });
+  raya(recta(FONDO, -800, ESQUINA + 20, 0), { w: 3, p: 1.6, seed: 740, cortes: .26 });
+  for (const d of [0, 9]) raya(recta(CORDON + d, -800, ESQUINA - 46, 1).concat(curve(DOBLA.map(p => [p[0] + d * .7, p[1] + d * (p[1] < CORDON - 8 ? .2 : 1)]), false, 3)), { w: d ? 2.4 : 3.2, p: d ? 1.2 : 1.9, seed: 742 + d, cortes: .1 });
   for (let i = 0; i < 4; i++) { const x = ESQUINA + 44 + i * 40, z = [[x + 12, FONDO + 6], [x + 32, FONDO + 6], [x + 14, CALLE - 4], [x - 10, CALLE - 4]].map(X); h.relleno(z, { white: .9 }); h.relleno(z, { agua: C.gris, f: () => .16 }); h.trazo(cerrar(z), { w: 2.2, p: 1.1, seed: 750 + i, wob: .6, tin: 1, tout: 2 }); }
 }
-export const QUIETO = [-430, 1010]; // de dónde a dónde hay cosas
+export const QUIETO = [-790, 1010]; // de dónde a dónde hay cosas
 export function fijo(h, x0) {
   vereda(h, x0); const pon = (c, x, y, e, sd) => COSAS[c](h, x - x0, y, e, sd);
   pon('pino', -262, FONDO, 1.25, 31); pon('arbol', 236, FONDO, 1.45, 44); pon('farol', 372, FONDO, 1.42, 61); pon('pasto', 176, FONDO, 1, 5); pon('pasto', 300, FONDO + 1, 1.1, 7); pon('flor', 412, FONDO + 2, 1, 9); pon('piedra', -190, FONDO, 1.1, 12);
