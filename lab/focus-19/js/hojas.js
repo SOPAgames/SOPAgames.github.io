@@ -1,6 +1,6 @@
 // Las hojas que suben desde abajo: tiempo, etiquetas, sonido y corregir una sesión.
 import { D, COLORES, LIBRES, pago, pomoDe, sonidoDe, etiqueta, guardarAjustes, guardarEtiqueta, guardarSesion, borrarSesion, reloj, relojNuevo, nombreDe, guardarReloj, borrarReloj } from './datos.js';
-import { $, el, t, duracion, nota } from './util.js';
+import { $, el, escribir, t, duracion, nota } from './util.js';
 import * as P from './puente.js';
 import * as S from './sonidos.js';
 import * as Pro from './pro.js';
@@ -8,7 +8,7 @@ import * as Pro from './pro.js';
 const hoja = $('hoja'); let alCerrar = null;
 export const probando = { si: false }; // con la hoja de sonido abierta manda ella, no el reloj
 export function abrir(titulo, contenido, cierra, salida = 'listo', atras) { // atras: la hoja de la que se vino
-  $('titulo').textContent = titulo; $('cerrar').textContent = t(salida); $('adentro').replaceChildren(...contenido.filter(Boolean));
+  escribir($('titulo'), titulo); $('cerrar').textContent = t(salida); $('adentro').replaceChildren(...contenido.filter(Boolean));
   alCerrar = cierra; $('cerrar').onclick = atras || cerrar; if (!hoja.open) hoja.showModal(); hoja.scrollTop = 0;
 }
 export const cerrar = () => { if (hoja.open) hoja.close(); };

@@ -2,7 +2,7 @@
 import { D, COLORES, etiqueta, diaDe, pago } from './datos.js';
 import * as Pro from './pro.js';
 import * as C from './cuentas.js';
-import { $, el, ancho, t, codigo, nota, varios, semanaEmpieza, duracion, fecha, partes } from './util.js';
+import { $, el, escribir, ancho, t, codigo, nota, varios, semanaEmpieza, duracion, fecha, partes } from './util.js';
 import * as P from './puente.js';
 import * as H from './hojas.js';
 import * as A from './acompanante.js';
@@ -37,7 +37,7 @@ const capas = r => r.capas.map(l => l.map(([e, n]) => [COLORES[etiqueta(e)?.colo
 const lapiz = (r, tope) => { const c = barras($('barras').clientWidth || 335, 150, capas(r), tope); c.setAttribute('aria-hidden', 'true'); return c; };
 const refrescar = s => { cambiado(); if (s) dia = diaDe(s); ver(); }; // va al día de lo que se acaba de cargar o corregir
 export function montar(f) {
-  cambiado = f; let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho && !$('registro').hidden) { ancho = innerWidth; ver(); } }); for (const [id, k] of [['agregar', 'agregar'], ['exportar', 'exportar']]) $(id).textContent = t(k);
+  cambiado = f; let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho && !$('registro').hidden) { ancho = innerWidth; ver(); } }); for (const [id, k] of [['agregar', 'agregar'], ['exportar', 'exportar']]) escribir($(id), t(k));
   $('antes').onclick = () => { const d = C.vecino(vista, dia, -1, semanaEmpieza), f = () => { dia = d; ver(); }; if (d < desde()) completa(f); else f(); }; $('despues').onclick = () => { dia = C.vecino(vista, dia, 1, semanaEmpieza); if (dia > hoy()) dia = hoy(); ver(); };
   $('agregar').onclick = () => H.sesion(null, refrescar, dia);
   $('compartirPeriodo').onclick = async () => { // un link, como las frases: el tiempo va en el mensaje y, en la dirección, solo los minutos. Nunca qué estuvo haciendo

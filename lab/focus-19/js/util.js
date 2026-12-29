@@ -1,5 +1,5 @@
-import { $, el, renglones, ancho } from './dom.js';
-export { $, el, renglones, ancho };
+import { $, el, escribir, ancho } from './dom.js';
+export { $, el, escribir, ancho };
 import { IDIOMAS, cual, leerCSV, enIdioma, estanTodos } from './idiomas.js';
 import { idioma, largo, forzado, leer } from './puente.js';
 const filas = leerCSV(await (await fetch('textos/interfaz.csv')).text()), elegido = (await leer('ajustes'))?.idioma;
@@ -20,6 +20,6 @@ addEventListener('keydown', e => { if (e.key === 'Tab' || e.key.startsWith('Arro
 addEventListener('pointerdown', () => { delete document.documentElement.dataset.teclado; }, true);
 let espera;
 export function nota(texto, boton, f) { // un aviso corto abajo, con o sin botón
-  const n = $('nota'); n.firstElementChild.textContent = texto; const b = n.lastElementChild; b.textContent = boton || ''; b.onclick = () => { n.hidden = true; f(); };
+  const n = $('nota'); escribir(n.firstElementChild, texto); const b = n.lastElementChild; b.textContent = boton || ''; b.onclick = () => { n.hidden = true; f(); };
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(n); n.hidden = false; clearTimeout(espera); espera = setTimeout(() => { n.hidden = true; }, boton ? 7000 : 3500);
 }

@@ -124,8 +124,8 @@ llevaRelojes,Pop up: qué te llevás,Hasta 38 letras,As many timers as you like,
 llevaSuenos,Pop up: qué te llevás. No prometer una cantidad,Hasta 38 letras,"Every dream, including new ones","Todos los sueños, y los que vengan",すべての夢と今後の新作も,모든 꿈과 앞으로 추가될 꿈까지,"Alle Träume, auch alle künftigen",所有夢境，包含未來新增,所有梦境，含未来新增
 llevaSonidos,Pop up: qué te llevás,Hasta 38 letras,Every ambient sound,Todos los sonidos ambientales,すべての環境音,모든 배경음,Alle Umgebungsgeräusche,所有環境音效,所有环境音效
 llevaHistorial,Pop up: qué te llevás,Hasta 38 letras,Tags and your full history,Etiquetas y tu historial completo,タグと全期間の履歴,태그와 전체 기록,Labels und dein voller Verlauf,標籤與完整歷史紀錄,标签与完整历史记录
-plan_anual,Pop up: nombre del plan,Hasta 12 letras,Yearly,Anual,年額,연간,Jährlich,年繳,包年
-plan_mensual,Pop up: nombre del plan,Hasta 12 letras,Monthly,Mensual,月額,월간,Monatlich,月繳,包月
+plan_anual,Pop up: nombre del plan,Hasta 12 letras,Yearly,Anual,年間プラン,연간,Jährlich,年繳,包年
+plan_mensual,Pop up: nombre del plan,Hasta 12 letras,Monthly,Mensual,月間プラン,월간,Monatlich,月繳,包月
 plan_unico,Pop up: nombre del plan,Hasta 12 letras,Forever,Pago único,買い切り,평생 소장,Einmalig,永久買斷,永久买断
 cuesta_anual,Pop up: precio,Hasta 26 letras. {p} es el precio,{p} a year,{p} por año,年額 {p},연 {p},{p} pro Jahr,每年 {p},每年 {p}
 cuesta_mensual,Pop up: precio,Hasta 26 letras. {p} es el precio,{p} a month,{p} por mes,月額 {p},월 {p},{p} pro Monat,每月 {p},每月 {p}
