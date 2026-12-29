@@ -101,7 +101,7 @@ function taxi(h, x, t, y, cabeceo) {
   forma(ovalo(...m(-228, 52), 6, 9, 14), C.arena, .5, { seed: 830, w: 2.8 }); T([m(-240, 24), m(-196, 22)], { w: 5.4, p: 2.2, seed: 831 }); T([m(148, 22), m(190, 24)], { w: 5.4, p: 2.2, seed: 832 });
   for (const [i, a] of R.entries()) { const o = [x + a, y - 27], g = -x / 27; forma(ovalo(o[0], o[1], 27, 27, 24), C.gris, 2.6, { seed: 834 + i, w: 5, p: 2.4 }); forma(ovalo(o[0], o[1], 14, 14, 18), C.arena, .3, { seed: 836 + i, w: 3 }); for (let j = 0; j < 5; j++) { const z = g + j * TAU / 5; h.relleno(ovalo(o[0] + 8.4 * cos(z), o[1] + 8.4 * sin(z), 2.3, 2.3, 8), { add: 3 }); } }
 }
-function humo(h, x, y, f) { if (f <= 0 || f >= 1) return; for (let i = 0; i < 3; i++) { const r = (5 + 9 * f) * (1 - i * .2), o = ovalo(x + 14 + i * 17 * f + 34 * f, y - 26 - i * 9 * f - 12 * f, r, r * .85, 12); h.relleno(o, { white: .8 * (1 - f) }); h.relleno(o, { agua: C.gris, f: () => .5 * (1 - f) }); h.trazo(cerrar(o), { w: 2.4, p: 1.4 * (1 - f), seed: 850 + i, wob: .4, tin: 1, tout: 2 }); } }
+function humo(h, x, y, f) { if (f <= 0 || f >= 1) return; for (let i = 0; i < 3; i++) { const r = (5 + 9 * f) * (1 - i * .2), o = ovalo(x + 14 + i * 17 * f + 34 * f, y - 26 - i * 9 * f - 12 * f, r, r * .85, 12); h.relleno(o, { tapa: 1, white: 1 }); h.relleno(o, { agua: C.gris, f: () => .5 * (1 - f) }); h.trazo(cerrar(o), { w: 2.4, p: 1.4 * (1 - f), seed: 850 + i, wob: .4, tin: 1, tout: 2 }); } }
 
 // ---------- la escena, de atrás para adelante ----------
 export function dibujar(ho, t, x0, visto = true) { // x0: qué x del mundo cae en el borde izquierdo de la hoja; visto: si el sillón está en cuadro
