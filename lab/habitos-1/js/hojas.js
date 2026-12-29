@@ -23,3 +23,4 @@ export function detalle(h, nombre, hoy, cambio, saltear, mes = hoy.slice(0, 7)) 
 }
 export const letra = d => fecha(C.mas('2026-01-04', d), { weekday: 'narrow' }); // el 4 de enero de 2026 fue domingo
 export const largoDe = d => fecha(C.mas('2026-01-04', d), { weekday: 'long' });
+export const cortoDe = d => fecha(C.mas('2026-01-04', d), { weekday: 'short' });

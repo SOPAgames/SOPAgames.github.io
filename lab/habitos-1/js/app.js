@@ -59,12 +59,15 @@ function verElegir() {
   const p = primera(); $('recibe').hidden = !p; $('pie').hidden = !p || pantalla !== 'elegir'; $('elegir').querySelector('h1').textContent = t(p ? 'elegi' : 'habitos'); $('empezar').disabled = !elegidos().length;
   $('todos').replaceChildren(...HABITOS.map(filaElegir));
 }
+let conDias = null;
 function filaElegir(id) {
   const h = habito(id), si = !!h?.activo, libre = id === 'libre', li = el('li'), poner = (c, foco) => { guardarHabito(id, c); const n = filaElegir(id); li.replaceWith(n); n.querySelector(foco)?.focus({ preventScroll: true }); $('empezar').disabled = !elegidos().length; }; // cambia solo su renglón
   const llave = el('input', { type: 'checkbox', className: 'llave', checked: si, onchange: () => poner({ activo: llave.checked }, libre && llave.checked ? 'input[type=text]' : '.llave') });
   const escribe = libre && si ? el('input', { type: 'text', value: h.nombre || '', placeholder: t('habito_libre'), maxLength: 22, enterKeyHint: 'done', autocomplete: 'off', 'aria-label': t('habito_libre'), oninput: () => guardarHabito(id, { nombre: escribe.value.trim() }), onkeydown: k => { if (k.key === 'Enter') escribe.blur(); } }) : null;
   li.append(escribe ? el('div', { className: 'fila' }, escribe, llave) : el('label', { className: 'fila' }, el('span', { textContent: libre && h?.nombre || t('habito_' + id) }), llave));
-  if (si) li.append(el('div', { className: 'semana' }, ...Array.from({ length: 7 }, (_, i) => { const d = (semanaEmpieza + i) % 7; return el('button', { type: 'button', textContent: H.letra(d), 'aria-label': H.largoDe(d), 'aria-pressed': !!h.dias[d], onclick: () => { const x = [...h.dias]; x[d] = x[d] ? 0 : 1; if (x.some(Boolean)) poner({ dias: x }, `.semana button:nth-child(${i + 1})`); } }); }))); // al menos un día queda
+  const dias = Array.from({ length: 7 }, (_, i) => (semanaEmpieza + i) % 7), abierto = id === conDias;
+  if (si) li.append(el('button', { type: 'button', className: 'cuando' + (abierto ? ' abierto' : ''), 'aria-expanded': abierto, textContent: h.dias.every(Boolean) ? t('todosLosDias') : dias.filter(d => h.dias[d]).map(H.cortoDe).join(', '), onclick: () => { const otro = conDias; conDias = abierto ? null : id; if (otro && otro !== id) { const i = HABITOS.indexOf(otro); $('todos').children[i].replaceWith(filaElegir(otro)); } poner({}, '.cuando'); } })); // se abre de a uno, para que la lista quede corta
+  if (si && abierto) li.append(el('div', { className: 'semana' }, ...dias.map((d, i) => el('button', { type: 'button', textContent: H.letra(d), 'aria-label': H.largoDe(d), 'aria-pressed': !!h.dias[d], onclick: () => { const x = [...h.dias]; x[d] = x[d] ? 0 : 1; if (x.some(Boolean)) poner({ dias: x }, `.semana button:nth-child(${i + 1})`); } })))); // al menos un día queda
   return li;
 }
 function empezar() { guardarAjustes({ empezo: hoy, visto: hoy }); ir('hoy'); Dev.montar(f => { ir('hoy'); decir(f); }); }
