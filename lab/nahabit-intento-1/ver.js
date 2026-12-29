@@ -1,6 +1,6 @@
 // Pasa la escena en pantalla: el fondo se pinta una vez, en pedazos, y en cada cuadro se dibuja solo lo que se mueve. Con la pantalla escondida se frena.
 /* global Lapiz, Acciones */
-import * as E from './caminar.js?v=79e12e4c';
+import * as E from './caminar.js?v=be2ec1c7';
 import * as Asp from './app/js/aspecto.js';
 import { D } from './app/js/datos.js';
 import { granoDe } from './app/js/acompanante.js';
@@ -22,7 +22,7 @@ async function preparar() {
   viva = nueva(ancho, E.ALTO, Asp.esNoche() ? .25 : 1); tela = lienzo(viva.W, viva.H); fondo = []; nubes = [];
   { const o = nueva(PEDAZO, E.ALTO, 1); for (let x = E.QUIETO[0]; x < E.QUIETO[1]; x += PEDAZO) { if (x + PEDAZO < x0 || x > x1) continue; await espera(); if (yo !== turno) return; o.variant = 0; Acciones.version(o); E.fijo(o, x); o.revelar(); const l = lienzo(o.W, o.H); l.getContext('2d').putImageData(o.img, 0, 0); fondo.push([x, l]); } }
   { const o = nueva(124, 70, 1); for (const n of E.NUBES) { Acciones.version(o); E.nube(o, 62, 35, n); o.revelar(); const l = lienzo(o.W, o.H); l.getContext('2d').putImageData(o.img, 0, 0); nubes.push([n, l]); } }
-  lista = true; antes = performance.now(); if (pide.has('t')) { t = +pide.get('t'); cartel(); pintar(); } else cuadro(yo);
+  lista = true; antes = performance.now(); if (pide.has('seg')) { t = +pide.get('seg'); cartel(); pintar(); } else cuadro(yo);
 }
 function pintar() {
   const c = E.camara(t), z = zoom(c), K = z * dpr, medio = cv.width / 2, y0 = piso * dpr - E.PISO * K, v = Math.floor(t * 3), x0 = c.x - ancho / 2; cx.clearRect(0, 0, cv.width, cv.height);
