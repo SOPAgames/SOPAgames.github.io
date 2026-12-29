@@ -4,7 +4,7 @@ import * as P from './puente.js';
 import { leerCSV, enIdioma } from './idiomas.js';
 import { codigo } from './util.js';
 let base = [], usadas = [];
-export async function cargar() { base = leerCSV(await (await fetch('textos/personaje.csv')).text()).filter(x => x.estado !== 'sacado').map(x => ({ id: x.id, texto: enIdioma(x, codigo), gesto: x.gesto, cuando: x.cuando.split(' ') })); usadas = await P.leer('frases') || []; }
+export async function cargar() { base = leerCSV(await (await fetch('textos/personaje.csv')).text()).filter(x => x.estado !== 'sacado').map(x => ({ id: x.id, texto: enIdioma(x, codigo).replace(/ (?=\d)/g, '\u00a0'), gesto: x.gesto, cuando: x.cuando.split(' ') })); usadas = await P.leer('frases') || []; }
 export const todas = () => base;
 export const link = f => `${codigo}-${f.id}/`; // la frase va por su número: así nadie manda la suya con nuestro nombre
 export function delDia(dia) { const l = base.filter(x => x.cuando.includes('abre')); return l[Math.floor(Date.parse(dia) / 864e5) % l.length]; }
