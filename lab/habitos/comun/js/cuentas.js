@@ -34,7 +34,7 @@ export function resumen(marcas, habitos, dias, empezo, hoy) { // habitos: los el
   const suma = {}, porDia = dias.map(dia => { let n = 0, salteado = 0; if (dia <= hoy) for (const [id, v] of Object.entries(marcas.get(dia) || {})) if (v === 1) { n++; suma[id] = (suma[id] || 0) + 1; } else if (v === 0) salteado++; return { dia, n, salteado }; });
   const total = porDia.reduce((n, d) => n + d.n, 0), salteados = porDia.reduce((n, d) => n + d.salteado, 0), orden = Object.keys(suma).sort((a, b) => suma[b] - suma[a] || racha(marcas, b, hoy) - racha(marcas, a, hoy)), desde = primerDia(marcas, empezo);
   let tocaban = 0; for (const d of dias) if (d >= desde && d <= hoy) for (const h of habitos) if (toca(h, d) && marca(marcas, h.id, d) !== 0) tocaban++; // lo salteado no cuenta como que faltó
-  return { total, salteados, porDia, firme: orden.length ? { id: orden[0], n: suma[orden[0]] } : null, cerrado: dias.at(-1) <= hoy, intenso: total > 0 && total * 2 >= tocaban };
+  return { total, salteados, porDia, firme: orden.length ? { id: orden[0], n: suma[orden[0]] } : null, cerrado: dias.at(-1) <= hoy, intenso: total > 0 && (total * 2 >= tocaban || total >= dias.length * 2) };
 }
 export function porMes(porDia) { const l = Array.from({ length: 12 }, () => ({ n: 0 })); for (const d of porDia) l[+d.dia.slice(5, 7) - 1].n += d.n; return l; }
 export function evita(habitos, firme, dia) { // el que él "mejor evita": evita todos por igual, así que va rotando entre los tuyos, uno por período, y no es el más firme si hay otro

@@ -16,7 +16,7 @@ function cierre(r) { return !r.total ? r.cerrado ? 'nada' : 'iguales' : vista !=
 function mirar() { // todo lo que se ve, ya contado: lo usan la pantalla y la tarjeta
   const dias = C.periodo(vista, dia, semanaEmpieza), r = C.resumen(D.marcas, elegidos(), dias, D.ajustes.empezo || hoy, hoy), k = cierre(r), fin = dias.at(-1) < hoy ? dias.at(-1) : hoy, f = r.firme && (habito(r.firme.id) || { id: r.firme.id }), e = C.evita(elegidos(), r.firme?.id, dias[0]);
   return { ...r, vista, dias, frase: D.ajustes.frases ? t('cierre_' + k) : '', gesto: GESTO[k], titulo: vista === 'semana' ? rango(dias[0], dias[6]) : vista === 'mes' ? fecha(dias[0], { month: 'long', year: 'numeric' }) : dias[0].slice(0, 4),
-    duelo: r.total ? t('duelo', { n: r.total }) : t('dueloCero'), empates: r.total && r.salteados ? t('empates', { n: r.salteados }) : '', firme: f && { nombre: nombre(f), dice: `${r.firme.n} ${t(r.firme.n === 1 ? 'vez' : 'veces')}` },
+    duelo: r.total ? t('duelo', { n: r.total }) : t('dueloCero'), empates: r.total && r.salteados ? t(r.salteados === 1 ? 'empate' : 'empates', { n: r.salteados }) : '', firme: f && { nombre: nombre(f), dice: `${r.firme.n} ${t(r.firme.n === 1 ? 'vez' : 'veces')}` },
     evita: e && { nombre: nombre(e), dice: `${H.EMPIEZA + Math.max(0, C.entre(D.ajustes.empezo || hoy, fin))} ${t('sinHacerlo')}` }, letras: vista === 'anio' ? Array.from({ length: 12 }, (_, i) => fecha(`2026-${String(i + 1).padStart(2, '0')}-01`, { month: 'narrow' })) : Array.from({ length: 7 }, (_, i) => H.letra((semanaEmpieza + i) % 7)) };
 }
 export const casillas = m => [...Array((C.semana(m.dias[0]) - semanaEmpieza + 7) % 7).fill(null), ...m.porDia];
@@ -25,7 +25,7 @@ function dibujo(m) { // el dibujo es una imagen; los números y las letras son t
   const lee = l => el('ul', { className: 'soloLector' }, ...l.map(x => el('li', { textContent: x }))), cuando = d => fecha(d.dia, { weekday: 'long', day: 'numeric', month: 'long' });
   if (m.vista === 'semana') { const h = L.altoSemana(m.porDia); return [caja(h, (...a) => L.semana(...a, m.porDia)), letras, lee(m.porDia.filter(d => d.dia <= hoy).map(d => `${cuando(d)}: ${d.n || (d.salteado ? t('salteado') : 0)}`))]; }
   if (m.vista === 'mes') { const l = casillas(m), h = Math.ceil(l.length / 7) * 36; return [letras, caja(h, (...a) => L.mes(...a, l), ...l.map(d => el('span', { textContent: d ? +d.dia.slice(8) : '', className: !d ? '' : d.dia === hoy ? 'hoy' : d.dia > hoy ? 'falta' : '' }))), lee(m.porDia.filter(d => d.n).map(d => `${cuando(d)}: ${d.n}`))]; }
-  const l = C.porMes(m.porDia), h = 108, altos = L.altoAnio(l, h), c = caja(h, (...a) => L.anio(...a, l), ...l.map((x, i) => { const s = el('span', { textContent: x.n || '' }); s.style.paddingBottom = altos[i] + 'px'; return s; })); c.classList.add('barras');
+  const l = C.porMes(m.porDia), h = 108, altos = L.altoAnio(l, h), c = caja(h, (...a) => L.anio(...a, l), ...l.map((x, i) => { const s = el('span', { textContent: x.n || '' }); s.style.paddingBottom = altos[i] + 'px'; return s; })); c.classList.add('barras'); c.classList.toggle('cientos', l.some(x => x.n > 99));
   return [c, letras, lee(l.map((x, i) => [x.n, i]).filter(x => x[0]).map(([n, i]) => `${fecha(`2026-${String(i + 1).padStart(2, '0')}-01`, { month: 'long' })}: ${n}`))];
 }
 export function ver(h = hoy, comoSeLlama = nombre) {
