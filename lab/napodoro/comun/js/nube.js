@@ -4,13 +4,13 @@
 import * as Asp from './aspecto.js';
 import * as Su from './suenos.js';
 import { granoDe, cuandoTrace } from './acompanante.js';
-import { el } from './dom.js';
+import { el, renglones } from './dom.js';
 const { curve, hash } = Lapiz, { ovalo, cerrar, vivo } = Acciones, BORDE = 17, COLA = 42, GRAN = 26, S = 2;
 let g = null, cuadros = []; const dichos = new WeakMap();
 export function lugar(e) { g = e; dibujar(); sonar(); } // la nube es una sola: va a la pantalla que se esté mirando
 function poner(clave, clase, ...hijos) { if (dichos.get(g) === clave) return false; dichos.set(g, clave); cuadros = []; if (g.className.includes('escena')) Su.parar(); g.className = clase; g.replaceChildren(...hijos); if (clase.includes('nube')) document.fonts.ready.then(dibujar); return true; }
 const fondo = () => el('canvas', { className: 'contorno', 'aria-hidden': 'true' });
-export function decir(texto, suelta, clase = '') { if (!texto) return poner('', ''); poner(`${texto}|${!!suelta}`, suelta ? 'leyenda' : 'nube ' + clase, ...(suelta ? [] : [fondo()]), el('span', { textContent: texto })); }
+export function decir(texto, suelta, clase = '') { if (!texto) return poner('', ''); poner(`${texto}|${!!suelta}`, suelta ? 'leyenda' : 'nube ' + clase, ...(suelta ? [] : [fondo()]), el('span', {}, ...renglones(texto))); }
 export function escena(id) { if (poner('sueño ' + id, 'nube escena', fondo(), el('span', {}, el('canvas', { className: 'suenito', 'aria-hidden': 'true' })))) sonar(); }
 function sonar() { const id = /^sueño (.*)/.exec(dichos.get(g))?.[1], c = g?.querySelector('.suenito'); if (id && c) Su.correr(c, id, granoDe, true); }
 export function hacer(w, h, colores = Asp.hoja(), gran) { // las tres versiones del contorno para un texto de w x h; también las usa la vista previa del link. gran: la que rodea el sueño, con lomos más grandes y sin circulitos
@@ -37,6 +37,7 @@ export function rodear(caja) { // la nube del sueño a pantalla completa: el con
   const m = document.createElement('canvas'), x = m.getContext('2d'); m.width = w; m.height = h; for (let i = 0; i <= 12; i++) { x.globalAlpha = i === 12 ? 1 : .22; const e = 1 - i * .009; x.beginPath(); for (const [a, b] of o.forma) x.lineTo(w / 2 + (a - o.W / 2) * e, h / 2 + (b - GRAN - h / 2) * e); x.fill(); } // el borde se esfuma
   const url = `url(${m.toDataURL()}) 0 0 / 100% 100%`; sueno.style.cssText = `width:${w}px;height:${h}px;left:${4 + GRAN}px;top:${2 + GRAN}px;-webkit-mask:${url};mask:${url}`;
 }
+document.fonts?.addEventListener?.('loadingdone', () => dibujar()); // la letra puede llegar después de medir el globo
 cuandoTrace(turno); addEventListener('resize', () => { dibujar(); if (gran) rodear(gran.c.parentElement); });
 export function globitos(c) { // tres circulitos que bajan del sueño grande hasta él
   const W = 90, H = 62; c.width = W * S; c.height = H * S * 3; [0, 1, 2].forEach(v => { const o = new Lapiz.Hoja(W, H, S, { ...Asp.hoja(), capa: true, grain: granoDe(S), imageData: (a, b) => new ImageData(a, b) }); o.variant = v; o.amp = .8; o.vida = .45; Acciones.version(o);

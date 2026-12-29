@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Revisar textos</title>
+<style>body { margin: 0; padding: 8px; background: #333; color: #eee; font: 12px ui-monospace, monospace; } #g { display: flex; flex-wrap: wrap; gap: 8px; } figure { margin: 0; } figure div { overflow: hidden; } iframe { border: 0; background: #fff; transform-origin: 0 0; } pre { white-space: pre-wrap; margin: 6px 0; }</style>
+</head>
+<body>
+<pre id="r">abriendo…</pre><div id="g"></div>
+<script>
+  // Muchas pantallas de Napodoro a la vez, cada una con datos de ejemplo propios, y la lista de textos que no entran.
+  // /lab/revisar/?app=focus-19&idioma=de,ja&tam=320x568&aspecto=noche&pantallas=abre,pro&escala=.8&fresco
+  const q = new URLSearchParams(location.search), app = (q.get('app') || 'focus-19').replace(/[^a-z0-9-]/g, ''), lista = (k, d) => (q.get(k) || d).split(','), R = document.getElementById('r'), G = document.getElementById('g'), mal = [], espera = s => new Promise(f => setTimeout(f, s * 1000));
+  const PANTALLAS = { abre: ['abre'], arranca: ['arranca:duerme'], pausa: ['pausa:pausa'], corta: ['corta:queja'], suena: ['termina:cama', 3.5], termina: ['termina:cama', 3.5, ['#despertame'], 9], descanso: ['descanso:cafe'], largo: ['sueno:tren'], bienvenida: ['bienvenida', 2], pro: ['pro', 2], pro2: ['pro', 1, ['.planes button:nth-child(2)']], pro3: ['pro', 1, ['.planes button:nth-child(3)']],
+    dia: ['abre', 1, ['#irRegistro', '#vistas button:nth-child(1)']], semana: ['abre', 1, ['#irRegistro', '#vistas button:nth-child(2)']], mes: ['abre', 1, ['#irRegistro', '#vistas button:nth-child(3)']], antes: ['abre', 1, ['#irRegistro', '#vistas button:nth-child(1)', '#antes', '#antes']], opciones: ['abre', 1, ['#irOpciones']],
+    tiempo: ['abre', 1, ['#que']], cuenta: ['abre', 1, ['#que', '#adentro .tramos button:nth-child(2)']], libre: ['abre', 1, ['#que', '#adentro .tramos button:nth-child(3)']], reloj: ['abre', 1, ['.mas']], gratis: ['abre', 1, ['#que']], sonido: ['abre', 1, ['#sonido']], etiquetas: ['abre', 1, ['#que', '#adentro .fila .valor']], editar: ['abre', 1, ['#que', '#adentro .fila .valor', '#adentro > .enlace.suave', '#adentro .opciones button']], sesion: ['abre', 1, ['#irRegistro', '#lista button']], agregar: ['abre', 1, ['#irRegistro', '#agregar']], borrada: ['abre', 1, ['#irRegistro', '#lista button', '#adentro .peligro']] };
+  function falla(d, w) {
+    const r = []; for (const e of d.querySelectorAll('button, span, p, h1, h2, small, li, b, em, time')) { if (e.closest('#prueba') || !e.getClientRects().length || !e.textContent.trim()) continue; const s = w.getComputedStyle(e), c = e.getBoundingClientRect(), n = (e.id || e.className || e.tagName) + ' «' + e.textContent.slice(0, 40) + '»';
+      if (s.visibility === 'hidden') continue; if (s.display !== 'inline' && e.clientWidth && e.scrollWidth > e.clientWidth + 1) r.push(`no entra: ${n} ${e.scrollWidth} en ${e.clientWidth}`); if (c.right > w.innerWidth + 1 || c.left < -1) r.push('se sale: ' + n); }
+    for (const e of d.querySelectorAll('.boton, .tramos button, nav button span, .pastilla, .enlace, .legales .enlace')) if (e.getClientRects().length && e.textContent.trim() && !e.closest('#nota')) { const g = d.createRange(); g.selectNodeContents(e); const ys = new Set([...g.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 12))); const alto = g.getBoundingClientRect().height, l = parseFloat(w.getComputedStyle(e).fontSize); if (alto > l * 2.1 && ys.size > 1) r.push(`dos renglones: «${e.textContent.slice(0, 40)}»`); }
+    const p = d.querySelector('dialog[open]'); if (p && p.scrollHeight > p.clientHeight + 1) r.push(`la hoja se desliza: ${p.scrollHeight} en ${p.clientHeight}`); return r;
+  }
+  async function una(cod, tam, asp, n) {
+    const [w, h] = tam.split('x').map(Number), k = +(q.get('escala') || 1), [salta, pausa = 1, toca = [], despues = .4] = PANTALLAS[n], f = document.createElement('iframe'), c = document.createElement('figure'), m = document.createElement('div'); f.width = w; f.height = h; f.style.transform = `scale(${k})`; m.style.cssText = `width:${w * k}px;height:${h * k}px`; m.append(f); c.append(`${cod} ${n}`, m); G.append(c);
+    await new Promise(z => { f.onload = z; f.src = `marco.html?app=${app}&cod=${cod}&aspecto=${asp}&pago=${/^(pro|gratis)/.test(n) ? '' : 'unico'}&rapido&salta=${salta}${q.has('tel') ? '&tel=' + q.get('tel') : ''}`; }); const W = f.contentWindow, d = f.contentDocument;
+    for (let i = 0; i < 60 && !d.documentElement.hasAttribute('data-lista'); i++) await espera(.25); await d.fonts.ready; await espera(pausa); if (n === 'suena' || n === 'termina') await espera(1);
+    for (const x of toca) { const e = d.querySelector(x); if (!e) { mal.push(`${cod} ${n}: no está ${x}`); continue; } e.click(); await espera(.35); } await espera(despues); await d.fonts.ready;
+    for (const x of falla(d, W)) mal.push(`${cod} ${tam} ${n}: ${x}`); for (const x of W.errores) mal.push(`${cod} ${n}: ERROR ${x}`); W.quieto = true;
+  }
+  (async () => {
+    if (q.has('fresco')) { const l = [...(await (await fetch(`../${app}/sw.js`, { cache: 'reload' })).text()).matchAll(/"([^"]+\.\w+)"/g)].map(x => x[1]); await Promise.all(['', ...l].map(x => fetch(`../${app}/${x}`, { cache: 'reload' }))); await fetch('marco.html', { cache: 'reload' }); }
+    const t = []; for (const cod of lista('idioma', 'de')) for (const tam of lista('tam', '320x568')) for (const asp of lista('aspecto', 'dia')) for (const n of lista('pantallas', Object.keys(PANTALLAS).join())) t.push([cod, tam, asp, n]);
+    const cola = [...t]; await Promise.all(Array.from({ length: +(q.get('juntas') || 6) }, async () => { while (cola.length) { await una(...cola.shift()); R.textContent = `quedan ${cola.length}\n` + mal.join('\n'); } })); R.textContent = `LISTO: ${t.length} pantallas\n` + (mal.join('\n') || 'todo entra'); document.title = 'LISTO';
+  })();
+</script>
+</body>
+</html>
