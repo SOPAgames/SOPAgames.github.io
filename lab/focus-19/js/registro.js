@@ -2,7 +2,7 @@
 import { D, COLORES, etiqueta, diaDe, pago } from './datos.js';
 import * as Pro from './pro.js';
 import * as C from './cuentas.js';
-import { $, el, t, codigo, nota, varios, semanaEmpieza, duracion, fecha, partes } from './util.js';
+import { $, el, ancho, t, codigo, nota, varios, semanaEmpieza, duracion, fecha, partes } from './util.js';
 import * as P from './puente.js';
 import * as H from './hojas.js';
 import * as A from './acompanante.js';
@@ -23,7 +23,7 @@ export function ver(volverAHoy) {
   if (volverAHoy || !dia) dia = hoy(); if (!pago() && (vista === 'mes' || dia < desde())) { if (vista === 'mes') vista = 'semana'; dia = hoy(); } const p = dias(), r = C.sumar(D.historial.values(), p), hay = r.total > 0;
   $('vistas').replaceChildren(...['dia', 'semana', 'mes'].map(k => el('button', { type: 'button', textContent: t(k), 'aria-pressed': k === vista, onclick: () => { const f = () => { vista = k; ver(); }; if (k === 'mes') completa(f); else f(); } })));
   $('cual').textContent = titulo(p); $('despues').disabled = p.at(-1) >= hoy(); $('antes').setAttribute('aria-label', t('anterior')); $('despues').setAttribute('aria-label', t('siguiente'));
-  $('total').hidden = !hay; $('total').textContent = duracion(r.total); $('vacio').hidden = hay;
+  $('total').hidden = !hay; $('total').textContent = duracion(r.total); $('total').style.setProperty('--letras', ancho($('total').textContent).toFixed(1)); $('vacio').hidden = hay;
   if (!hay) { $('vacio').lastElementChild.textContent = F.decir(D.historial.size ? 'periodo vacio' : 'vacio') || ''; A.mostrar('calma', true); A.mudar($('vacio').firstElementChild); }
   const tope = alto(Math.max(...r.porDia.values()));
   $('barras').replaceChildren(...(vista === 'dia' || !hay ? [] : [el('div', { className: 'tope', 'aria-hidden': 'true' }, el('span', { textContent: duracion(tope) })), lapiz(r, tope), ...p.map((d, i) => { // tocar un día lo abre
