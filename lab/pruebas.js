@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'habitos-1', serie: 'habitos', nombre: 'App de hábitos 1', fecha: '29 de diciembre, 0:47', nota: 'La primera: marcás tus hábitos y él va a contramano, desde su sillón. Con las 16 frases, y la cama, el sillón y el café animados.' },
   { id: 'fondos-1', serie: 'fondos', nombre: 'Tres fondos para los sueños', fecha: '27 de diciembre, 1:57', nota: 'La misma bici con objetos sueltos, en una mancha de acuarela y adentro de la nubecita.' },
   { id: 'letras-1', serie: 'letras', nombre: 'Letras para comparar', fecha: '27 de diciembre, 0:00', nota: 'La pantalla del reloj con la letra actual y cuatro más dibujadas, también en alemán, japonés, coreano y chino.' },
   { id: 'focus-18', serie: 'app', nombre: 'Napodoro 18', fecha: '28 de diciembre, 19:45', nota: 'Todas las frases: 61 del día y 80 por momento, con dos para cada sueño. Y corregidos el libro, el pájaro, la hoja y el baile.' },
