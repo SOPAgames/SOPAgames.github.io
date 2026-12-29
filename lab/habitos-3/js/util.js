@@ -8,7 +8,7 @@ const LOCAL = idioma().slice(0, 2).toLowerCase() === codigo.slice(0, 2) ? idioma
 export const semanaEmpieza = (() => { try { const l = new Intl.Locale(LOCAL); return (l.getWeekInfo?.() || l.weekInfo).firstDay % 7; } catch { return codigo === 'es' || codigo === 'de' ? 1 : 0; } })(); // 0 es domingo
 export const t = (k, v) => { const x = T[k].replace(/\{(\w+)\}/g, (_, x) => v[x]); return largo ? x + ' ' + x.slice(0, Math.max(3, x.length * .45)) : x; };
 export const fecha = (d, o) => new Intl.DateTimeFormat(LOCAL, { timeZone: 'UTC', ...o }).format(d instanceof Date ? d : new Date(d + 'T00:00:00Z'));
-export const rango = (a, b) => new Intl.DateTimeFormat(LOCAL, { timeZone: 'UTC', day: 'numeric', month: 'short' }).formatRange(new Date(a + 'T00:00:00Z'), new Date(b + 'T00:00:00Z'));
+export const rango = (a, b) => { const o = { day: 'numeric', month: 'short' }; return a.slice(0, 4) !== b.slice(0, 4) ? `${fecha(a, o)} – ${fecha(b, o)}` : new Intl.DateTimeFormat(LOCAL, { timeZone: 'UTC', ...o }).formatRange(new Date(a + 'T00:00:00Z'), new Date(b + 'T00:00:00Z')); }; // con el cambio de año ponía los dos años, y no entraba
 export const dinero = n => new Intl.NumberFormat(LOCAL, { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(n);
 // El marco de foco es para quien usa teclado. Con el dedo no va: al abrir una hoja, el navegador enfoca su primer botón y lo dejaba enmarcado.
 addEventListener('keydown', e => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) document.documentElement.dataset.teclado = ''; }, true);
