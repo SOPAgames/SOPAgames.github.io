@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'habitos-3', serie: 'habitos', nombre: 'Nahabit 3', fecha: '29 de diciembre, 2:25', nota: 'La pantalla Cómo nos fue: tu semana contra la de él, con una tarjeta para mandar. El mes y el año, en la completa. Para verla llena: Prueba, Llenar cuatro meses de ejemplo.' },
   { id: 'nahabit-intento-1', serie: 'habitos', nombre: 'Él intenta caminar', fecha: '29 de diciembre, 2:25', nota: 'Una sola escena, aparte de la app: sale decidido, llega al banco de la esquina y vuelve en taxi.' },
   { id: 'habitos-2', serie: 'habitos', nombre: 'Nahabit 2', fecha: '29 de diciembre, 1:30', nota: 'Con su nombre: la apertura, elegir los primeros tres hábitos y la pantalla de pago, simulada. Desde Prueba se cambia entre gratis y completa.' },
   { id: 'habitos-1', serie: 'habitos', nombre: 'App de hábitos 1', fecha: '29 de diciembre, 0:47', nota: 'La primera: marcás tus hábitos y él va a contramano, desde su sillón. Con las 16 frases, y la cama, el sillón y el café animados.' },
