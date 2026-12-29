@@ -22,7 +22,7 @@ const alto = ms => { const h = ms / 3600000; return [.25, .5, 1, 2, 3, 4, 6, 8, 
 export function ver(volverAHoy) {
   if (volverAHoy || !dia) dia = hoy(); if (!pago() && (vista === 'mes' || dia < desde())) { if (vista === 'mes') vista = 'semana'; dia = hoy(); } const p = dias(), r = C.sumar(D.historial.values(), p), hay = r.total > 0;
   $('vistas').replaceChildren(...['dia', 'semana', 'mes'].map(k => el('button', { type: 'button', textContent: t(k), 'aria-pressed': k === vista, onclick: () => { const f = () => { vista = k; ver(); }; if (k === 'mes') completa(f); else f(); } })));
-  $('cual').textContent = titulo(p); $('despues').disabled = p.at(-1) >= hoy(); $('antes').setAttribute('aria-label', t('anterior')); $('despues').setAttribute('aria-label', t('siguiente'));
+  $('cual').replaceChildren(...(vista === 'semana' ? titulo(p).split(/(?<=[–～~至])\s*/).map(x => el('bdi', {}, x + ' ')) : [titulo(p)])); $('despues').disabled = p.at(-1) >= hoy(); $('antes').setAttribute('aria-label', t('anterior')); $('despues').setAttribute('aria-label', t('siguiente'));
   $('total').hidden = !hay; $('total').textContent = duracion(r.total); $('total').style.setProperty('--letras', ancho($('total').textContent).toFixed(1)); $('vacio').hidden = hay;
   if (!hay) { $('vacio').lastElementChild.textContent = F.decir(D.historial.size ? 'periodo vacio' : 'vacio') || ''; A.mostrar('calma', true); A.mudar($('vacio').firstElementChild); }
   const tope = alto(Math.max(...r.porDia.values()));
