@@ -61,8 +61,8 @@ function verElegir() {
 }
 let conDias = null;
 function filaElegir(id) {
-  const h = habito(id), si = !!h?.activo, libre = id === 'libre', li = el('li'), poner = (c, foco) => { guardarHabito(id, c); const n = filaElegir(id); li.replaceWith(n); n.querySelector(foco)?.focus({ preventScroll: true }); $('empezar').disabled = !elegidos().length; }; // cambia solo su renglón
-  const llave = el('input', { type: 'checkbox', className: 'llave', checked: si, onchange: () => poner({ activo: llave.checked }, libre && llave.checked ? 'input[type=text]' : '.llave') });
+  const h = habito(id), si = !!h?.activo, libre = id === 'libre', li = el('li'), poner = (c, foco) => { guardarHabito(id, c); const n = filaElegir(id); li.replaceWith(n); n.querySelector(foco)?.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); $('empezar').disabled = !elegidos().length; }; // cambia solo su renglón
+  const llave = el('input', { type: 'checkbox', className: 'llave', checked: si, 'aria-label': t('habito_' + id), onchange: () => poner({ activo: llave.checked }, libre && llave.checked ? 'input[type=text]' : '.llave') });
   const escribe = libre && si ? el('input', { type: 'text', value: h.nombre || '', placeholder: t('habito_libre'), maxLength: 22, enterKeyHint: 'done', autocomplete: 'off', 'aria-label': t('habito_libre'), oninput: () => guardarHabito(id, { nombre: escribe.value.trim() }), onkeydown: k => { if (k.key === 'Enter') escribe.blur(); } }) : null;
   li.append(escribe ? el('div', { className: 'fila' }, escribe, llave) : el('label', { className: 'fila' }, el('span', { textContent: libre && h?.nombre || t('habito_' + id) }), llave));
   const dias = Array.from({ length: 7 }, (_, i) => (semanaEmpieza + i) % 7), abierto = id === conDias;

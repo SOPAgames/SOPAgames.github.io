@@ -51,15 +51,15 @@ function puestas(h, M, T, k, P, t) { // las zapatillas, de frente: la suela blan
 }
 
 // ---------- la cama se tiende sola, con él adentro ----------
-const TAPA = [.7, 1.7], ASOMA = [3, 3.5];
+const CAMA = .94, TAPA = [.7, 1.7], ASOMA = [3, 3.5];
 function tiende(t) { // duerme destapado; la manta le pasa por arriba y queda la cama hecha, con un bulto; después asoma
-  const b = G.encama(t), as = smooth(...ASOMA, t); return { ...b, zz: t < .6 ? b.zz : 0, mo: 0, lidL: t < ASOMA[0] ? 1 : Math.max(.36, guino(t)), lidR: t < ASOMA[0] ? 1 : Math.max(.42, guino(t)), mw: 12, mc: .15, lx: 0, ly: -.3 * as };
+  const b = G.encama(t), as = smooth(...ASOMA, t); return { ...b, zoom: CAMA, zz: t < .6 ? b.zz : 0, mo: 0, lidL: t < ASOMA[0] ? 1 : Math.max(.36, guino(t)), lidR: t < ASOMA[0] ? 1 : Math.max(.42, guino(t)), mw: 12, mc: .15, lx: 0, ly: -.3 * as };
 }
 tiende.activo = t => t < 4.4;
 const BULTO = [[-272, 84], [-260, 186], [-238, 252], [-186, 296], [-110, 322], [-30, 335], [40, 322], [82, 276], [97, 186], [92, 62]], alto = x => { for (let i = 1; i < BULTO.length; i++) if (x <= BULTO[i][0] || i === BULTO.length - 1) { const [a, b] = [BULTO[i - 1], BULTO[i]]; return lerp(a[1], b[1], smooth(a[0] - 8, b[0] + 8, x)); } };
 function manta(h, Q, k, t) { // lo que lo tapa: sube desde los pies hasta el mechón, y después baja hasta dejarle la cara afuera
   const x0 = lerp(lerp(96, -272, smooth(...TAPA, t)), -58, smooth(...ASOMA, t)); if (x0 > 88) return; h = h.plana || h; // sin girar con él
-  const T = (p, o) => h.trazo(p, { ...o, w: o.w * .8 }), as = t - TAPA[1], sopla = 1 + .012 * Math.sin(t * 1.5) + (as > 0 ? .06 * Math.exp(-as * 4) * Math.cos(as * 14) : .05), Y = x => 70 + (alto(x) - 70) * sopla, X = [x0, ...BULTO.map(p => p[0]).filter(x => x > x0 + 12 && x < 90)];
+  const T = (p, o) => h.trazo(p, { ...o, w: o.w * .9 }), as = t - TAPA[1], sopla = 1 + .012 * Math.sin(t * 1.5) + (as > 0 ? .06 * Math.exp(-as * 4) * Math.cos(as * 14) : .05), Y = x => 70 + (alto(x) - 70) * sopla, X = [x0, ...BULTO.map(p => p[0]).filter(x => x > x0 + 12 && x < 90)];
   const cima = X.map(x => Q(x, Y(x))), borde = [[96, 190 * sopla], [98, 90], [94, 34], [40, 28], [-20, 34], [-90, 27], [-170, 34], [-240, 29]].filter(p => p[0] > x0 + 14), izq = [[x0 - 4, 31], [x0 - 9, lerp(31, Y(x0), .5)]], forma = curve(cima.concat(borde.map(p => Q(...p)), izq.map(p => Q(...p)), [cima[0]]), false, 3), cx = Q(0, 0)[0];
   h.relleno(forma, { tapa: 1, white: 1 }); h.relleno(forma, { agua: C.mostaza, f: x => .75 + .35 * smooth(-200, 110, (x - cx) / k) }); h.relleno(forma, { agua: C.ocre, f: x => { const u = ((x - cx) / k + 300) / 46 % 1; return .8 * smooth(.30, .37, u) * (1 - smooth(.58, .66, u)); } });
   const doblez = curve([[x0, Y(x0)], [x0 + 26, Y(x0 + 26) + 2], [x0 + 20, lerp(31, Y(x0), .5)], [x0 + 24, 31], [x0 - 4, 30], [x0 - 9, lerp(31, Y(x0), .5)], [x0, Y(x0)]].map(p => Q(...p)), false, 3); h.relleno(doblez, { tapa: 1, white: 1 }); h.relleno(doblez, { agua: C.cielo, f: () => .3 });
@@ -72,6 +72,6 @@ export const sentado = p => p in POSES && p !== 'tiende'; // comparten el silló
 export function conMuebles(e, p, t) {
   if (sentado(p)) { const Q = (x, y) => [e.cx + x * e.k * Z, e.base - y * e.k * Z]; e.fondo = (h, _, T) => atras(h, Q, T);
     e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, P, t); brazos(h, Q, T); if (p === 'brinda') { const m = Personaje.mano(P, 1), x = m[0] - lerp(44, 22, alza(t)), y = m[1] + 6 * alza(t); taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); } }; } // la taza va con la mano derecha: al brindar la otra la suelta
-  if (p === 'tiende') { const z = e.k * .74, Q = (x, y) => [e.cx + x * z, e.base - y * z]; e.fondo = (h, q, T, k) => lecho(h, q, T, k, 1); e.delante = h => manta(h, Q, z, t); }
+  if (p === 'tiende') { const z = e.k * CAMA; e.cx += 82 * z; const Q = (x, y) => [e.cx + x * z, e.base - y * z]; e.fondo = (h, q, T, k) => lecho(h, q, T, k, 1); e.delante = h => manta(h, Q, z, t); }
   return e;
 }
