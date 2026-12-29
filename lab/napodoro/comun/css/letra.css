@@ -6,5 +6,6 @@
 @font-face { font-family: Cifras; font-display: block; size-adjust: 116%; src: url(../letras/cifras.woff2) format('woff2'); unicode-range: U+30-39; }
 :root { --letra: 'Patrick Hand', Companera, system-ui, -apple-system, sans-serif; }
 html:lang(ja), html:lang(ko), html:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; } /* no cortar una palabra al medio; en japonés y chino los lugares donde sí los pone renglones(), en dom.js */
+.oracion { display: inline-block; padding: 0; max-width: 100%; text-wrap: balance; white-space: pre-wrap; }
 body { font-family: var(--letra); font-synthesis: none; }
 #tiempo, #vuelta, #total, #reparto em, #lista em, #lista time, #irReloj { font-family: Cifras, var(--letra); }
