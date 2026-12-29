@@ -11,7 +11,7 @@ import * as C from './cuentas.js';
 import * as H from './hojas.js';
 import * as Dev from './desarrollo.js';
 
-let pantalla = 'hoy', hoy = '', ahora = null; // hoy: qué día se está mirando; ahora: la frase que está pensando
+let pantalla = 'hoy', hoy = '', ahora = null; const dichos = new Set(); // hoy: qué día se está mirando; ahora: la frase que está pensando
 const nombre = h => h.id === 'libre' ? h.nombre || t('miHabito') : t('habito_' + h.id), primera = () => !D.ajustes.empezo;
 
 // ---------- él ----------
@@ -39,7 +39,7 @@ function fila(h) {
 }
 function tocar(h) {
   const m = C.marca(D.marcas, h.id, hoy); marcar(h.id, hoy, m === 1 ? null : 1); verHoy(); if (m === 1) return; // desmarcar no dice nada
-  const k = C.momentoDe(D.marcas, h, hoy), f = (k && F.elegir(k, h.id, ahora)) || F.elegir('cumple', h.id, ahora); if (f) decir(f);
+  const k = C.momentoDe(D.marcas, h, hoy), f = (k && !dichos.has(hoy + k) && F.elegir(k, h.id, ahora)) || F.elegir('cumple', h.id, ahora); dichos.add(hoy + k); if (f) decir(f); // con varios hábitos que llegan juntos, lo de los siete días se dice una vez
 }
 function saltear(h) {
   const m = C.marca(D.marcas, h.id, hoy); marcar(h.id, hoy, m === 0 ? null : 0); if (!D.ajustes.deslizo) guardarAjustes({ deslizo: true }); verHoy(); if (m === 0) return;
