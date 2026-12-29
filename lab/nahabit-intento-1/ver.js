@@ -1,6 +1,6 @@
 // Pasa la escena en pantalla: el fondo se pinta una vez, en pedazos, y en cada cuadro se dibuja solo lo que se mueve. Con la pantalla escondida se frena.
 /* global Lapiz, Acciones */
-import * as E from './caminar.js';
+import * as E from './caminar.js?v=15155461';
 import * as Asp from './app/js/aspecto.js';
 import { D } from './app/js/datos.js';
 import { granoDe } from './app/js/acompanante.js';
