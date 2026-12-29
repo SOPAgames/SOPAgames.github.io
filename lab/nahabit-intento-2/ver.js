@@ -1,9 +1,9 @@
 // Pasa las escenas en pantalla, la que se elija abajo: el fondo se pinta una vez, en pedazos, y en cada cuadro se dibuja solo lo que se mueve. Con la pantalla escondida se frena.
 /* global Lapiz, Acciones */
-import * as Mu from './mundo.js?v=dbb3efd6';
-import * as caminar from './caminar.js?v=dbb3efd6';
-import * as leer from './leer.js?v=dbb3efd6';
-import * as meditar from './meditar.js?v=dbb3efd6';
+import * as Mu from './mundo.js?v=3a0c7f3c';
+import * as caminar from './caminar.js?v=3a0c7f3c';
+import * as leer from './leer.js?v=3a0c7f3c';
+import * as meditar from './meditar.js?v=3a0c7f3c';
 import * as Asp from './app/js/aspecto.js';
 import { D } from './app/js/datos.js';
 import { granoDe } from './app/js/acompanante.js';

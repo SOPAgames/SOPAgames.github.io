@@ -1,6 +1,6 @@
 // "Los intentos": meditar. Una flor, tres respiraciones y la última le sale demasiado bien: flota. Como al sillón no lo suelta, el sillón va con él. Lo que lo frena es una nube, y arriba ya estaba roncando.
 /* global Lapiz, Personaje, Acciones, Objetos */
-import { k, PISO, FONDO, tramo, pulso, rebote, sentado as pose, deFrente, silla } from './mundo.js?v=dbb3efd6';
+import { k, PISO, FONDO, tramo, pulso, rebote, sentado as pose, deFrente, silla } from './mundo.js?v=3a0c7f3c';
 const { smooth, lerp, clamp } = Lapiz, { COSAS } = Objetos, sin = Math.sin;
 export const CIMA = 440, DURA = 12.6, NUBE = [2, 338], FRASE = 'Llegué a otro nivel. Llevé el sillón.', ARRIBA = 250, LARGO = 420;
 const BUSCA = .5, CORTA = .78, PONE = 1.3, POSE = 1.75, DESPEGA = 4.95, AGARRA = 6.0, TIRA = 6.5, SUBE = 6.95, CHOCA = 9.35, FLOR = 170;

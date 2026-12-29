@@ -1,6 +1,6 @@
 // "Los intentos": él prueba un hábito, una vez, y vuelve al sillón. Este es caminar. Muda. Al volver, la toma se abre: ahí se ve que el sillón estaba a pocos pasos.
 /* global Lapiz, Personaje, Acciones */
-import { k, PISO, CALLE, BANCO, tramo, pulso, rebote, piel, sentado as pose, pestaneo, deFrente as frente, silla, suelta } from './mundo.js?v=dbb3efd6';
+import { k, PISO, CALLE, BANCO, tramo, pulso, rebote, piel, sentado as pose, pestaneo, deFrente as frente, silla, suelta } from './mundo.js?v=3a0c7f3c';
 const { smooth, curve, lerp, clamp } = Lapiz, { C, ovalo, cerrar, vivo, lavado, armar, lapiz, brazo, pierna, cuerpo, mechon, cara, sombra, pisada, gota } = Acciones, sin = Math.sin, cos = Math.cos, TAU = Math.PI * 2;
 const FIN = 15.8, SALTO = .7, APURO = 1.35, HASTA = 4.62, real = t => t * APURO + SALTO < HASTA ? t * APURO + SALTO : t + HASTA - (HASTA - SALTO) / APURO; // los tiempos de abajo son los de la primera versión: hasta que sale a caminar va más rápido, porque la segunda vez pesaba
 export const DURA = FIN - HASTA + (HASTA - SALTO) / APURO, NUBE = [2, 262], FRASE = 'Salí a caminar. Llegué hasta el taxi.', PARADA = 338;
