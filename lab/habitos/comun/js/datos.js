@@ -1,7 +1,9 @@
 // Lo que queda guardado: ajustes, los hábitos elegidos y las marcas, partidas por mes.
 import * as P from './puente.js';
 export const HABITOS = ['leer', 'agua', 'caminar', 'ejercicio', 'meditar', 'madrugar', 'cama', 'estudiar', 'diario', 'estirar', 'hilo', 'agradecer', 'libre']; // los 12 y el libre; el nombre de cada uno está en la planilla, con "habito_" adelante
-const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false }; // empezo: el primer día; visto: el último día que se abrió
+// PROVISORIO, propuesta de Claude: qué va gratis. Cambiarlo es cambiar este renglón. FRASES_PAGAS son números de textos/personaje.csv
+export const HABITOS_GRATIS = 3, FRASES_PAGAS = ['4', '11', '13'];
+const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false, pago: null, ofrecido: false }; // pago: qué plan tiene; ofrecido: si ya vio la pantalla de pago; empezo: el primer día; visto: el último día que se abrió
 export const D = { ajustes: null, habitos: [], marcas: new Map(), falla: null };
 export async function cargar() {
   D.ajustes = { ...AJUSTES, ...await P.leer('ajustes') }; D.habitos = await P.leer('habitos') || []; D.marcas = new Map();
@@ -10,7 +12,9 @@ export async function cargar() {
 const escribir = (k, v) => P.guardar(k, v).then(ok => { if (!ok) D.falla?.(); });
 export const guardarAjustes = c => { Object.assign(D.ajustes, c); return escribir('ajustes', D.ajustes); };
 export const habito = id => D.habitos.find(h => h.id === id);
-export const elegidos = () => HABITOS.map(habito).filter(h => h?.activo);
+export const pago = () => !!D.ajustes.pago;
+export const elegidos = () => HABITOS.map(habito).filter(h => h?.activo).slice(0, pago() ? undefined : HABITOS_GRATIS); // si deja de pagar, los que pasan del tope se esconden y no se borran
+export const lleno = () => !pago() && elegidos().length >= HABITOS_GRATIS;
 export function guardarHabito(id, c) { // sacar uno no borra lo que tenía marcado: si vuelve, vuelve con su racha
   let h = habito(id); if (!h) D.habitos.push(h = { id, dias: [1, 1, 1, 1, 1, 1, 1], activo: false }); Object.assign(h, c); return escribir('habitos', D.habitos);
 }

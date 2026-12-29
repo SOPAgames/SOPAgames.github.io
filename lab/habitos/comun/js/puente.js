@@ -3,14 +3,14 @@
 export const DESARROLLO = true; // EL INTERRUPTOR: en false desaparece el botón Prueba, con todo lo suyo
 const pide = new URLSearchParams(DESARROLLO ? location.search : '');
 // Para probar se puede adelantar el almanaque. Va con datos aparte, que empiezan siendo una copia de los de verdad: ver desarrollo.js
-const DIAS = 'habprueba:corrido', corrido = DESARROLLO ? localStorage.getItem(DIAS) : null; export let enPrueba = corrido !== null;
-let PRE = enPrueba ? 'habprueba:' : 'hab:';
+const DIAS = 'nahprueba:corrido', corrido = DESARROLLO ? localStorage.getItem(DIAS) : null; export let enPrueba = corrido !== null;
+let PRE = enPrueba ? 'nahprueba:' : 'nah:';
 export const ahora = () => Date.now() + (+corrido || 0) * 864e5;
 export function correrDias(n) { // null: volver al día de verdad y borrar lo de la prueba
-  if (n === null) { for (const k of Object.keys(localStorage)) if (k.startsWith('habprueba:')) localStorage.removeItem(k); return; }
+  if (n === null) { for (const k of Object.keys(localStorage)) if (k.startsWith('nahprueba:')) localStorage.removeItem(k); return; }
   localStorage.setItem(DIAS, (+corrido || 0) + n);
 }
-export function entrarEnPrueba() { for (const k of Object.keys(localStorage)) if (k.startsWith('hab:')) localStorage.setItem('habprueba:' + k.slice(4), localStorage.getItem(k)); PRE = 'habprueba:'; enPrueba = true; }
+export function entrarEnPrueba() { for (const k of Object.keys(localStorage)) if (k.startsWith('nah:')) localStorage.setItem('nahprueba:' + k.slice(4), localStorage.getItem(k)); PRE = 'nahprueba:'; enPrueba = true; }
 export const idioma = () => (navigator.languages?.[0] || navigator.language || 'es');
 export const largo = pide.has('largo'); // para probar: textos 45% más largos, como en alemán
 
@@ -34,7 +34,7 @@ export const alCambiarModo = f => modo?.addEventListener('change', f);
 export function programarAviso(/* { hora: '20:00', titulo } o null */) {}
 
 // Mandar
-export const LINK = 'https://sopa.games/lab/habitos/'; // LA ÚNICA dirección de las frases compartidas. Cambia cuando la app tenga nombre
+export const LINK = 'https://sopa.games/lab/habitos/'; // LA ÚNICA dirección de las frases compartidas. Falta decidir si cuelga de Animalada o de SOPA: cambia los links ya mandados
 export async function compartirLink(url, text) { // false si solo se pudo copiar
   if (navigator.share) try { await navigator.share(text ? { text, url } : { url }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
   try { await navigator.clipboard.writeText(text ? `${text} ${url}` : url); return false; } catch { return null; }
