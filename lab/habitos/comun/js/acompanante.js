@@ -30,7 +30,7 @@ const hojaNueva = (w, h, s, capa) => new Lapiz.Hoja(w, h, s, { ...Asp.hoja(), ca
 export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); ojo = new ResizeObserver(medir); ojo.observe(cv.parentElement); }
 export function mudar(lugar) { if (cv.parentElement !== lugar) { ojo.disconnect(); lugar.append(cv); ojo.observe(lugar); tam = 0; } medir(); mover(); } // es uno solo: va a la pantalla que se esté mirando
 export function pintarDeNuevo() { vieja = true; medir(); texturaDelFondo(); } // al arrancar y al pasar de día a noche
-function texturaDelFondo() { // el grano del papel, repetido en toda la app. Va transparente, y el personaje también: así el color de fondo puede cambiar solo
+export function texturaDelFondo() { // el grano del papel, repetido en toda la app. Va transparente, y el personaje también: así el color de fondo puede cambiar solo
   const s = 2, W = Lapiz.G, g = granoDe(s), im = new ImageData(W, W), c = document.createElement('canvas'), claro = Asp.hoja().papel[0]; c.width = c.height = W;
   for (let i = 0; i < W * W; i++) { const d = (g[i] - .5) * 6.5, v = d > 0 ? 255 : 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255 * Math.min(.4, d > 0 ? d / Math.max(14, 255 - claro) : -d / claro); }
   c.getContext('2d').putImageData(im, 0, 0); document.documentElement.style.setProperty('--grano', `url(${c.toDataURL()}) 0 0 / ${W / s}px`);

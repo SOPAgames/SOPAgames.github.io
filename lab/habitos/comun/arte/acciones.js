@@ -484,6 +484,6 @@ function buceo(ho, t) {
   { const h = S(-1.15, 146), z = w * .5, E0 = V(h, -20 + 30 * sin(z), -58 - 12 * cos(z)); brazo(ho, T, q, h, [(h[0] + E0[0]) / 2 - 12, (h[1] + E0[1]) / 2], E0, { seed: 27 }); }
 }
 
-const api = { L, C, W, H, PASO, BICI, MAR, OVEJA, TREN, TRINEO, BUCEO, camino, ola, papeles, cerca, vivo, ovalo, corte, cerrar, lavado, luz, frac, pulse, ACCION: { bosque, bici, mar, cama, oveja, tren, trineo, globo, buceo, lluvia }, version(ho) { VERSION = ho.variant; VIDA = ho.vida === undefined ? 1 : ho.vida; } };
+const api = { armar, lapiz, brazo, pierna, cuerpo, mechon, cara, sombra, pisada, gota, L, C, W, H, PASO, BICI, MAR, OVEJA, TREN, TRINEO, BUCEO, camino, ola, papeles, cerca, vivo, ovalo, corte, cerrar, lavado, luz, frac, pulse, ACCION: { bosque, bici, mar, cama, oveja, tren, trineo, globo, buceo, lluvia }, version(ho) { VERSION = ho.variant; VIDA = ho.vida === undefined ? 1 : ho.vida; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Acciones = api;
 })(this);
