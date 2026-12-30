@@ -30,8 +30,8 @@ const modo = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
 export const oscuro = () => !!modo?.matches; // el modo del teléfono, que puede cambiar solo por horario
 export const alCambiarModo = f => modo?.addEventListener('change', f);
 
-// El aviso de cada día. PENDIENTE (Claude Code): @capacitor/local-notifications. En la web se guarda la hora y no suena
-export function programarAviso(/* { hora: '20:00', titulo } o null */) {}
+// "Recordármelo", uno por hábito. PENDIENTE (Claude Code): @capacitor/local-notifications, con el sonido por defecto del teléfono. Recibe la lista entera y reemplaza la anterior. En la web se guarda la hora y no suena
+export function programarAvisos(/* [{ id: 'leer', hora: '22:00', dias: [1, 1, 1, 1, 1, 1, 1], titulo, texto }], con dias desde el domingo */) {}
 
 // Mandar
 export const LINK = 'https://sopa.games/lab/habitos/'; // LA ÚNICA dirección de las frases compartidas. Falta decidir si cuelga de Animalada o de SOPA: cambia los links ya mandados

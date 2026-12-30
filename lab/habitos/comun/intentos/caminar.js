@@ -12,6 +12,7 @@ const paso = t => tramo(t, 4.62, 0, 4.86, 168, 5.85, 168, 6.45, 72, 7.05, 56, LL
 const DIST = [0]; for (let i = 1; i < 900; i++) DIST.push(DIST[i - 1] + paso(i / 100) / 100); const fin = DIST[899], andado = t => { const i = clamp(t * 100, 0, 898), n = Math.floor(i); return lerp(DIST[n], DIST[n + 1], i - n) / fin * (PARADA - SALIDA); };
 const viaje = t => tramo(t, SALE, 0, SILLON, 1); // el taxi, del banco al sillón
 const taxiX = t => t < TAXI ? lerp(BANCO + 640, BANCO, 1 - Math.pow(1 - clamp((t - 10.95) / (TAXI - 10.95), 0, 1), 2.4)) : t < SE_VA ? lerp(BANCO, 0, viaje(t)) : -900 * Math.pow((t - SE_VA) / 1.2, 2);
+export const FOTO = 2.8; // el segundo que se ve en el cuadro quieto y en el dibujito
 export function camara(s) { const t = real(s); // x: el medio de lo que se ve; w: cuánto entra a lo ancho
   // al dudar se le acerca
   const sigue = lerp(6, SALIDA + andado(t) + 26, smooth(SALTA, 4.7, t)), llega = smooth(6.2, 7.4, t), duda = pulso(t, 7.6, 8.7, 9.2, 9.75), x = lerp(lerp(sigue, 486, llega), 418, duda);

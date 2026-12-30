@@ -1,0 +1,130 @@
+﻿id,donde,nota,en,es,ja,ko,de,zh-Hant,zh-Hans,cuando,gesto,estado
+1,Al abrir,Hasta 80 letras,,Hoy me propuse no proponerme nada. Voy bien.,,,,,,abre cumple,sillon,"base, sin pulir"
+2,Al abrir,Hasta 80 letras,,Llevo 43 días en la página 1. Es una gran página.,,,,,,abre cumple:leer cumple:estudiar cumple:diario,lee,"base, sin pulir"
+3,Al abrir,Hasta 80 letras,,Mi rutina de la mañana empieza a la tarde.,,,,,,abre cumple,pausa,"base, sin pulir"
+4,Al abrir,Hasta 80 letras,,Compré zapatillas para correr. Son comodísimas para estar sentado.,,,,,,abre cumple:ejercicio cumple:estirar cumple:caminar,zapatillas,"base, sin pulir"
+5,Al marcar,Hasta 80 letras,,Tendiste la cama. Yo seguía ahí.,,,,,,cumple:cama,tiende,"base, sin pulir"
+6,Al marcar,Hasta 80 letras,,Saliste a caminar. Te cuidé el sillón.,,,,,,cumple:caminar,palmea,"base, sin pulir"
+7,Al marcar,Hasta 80 letras,,Yo también tomé agua. Venía en el café.,,,,,,cumple:agua,brinda,"base, sin pulir"
+8,Al marcar,Hasta 80 letras,,Medité diez minutos. Dicen que roncar no cuenta.,,,,,,cumple:meditar,cae,"base, sin pulir"
+9,Al marcar,Hasta 80 letras,,Te vi levantarte temprano. Pensé que era una pesadilla.,,,,,,cumple:madrugar,sobresalto-duerme,"base, sin pulir"
+10,Al saltear,Hasta 80 letras,,Hoy empatamos.,,,,,,saltea,brinda,"base, sin pulir"
+11,Al saltear,Hasta 80 letras,,Te guardé un lugar.,,,,,,saltea,palmea,"base, sin pulir"
+12,Al saltear,Hasta 80 letras,,No pasó nada. Lo revisé dos veces.,,,,,,saltea,sillon,"base, sin pulir"
+13,Al saltear,Hasta 80 letras,,El libro sigue ahí. Me fijé sin abrirlo.,,,,,,saltea:leer,sillon,"base, sin pulir"
+14,Al séptimo día seguido,Hasta 80 letras,,"Siete días seguidos. Yo también, pero de lo mío.",,,,,,racha7,estira,"base, sin pulir"
+15,Al cumplir un mes,Hasta 80 letras,,Llevás un mes. Yo llevo un mes pensando en felicitarte.,,,,,,racha30,sillon,"base, sin pulir"
+16,Al volver después de faltar,Hasta 80 letras,,Volviste. Yo no me moví.,,,,,,vuelve2 vuelve5 vuelve8,sillon,"base, sin pulir"
+n1,Al abrir,Hasta 80 letras,,Ordené mis prioridades. El sillón salió primero y segundo.,,,,,,abre,palmea,sin validar
+n2,Al abrir,Hasta 80 letras,,Estrené una agenda. Es un muy buen posavasos.,,,,,,abre,brinda,sin validar
+n3,Al abrir,Hasta 80 letras,,Hoy casi me levanto rápido. Por suerte me acordé de quién soy.,,,,,,abre,sillon,sin validar
+n4,Al abrir,Hasta 80 letras,,Mi almohadón ya tiene mi forma. Fueron años de trabajo.,,,,,,abre,palmea,sin validar
+n5,Al abrir,Hasta 80 letras,,No tengo metas a largo plazo. Tengo un sillón a largo plazo.,,,,,,abre,palmea,sin validar
+n6,Al abrir,Hasta 80 letras,,Compré una planta de plástico. Igual me olvido de regarla.,,,,,,abre,riega,sin validar
+n7,Al abrir,Hasta 80 letras,,Alguien tiene que mantener el promedio mundial de quietud.,,,,,,abre,sillon,sin validar
+n8,Al abrir,Hasta 80 letras,,"Hoy no hice nada nuevo, pero lo hice con mucha técnica.",,,,,,abre,sillon,sin validar
+n9,Al abrir,Hasta 80 letras,,Di vuelta el almohadón. Siento que viajé.,,,,,,abre,palmea,sin validar
+n10,Al abrir,Hasta 80 letras,,Ayer casi me paro. Todavía me estoy recuperando.,,,,,,abre,sillon,sin validar
+n11,Al abrir,Hasta 80 letras,,Me cambié de lado en el sillón. No reconozco el barrio.,,,,,,abre,palmea,sin validar
+n12,Al abrir,Hasta 80 letras,,Dejé la taza un centímetro más lejos. Hoy toca esfuerzo.,,,,,,abre,brinda,sin validar
+n13,Al abrir,Hasta 80 letras,,Tengo un plan de cinco minutos. Va por su tercer día.,,,,,,abre,sillon,sin validar
+n14,Al abrir,Hasta 80 letras,,Escuché un ruido afuera. No me corresponde opinar.,,,,,,abre,sillon,sin validar
+n15,Al abrir,Hasta 80 letras,,"Le saqué punta a un lápiz. No escribí nada, pero qué punta.",,,,,,abre,pausa,sin validar
+n16,Al abrir,Hasta 80 letras,,El café se enfrió. Prefiero pensar que se adaptó.,,,,,,abre,brinda,sin validar
+n17,Al abrir,Hasta 80 letras,,"Hoy me levanté con ganas. Ya se me pasaron, gracias.",,,,,,abre,brinda,sin validar
+n18,Al abrir,Hasta 80 letras,,Cada mañana elijo mi mejor versión. Siempre es esta.,,,,,,abre,sillon,sin validar
+n19,Al abrir,Hasta 80 letras,,Llevo tres días en la misma postura. Ya es tradición.,,,,,,abre,sillon,sin validar
+n20,Al marcar: Meditar,Hasta 80 letras,,Vaciaste la mente. La mía ya vino así de fábrica.,,,,,,cumple:meditar,sillon,sin validar
+n21,Al marcar: Meditar,Hasta 80 letras,,Encontraste paz interior. Yo busqué y había pelusa.,,,,,,cumple:meditar,palmea,sin validar
+n22,Al marcar: Meditar,Hasta 80 letras,,"Respiraste con técnica. Yo respiro a ojo, y hasta ahora bien.",,,,,,cumple:meditar,sillon,sin validar
+n23,Al marcar: Ejercicio,Hasta 80 letras,,Transpiraste a propósito. Todavía lo estoy procesando.,,,,,,cumple:ejercicio,sillon,sin validar
+n24,Al marcar: Ejercicio,Hasta 80 letras,,"Levantaste peso. Yo levanté la taza, pero llena.",,,,,,cumple:ejercicio,brinda,sin validar
+n25,Al marcar: Ejercicio,Hasta 80 letras,,Hiciste ejercicio. Yo estiré un brazo y fue un susto.,,,,,,cumple:ejercicio,estira,sin validar
+n26,Al marcar: Ejercicio,Hasta 80 letras,,Entrenaste. Yo guardo mi energía para una emergencia rara.,,,,,,cumple:ejercicio,sillon,sin validar
+n27,Al marcar: Leer,Hasta 80 letras,,Leíste un capítulo. Yo todavía le tengo cariño al título.,,,,,,cumple:leer,lee,sin validar
+n28,Al marcar: Leer,Hasta 80 letras,,Avanzaste en el libro. El mío nivela perfecto la mesa.,,,,,,cumple:leer,sillon,sin validar
+n29,Al marcar: Leer,Hasta 80 letras,,Pasaste varias páginas. A mí me da pena dejar la primera.,,,,,,cumple:leer,lee,sin validar
+n30,Al marcar: Leer,Hasta 80 letras,,No soltás el libro. Yo admiro la tapa desde acá.,,,,,,cumple:leer,lee,sin validar
+n31,Al marcar: Agua,Hasta 80 letras,,Tomaste agua sola. Hay gente con mucho coraje.,,,,,,cumple:agua,brinda,sin validar
+n32,Al marcar: Agua,Hasta 80 letras,,Otro vaso de agua. Mi taza teme por su puesto.,,,,,,cumple:agua,brinda,sin validar
+n33,Al marcar: Agua,Hasta 80 letras,,Te hidrataste. Yo esperé que lloviera y cerré la ventana.,,,,,,cumple:agua,brinda,sin validar
+n34,Al marcar: Madrugar,Hasta 80 letras,,Le ganaste al amanecer. Yo lo dejé ganar.,,,,,,cumple:madrugar,duerme,sin validar
+n35,Al marcar: Madrugar,Hasta 80 letras,,Viste el amanecer. Yo espero el resumen de la tarde.,,,,,,cumple:madrugar,brinda,sin validar
+n36,Al marcar: Madrugar,Hasta 80 letras,,Arrancaste temprano. El gallo todavía no se había peinado.,,,,,,cumple:madrugar,sillon,sin validar
+n37,Al marcar: Diario,Hasta 80 letras,,Escribiste sobre tu día. El mío entraba en una coma.,,,,,,cumple:diario,sillon,sin validar
+n38,Al marcar: Diario,Hasta 80 letras,,"Escribiste el diario. El mío dice ""sillón"" desde marzo.",,,,,,cumple:diario,palmea,sin validar
+n39,Al marcar: Diario,Hasta 80 letras,,Dejaste todo anotado. Yo no dejo pruebas.,,,,,,cumple:diario,sillon,sin validar
+n40,Al marcar: Diario,Hasta 80 letras,,Escribiste lo que pensás. Yo tengo tres pensamientos y rotan.,,,,,,cumple:diario,pausa,sin validar
+n41,Al marcar: Agradecer,Hasta 80 letras,,Agradeciste. Yo le agradecí a la gravedad. Me sostiene mucho.,,,,,,cumple:agradecer,palmea,sin validar
+n42,Al marcar: Agradecer,Hasta 80 letras,,"Hiciste tu lista. En la mía está el sillón, dos veces.",,,,,,cumple:agradecer,palmea,sin validar
+n43,Al marcar: Agradecer,Hasta 80 letras,,Diste las gracias. Yo agradezco cuando no suena el timbre.,,,,,,cumple:agradecer,sillon,sin validar
+n44,Al marcar: Agradecer,Hasta 80 letras,,Agradeciste en serio. Yo le agradecí al café y me ignoró.,,,,,,cumple:agradecer,brinda,sin validar
+n45,Al marcar: Hilo dental,Hasta 80 letras,,Usaste hilo dental. Yo no confirmé si tengo dientes.,,,,,,cumple:hilo,pausa,sin validar
+n46,Al marcar: Hilo dental,Hasta 80 letras,,Pasaste el hilo. Yo lo guardo por si se descose el almohadón.,,,,,,cumple:hilo,palmea,sin validar
+n47,Al marcar: Hilo dental,Hasta 80 letras,,Qué precisión con el hilo. Yo evito tareas de dos manos.,,,,,,cumple:hilo,sillon,sin validar
+n48,Al marcar: Caminar,Hasta 80 letras,,Saliste a la calle. Hay demasiado clima ahí afuera.,,,,,,cumple:caminar,sillon,sin validar
+n49,Al marcar: Caminar,Hasta 80 letras,,Caminaste un montón. Yo di media vuelta en el sillón y me sobró.,,,,,,cumple:caminar,palmea,sin validar
+n50,Al marcar: Caminar,Hasta 80 letras,,Volviste de caminar. Acá no cambió nada. Me fijé.,,,,,,cumple:caminar,sillon,sin validar
+n51,Al marcar: Caminar,Hasta 80 letras,,Te fuiste lejos. Yo me corrí tres centímetros y ya me extrañé.,,,,,,cumple:caminar,palmea,sin validar
+n52,Al marcar: Estirar,Hasta 80 letras,,"Te estiraste. Si yo me estiro, pierdo la forma clásica.",,,,,,cumple:estirar,sillon,sin validar
+n53,Al marcar: Estirar,Hasta 80 letras,,Te tocaste los pies. Yo ni sé si tengo rodillas.,,,,,,cumple:estirar,sillon,sin validar
+n54,Al marcar: Estirar,Hasta 80 letras,,Estiraste los músculos. Los míos nunca se tensaron.,,,,,,cumple:estirar,sillon,sin validar
+n55,Al marcar: Estirar,Hasta 80 letras,,Estiraste. Yo bostecé y casi cuenta.,,,,,,cumple:estirar,sillon,sin validar
+n56,Al marcar: Tender la cama,Hasta 80 letras,,Tendiste la cama. Es el único trabajo que se borra solo.,,,,,,cumple:cama,tiende,sin validar
+n57,Al marcar: Tender la cama,Hasta 80 letras,,Acomodaste las sábanas. Las mías viven en estado salvaje.,,,,,,cumple:cama,tiende,sin validar
+n58,Al marcar: Tender la cama,Hasta 80 letras,,Doblaste cada esquina. Yo nunca le gané a una.,,,,,,cumple:cama,tiende,sin validar
+n59,Al marcar: Estudiar,Hasta 80 letras,,Estudiaste. Yo aprendí un dato hace años y todavía lo uso.,,,,,,cumple:estudiar,sillon,sin validar
+n60,Al marcar: Estudiar,Hasta 80 letras,,Aprendiste algo nuevo. A mí me da vértigo saber demasiado.,,,,,,cumple:estudiar,pausa,sin validar
+n61,Al marcar: Estudiar,Hasta 80 letras,,Tomaste apuntes. Yo subrayé una frase y me sentí científico.,,,,,,cumple:estudiar,lee,sin validar
+n62,Al marcar: Estudiar,Hasta 80 letras,,Te sentaste a estudiar. La parte de sentarse me sale.,,,,,,cumple:estudiar,palmea,sin validar
+n63,Al marcar: El hábito libre,Hasta 80 letras,,Lo hiciste sin que nadie te obligara. Eso me desconcierta.,,,,,,cumple:libre,pausa,sin validar
+n64,Al marcar: El hábito libre,Hasta 80 letras,,Lo hiciste igual. Yo ya te había preparado una excusa.,,,,,,cumple:libre,sillon,sin validar
+n65,Al marcar: El hábito libre,Hasta 80 letras,,Seguís avanzando. Yo cuido el punto de partida.,,,,,,cumple:libre,palmea,sin validar
+n66,Al marcar: El hábito libre,Hasta 80 letras,,Lo tachaste en serio. Pensé que era decorativo.,,,,,,cumple:libre,sillon,sin validar
+n67,Al marcar: El hábito libre,Hasta 80 letras,,No fallaste. Yo tampoco: no me anoté en nada.,,,,,,cumple:libre,brinda,sin validar
+n68,Al saltear,Hasta 80 letras,,"Si te preguntan, estabas conmigo.",,,,,,saltea,palmea,sin validar
+n69,Al saltear,Hasta 80 letras,,Lo dejaste para después. Es un lugar tranquilo. Vivo ahí.,,,,,,saltea,palmea,sin validar
+n70,Al saltear,Hasta 80 letras,,Yo tampoco lo hice. Estamos sincronizados.,,,,,,saltea,brinda,sin validar
+n71,Al saltear,Hasta 80 letras,,Un día libre hace bien. Llevo años comprobándolo.,,,,,,saltea,sillon,sin validar
+n72,Al saltear,Hasta 80 letras,,Mañana te espera en el mismo lugar. Como yo.,,,,,,saltea,palmea,sin validar
+n73,Al saltear,Hasta 80 letras,,Qué alivio. Ya me daba vértigo verte cumplir tanto.,,,,,,saltea,sillon,sin validar
+n74,Al saltear,Hasta 80 letras,,"Si no se hace hoy, no se rompe. Lo comprobé.",,,,,,saltea,sillon,sin validar
+n75,Al saltear,Hasta 80 letras,,Lo pasamos para la próxima temporada.,,,,,,saltea,sillon,sin validar
+n76,Al saltear: Meditar,Hasta 80 letras,,Busqué mi centro. Estaba debajo del almohadón.,,,,,,saltea:meditar,palmea,sin validar
+n77,Al saltear: Ejercicio,Hasta 80 letras,,Mis músculos siguen siendo un rumor.,,,,,,saltea:ejercicio,sillon,sin validar
+n78,Al saltear: Leer,Hasta 80 letras,,El señalador también necesita descansar.,,,,,,saltea:leer,lee,sin validar
+n79,Al saltear: Agua,Hasta 80 letras,,El vaso quedó lleno. Se lo ve tranquilo.,,,,,,saltea:agua,brinda,sin validar
+n80,Al saltear: Madrugar,Hasta 80 letras,,El sol salió igual. No necesitaba público.,,,,,,saltea:madrugar,duerme,sin validar
+n81,Al saltear: Diario,Hasta 80 letras,,Página en blanco. El mío mantiene esa estética.,,,,,,saltea:diario,sillon,sin validar
+n82,Al saltear: Agradecer,Hasta 80 letras,,Ya le di las gracias al sillón por los dos.,,,,,,saltea:agradecer,palmea,sin validar
+n83,Al saltear: Hilo dental,Hasta 80 letras,,Mi hilo dental está impecable. Sin abrir.,,,,,,saltea:hilo,sillon,sin validar
+n84,Al saltear: Caminar,Hasta 80 letras,,La vereda sigue ahí. La vi por la ventana.,,,,,,saltea:caminar,sillon,sin validar
+n85,Al saltear: Estirar,Hasta 80 letras,,La forma de huevo no se negocia.,,,,,,saltea:estirar,sillon,sin validar
+n86,Al saltear: Cama,Hasta 80 letras,,La cama ya está lista para volver.,,,,,,saltea:cama,sillon,sin validar
+n87,Al saltear: Estudiar,Hasta 80 letras,,Ya sé todo lo que quiero saber. No era mucho.,,,,,,saltea:estudiar,sillon,sin validar
+n88,Al llegar a 3 días,Hasta 80 letras,,Tres días ya. El sillón empieza a ponerse nervioso.,,,,,,dias3,palmea,sin validar
+n89,Al llegar a 3 días,Hasta 80 letras,,Van tres. Yo sigo pensando cómo empezar el primero.,,,,,,dias3,sillon,sin validar
+n90,Al llegar a 7 días,Hasta 80 letras,,Siete días. Yo tardé eso en decidir si calentaba el café.,,,,,,dias7,brinda,sin validar
+n91,Al llegar a 7 días,Hasta 80 letras,,Siete días. Mi planta de plástico te mira con respeto.,,,,,,dias7,riega,sin validar
+n92,Al llegar a 14 días,Hasta 80 letras,,Catorce días. Yo giré el almohadón una vez.,,,,,,dias14,palmea,sin validar
+n93,Al llegar a 14 días,Hasta 80 letras,,Catorce. Ya no puedo decir que fue suerte.,,,,,,dias14,sillon,sin validar
+n94,Al llegar a 30 días,Hasta 80 letras,,Treinta días. Se me acabaron las excusas. Encargué más.,,,,,,dias30,sillon,sin validar
+n95,Al llegar a 30 días,Hasta 80 letras,,Treinta días. Mi taza tiene la misma mancha desde el primero.,,,,,,dias30,brinda,sin validar
+n96,Al llegar a 100 días,Hasta 80 letras,,Cien días. Estoy revisando si la app se trabó.,,,,,,dias100,pausa,sin validar
+n97,Al llegar a 100 días,Hasta 80 letras,,"Tres cifras. Yo sigo en cero, que es redondo como yo.",,,,,,dias100,sillon,sin validar
+n98,Al llegar a un año,Hasta 80 letras,,Un año. El planeta dio la vuelta entera y yo ni me paré.,,,,,,dias365,sillon,sin validar
+n99,Al llegar a un año,Hasta 80 letras,,Trescientos sesenta y cinco días. Yo usé dos tazas.,,,,,,dias365,brinda,sin validar
+n100,"Al volver, pronto",Hasta 80 letras,,Un par de días. Justo lo que tarda en enfriarse mi café.,,,,,,vuelve2,brinda,sin validar
+n101,"Al volver, pronto",Hasta 80 letras,,Volviste. Pensé que ya eras de mi bando.,,,,,,vuelve2 vuelve5,sillon,sin validar
+n102,"Al volver, tarde",Hasta 80 letras,,Tanto tiempo. Pensé que tenías un sillón mejor.,,,,,,vuelve8,palmea,sin validar
+n103,"Al volver, tarde",Hasta 80 letras,,Más de una semana. En mi calendario eso es ayer.,,,,,,vuelve8,sillon,sin validar
+n104,Cómo nos fue: semana con mucho,Hasta 80 letras,,Tu lado está lleno. El mío respira mejor.,,,,,,fue:intensa,palmea,sin validar
+n105,Cómo nos fue: semana con mucho,Hasta 80 letras,,No paraste en toda la semana. Me agotó el resumen.,,,,,,fue:intensa,sillon,sin validar
+n106,Cómo nos fue: semana floja,Hasta 80 letras,,Semana liviana. Casi hablamos el mismo idioma.,,,,,,fue:tranquila,brinda,sin validar
+n107,Cómo nos fue: semana floja,Hasta 80 letras,,Unos días sí y otros no. Ese desorden me cae bien.,,,,,,fue:tranquila,sillon,sin validar
+n108,Cómo nos fue: semana sin nada,Hasta 80 letras,,Semana en blanco. Por fin entiendo estos gráficos.,,,,,,fue:nadaSemana,sillon,sin validar
+n109,Cómo nos fue: semana sin nada,Hasta 80 letras,,Cero a cero. El empate más cómodo de la historia.,,,,,,fue:nada,palmea,sin validar
+n110,Cómo nos fue: mes,Hasta 80 letras,,Qué diferencia de mes. Igual llegamos el mismo día.,,,,,,fue:mes,sillon,sin validar
+n111,Cómo nos fue: mes,Hasta 80 letras,,Un mes de datos. Mi aporte fue el fondo.,,,,,,fue:mes,sillon,sin validar
+n112,Cómo nos fue: año,Hasta 80 letras,,Doce meses. Vos juntaste días. Yo junté tazas.,,,,,,fue:anio,brinda,sin validar
+n113,Cómo nos fue: año,Hasta 80 letras,,Terminó el año. Mi línea parece el borde de una mesa.,,,,,,fue:anio,sillon,sin validar

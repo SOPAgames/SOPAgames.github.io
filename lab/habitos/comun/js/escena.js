@@ -14,8 +14,8 @@ let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, dpr = 1, S = 2, piso = 0, a
 const final = () => E.camara(E.DURA + 1).w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
 const nueva = (a, b, sola) => { const x = new Lapiz.Hoja(a, b, S, { ...Asp.hoja(), sola, capa: true, grain: granoDe(2), imageData: (p, q) => new ImageData(p, q) }); x.amp = .8; x.vida = .6; return x; };
 const espera = () => new Promise(r => setTimeout(r)), copia = x => { x.revelar(); const l = lienzo(x.W, x.H); l.getContext('2d').putImageData(x.img, 0, 0); return l; };
-export function pasar(lugar, id, opciones = {}) { // opciones: pie, lo que ocupan los botones de abajo; suelo, a qué altura va el piso; callado, sin la frase; alFinal
-  parar(); E = ESCENAS[id]; o = opciones; caja = lugar; cv = lienzo(1, 1); cx = cv.getContext('2d'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', E.FRASE); f = document.createElement('p'); f.setAttribute('role', 'status'); caja.replaceChildren(cv, f); t = 0; termino = false; return preparar();
+export function pasar(lugar, id, opciones = {}) { // opciones: pie, lo que ocupan los botones de abajo; suelo, a qué altura va el piso; callado, sin la frase; quieta, un segundo de la escena en el que se queda, sin avanzar; alFinal
+  parar(); E = ESCENAS[id]; o = opciones; caja = lugar; cv = lienzo(1, 1); cx = cv.getContext('2d'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', E.FRASE); f = document.createElement('p'); f.setAttribute('role', 'status'); caja.replaceChildren(cv, f); t = o.quieta || 0; termino = false; return preparar();
 }
 export function parar() { turno++; clearTimeout(reloj); if (caja) { caja.classList.remove('lista'); caja.replaceChildren(); } E = caja = viva = tela = nube = null; fondo = []; nubes = []; }
 async function preparar() {
@@ -37,7 +37,7 @@ function pintar() {
 }
 function cuadro(yo) {
   if (yo !== turno) return; if (document.hidden) { antes = performance.now(); reloj = setTimeout(() => cuadro(yo), 400); return; }
-  const ya = performance.now(); t += Math.min(.12, (ya - antes) / 1000); antes = ya; f.classList.toggle('esta', !!nube && t > E.DURA); pintar(); if (t > E.DURA + 1 && !termino) { termino = true; o.alFinal?.(); } const costo = performance.now() - ya;
+  const ya = performance.now(); if (o.quieta === undefined) t += Math.min(.12, (ya - antes) / 1000); antes = ya; f.classList.toggle('esta', !!nube && t > E.DURA); pintar(); if (t > E.DURA + 1 && !termino) { termino = true; o.alFinal?.(); } const costo = performance.now() - ya;
   if (costo > 48 && ++lentos > 12 && tope > 1.7) { tope = 1.7; preparar(); return; } // un teléfono lento: menos detalle antes que menos cuadros
   reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(4, 1000 / (t > E.DURA + 2 ? 12 : 24) - costo - 8));
 }

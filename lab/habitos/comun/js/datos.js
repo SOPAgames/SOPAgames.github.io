@@ -4,7 +4,8 @@ export const HABITOS = ['leer', 'agua', 'caminar', 'ejercicio', 'meditar', 'madr
 // Qué va gratis, aprobado por Roque el 29 de diciembre: tres hábitos con la app entera y la semana de "Cómo nos fue". El mes y el año, en la completa.
 // FRASES_PAGAS son números de textos/personaje.csv. Las de marcar van todas gratis: hay de 3 a 5 por hábito, y con menos ya se repetirían en la primera semana
 export const HABITOS_GRATIS = 3, FRASES_PAGAS = 'n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n69 n71 n73 n74 n75 n91 n93 n95 n97 n99 n101 n103 n105 n107 n108 n110 n111 n112 n113'.split(' '), INTENTOS = ['caminar', 'leer', 'meditar'], INTENTOS_GRATIS = ['caminar'], DIAS_INTENTO = 3; // los intentos: las escenas que hay, cuáles van gratis, y a los cuántos días cumplidos se ganan
-const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false, pago: null, ofrecido: false, intentos: [] }; // pago: qué plan tiene; ofrecido: si ya vio la pantalla de pago; intentos: los que ya se ganaron; empezo: el primer día; visto: el último día que se abrió
+export const HORAS = { leer: '22:00', agua: '11:00', caminar: '08:00', ejercicio: '18:00', meditar: '08:30', madrugar: '06:30', cama: '09:00', estudiar: '17:00', diario: '21:30', estirar: '09:30', hilo: '22:30', agradecer: '21:00', libre: '20:00' }; // a qué hora arranca "Recordármelo" en cada uno, hasta que la persona la cambie
+const AJUSTES = { aspecto: 'dia', frases: true, empezo: null, visto: null, entro: false, pago: null, ofrecido: false, intentos: [] }; // pago: qué plan tiene; ofrecido: si ya vio la pantalla de pago; intentos: los que ya se ganaron; entro: si ya abrió un hábito, y no hace falta explicarlo; empezo: el primer día; visto: el último día que se abrió
 export const D = { ajustes: null, habitos: [], marcas: new Map(), falla: null };
 export async function cargar() {
   D.ajustes = { ...AJUSTES, ...await P.leer('ajustes') }; D.habitos = await P.leer('habitos') || []; D.marcas = new Map();
@@ -16,8 +17,8 @@ export const habito = id => D.habitos.find(h => h.id === id);
 export const pago = () => !!D.ajustes.pago;
 export const elegidos = () => HABITOS.map(habito).filter(h => h?.activo).slice(0, pago() ? undefined : HABITOS_GRATIS); // si deja de pagar, los que pasan del tope se esconden y no se borran
 export const lleno = () => !pago() && elegidos().length >= HABITOS_GRATIS;
-export function guardarHabito(id, c) { // sacar uno no borra lo que tenía marcado: si vuelve, vuelve con su racha
-  let h = habito(id); if (!h) D.habitos.push(h = { id, dias: [1, 1, 1, 1, 1, 1, 1], activo: false }); Object.assign(h, c); return escribir('habitos', D.habitos);
+export function guardarHabito(id, c) { // sacar uno no borra lo que tenía marcado: si vuelve, vuelve con sus días
+  let h = habito(id); if (!h) D.habitos.push(h = { id, dias: [1, 1, 1, 1, 1, 1, 1], activo: false, aviso: false, hora: HORAS[id] }); Object.assign(h, c); return escribir('habitos', D.habitos);
 }
 export function marcar(id, dia, v) { // v: 1 hecho, 0 salteado, null nada
   const m = { ...D.marcas.get(dia) }; if (v === null) delete m[id]; else m[id] = v; if (Object.keys(m).length) D.marcas.set(dia, m); else D.marcas.delete(dia);

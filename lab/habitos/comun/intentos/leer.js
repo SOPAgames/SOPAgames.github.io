@@ -5,6 +5,7 @@ const { smooth, curve, lerp, clamp, hash } = Lapiz, { C, ovalo, cerrar, lavado, 
 export const DURA = 12.9, NUBE = [2, 268], FRASE = 'Voy por la página 1. Ya le encontré un uso.', ARRIBA = 130;
 const BUSCA = .62, SACA = .95, CAE = 1.5, LENTES = 2.15, ABRE = 2.6, CABECEA = 4.75, MIRA = 5.05, TECHO = 6.05, DUERME = 6.9, LLUEVE = [8.75, 10.9];
 const nubeX = t => t < 9.4 ? lerp(330, 4, smooth(7.5, 9, t)) : lerp(4, -360, smooth(10.7, 12.5, t));
+export const FOTO = 2.6; // el segundo que se ve en el cuadro quieto y en el dibujito
 export const camara = t => ({ x: 6, w: tramo(t, 0, 326, 7.2, 326, 8.7, 424, 11.3, 424, 12.7, 326) });
 
 // ---------- el libro: dos tapas que van de cerrado a abierto, y de ahí a techo, moviendo solo las esquinas ----------

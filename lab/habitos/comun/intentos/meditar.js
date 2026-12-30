@@ -6,6 +6,7 @@ export const CIMA = 440, DURA = 12.6, NUBE = [2, 338], FRASE = 'Llegué a otro n
 const BUSCA = .5, CORTA = .78, PONE = 1.3, POSE = 1.75, DESPEGA = 4.95, AGARRA = 6.0, TIRA = 6.5, SUBE = 6.95, CHOCA = 9.35, FLOR = 170;
 const ronca = t => sin((t - CHOCA) * 1.75); // sube y baja con cada ronquido
 const vuelo = t => { const u = clamp((t - SUBE) / (CHOCA - SUBE), 0, 1); return t < CHOCA ? CIMA * (u * u * (1.7 - .7 * u)) : CIMA - 13 * Math.exp(-(t - CHOCA) * 3.4) * Math.abs(sin((t - CHOCA) * 7)) + 5 * ronca(t) * smooth(CHOCA + .5, CHOCA + 1.6, t); }; // cuánto subió el sillón
+export const FOTO = 2.2; // el segundo que se ve en el cuadro quieto y en el dibujito
 export const camara = t => { const v = Math.min(CIMA, vuelo(t - .12)); return { x: 6, w: tramo(t, 0, 352, .8, 352, 1.8, 330, 2.6, 330, 5.2, 372, SUBE, 372, 8.4, 400, 9.9, 400, 10.55, 800, 11.45, 800, 12.4, 384), y: lerp(v * lerp(.86, 1, smooth(8, CHOCA, t)), CIMA * .56, pulso(t, 9.9, 10.55, 11.45, 12.4)) }; };
 
 export function dibujar(ho, t, x0) {
