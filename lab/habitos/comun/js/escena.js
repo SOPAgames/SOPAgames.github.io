@@ -9,9 +9,9 @@ import * as Asp from './aspecto.js';
 import { granoDe } from './acompanante.js';
 import { hacer } from './nube.js';
 export const ESCENAS = { caminar, leer, meditar };
-const PEDAZO = 360, ARRIBA = 190, lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // ARRIBA: lo que se guarda para la frase, sin que pise la X
+const PEDAZO = 360, arriba = () => h < 500 ? h * .28 : 190, lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // arriba: lo que se guarda para la frase, sin que pise la X
 let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, dpr = 1, S = 2, piso = 0, ancho = 0, viva, tela, fondo = [], nubes = [], nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.4, lentos = 0, termino = false;
-const final = () => E.camara(E.DURA + 1).w, zoom = c => Math.min(w / c.w, (piso - ARRIBA) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
+const final = () => E.camara(E.DURA + 1).w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
 const nueva = (a, b, sola) => { const x = new Lapiz.Hoja(a, b, S, { ...Asp.hoja(), sola, capa: true, grain: granoDe(2), imageData: (p, q) => new ImageData(p, q) }); x.amp = .8; x.vida = .6; return x; };
 const espera = () => new Promise(r => setTimeout(r)), copia = x => { x.revelar(); const l = lienzo(x.W, x.H); l.getContext('2d').putImageData(x.img, 0, 0); return l; };
 export function pasar(lugar, id, opciones = {}) { // opciones: pie, lo que ocupan los botones de abajo; suelo, a qué altura va el piso; callado, sin la frase; alFinal
