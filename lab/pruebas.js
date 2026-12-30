@@ -1,7 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
-  { id: 'habitos-4', serie: 'habitos', nombre: 'Nahabit 4', fecha: '30 de diciembre, 2:45', nota: 'Con Los intentos adentro: se ganan al cumplir tres días un hábito. El pago se cierra con la X, y lo bloqueado va sin candado, para comparar con la 3. Para verlos ya: Prueba, Él intenta caminar.' },
+  { id: 'habitos-4', serie: 'habitos', nombre: 'Nahabit 4', fecha: '30 de diciembre, 3:30', nota: 'Con Los intentos adentro, que se ganan al cumplir tres días un hábito, y 113 frases nuevas. El pago se cierra con la X, y lo bloqueado va sin candado, para comparar con la 3. En Prueba: Él intenta caminar, y Recorrer las 113 frases.' },
   { id: 'nahabit-intento-2', serie: 'habitos', nombre: 'Los intentos: caminar, leer y meditar', fecha: '29 de diciembre, 3:15', nota: 'Tres escenas para elegir abajo, aparte de la app. La caminata sale más rápido que en la primera.' },
   { id: 'habitos-3', serie: 'habitos', nombre: 'Nahabit 3', fecha: '29 de diciembre, 2:25', nota: 'La pantalla Cómo nos fue: tu semana contra la de él, con una tarjeta para mandar. El mes y el año, en la completa. Para verla llena: Prueba, Llenar cuatro meses de ejemplo.' },
   { id: 'nahabit-intento-1', serie: 'habitos', nombre: 'Él intenta caminar', fecha: '29 de diciembre, 2:25', nota: 'Una sola escena, aparte de la app: sale decidido, llega al banco de la esquina y vuelve en taxi.' },

@@ -116,8 +116,8 @@ n98,Al llegar a un año,Hasta 80 letras,,Un año. El planeta dio la vuelta enter
 n99,Al llegar a un año,Hasta 80 letras,,Trescientos sesenta y cinco días. Yo usé dos tazas.,,,,,,dias365,brinda,sin validar
 n100,"Al volver, pronto",Hasta 80 letras,,Un par de días. Justo lo que tarda en enfriarse mi café.,,,,,,vuelve2,brinda,sin validar
 n101,"Al volver, pronto",Hasta 80 letras,,Volviste. Pensé que ya eras de mi bando.,,,,,,vuelve2 vuelve5,sillon,sin validar
-n102,"Al volver, después de más de una semana",Hasta 80 letras,,Tanto tiempo. Pensé que tenías un sillón mejor.,,,,,,vuelve8,palmea,sin validar
-n103,"Al volver, después de más de una semana",Hasta 80 letras,,Más de una semana. En mi calendario eso es ayer.,,,,,,vuelve8,sillon,sin validar
+n102,"Al volver, tarde",Hasta 80 letras,,Tanto tiempo. Pensé que tenías un sillón mejor.,,,,,,vuelve8,palmea,sin validar
+n103,"Al volver, tarde",Hasta 80 letras,,Más de una semana. En mi calendario eso es ayer.,,,,,,vuelve8,sillon,sin validar
 n104,Cómo nos fue: semana con mucho,Hasta 80 letras,,Tu lado está lleno. El mío respira mejor.,,,,,,fue:intensa,palmea,sin validar
 n105,Cómo nos fue: semana con mucho,Hasta 80 letras,,No paraste en toda la semana. Me agotó el resumen.,,,,,,fue:intensa,sillon,sin validar
 n106,Cómo nos fue: semana floja,Hasta 80 letras,,Semana liviana. Casi hablamos el mismo idioma.,,,,,,fue:tranquila,brinda,sin validar
