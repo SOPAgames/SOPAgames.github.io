@@ -46,3 +46,5 @@ h1, h3 { font-weight: 400; margin: 0; }
 #intentoCerrar { position: absolute; left: 12px; top: calc(8px + env(safe-area-inset-top)); display: grid; place-items: center; border-radius: 50%; z-index: 2; background: var(--tarjeta); }
 /* Los intentos: la escena a pantalla entera (escena.js) */
 #intento { inset: 0; height: 100%; max-height: none; padding: 0; border-radius: 0; overflow: hidden; background: var(--papel) var(--grano, none); } #intentoMandar { position: absolute; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); width: min(280px, calc(100% - 48px)); margin-left: calc(min(280px, 100% - 48px) / -2); transition: opacity .3s; } #intento.espera #intentoMandar { opacity: 0; visibility: hidden; }
+body > #nota { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); width: max-content; text-align: center; } /* arriba tapaba lo que él piensa */
+@media (min-height: 781px) { #fue .escenario { flex-basis: 170px; } } /* con los intentos abajo la pantalla se desliza, y él no tiene que quedar chico */
