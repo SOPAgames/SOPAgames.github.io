@@ -26,7 +26,7 @@ function mostrarlo() { // qué hace y qué piensa, en la pantalla que se esté m
 }
 async function mandar() { if (await P.compartirLink(P.LINK + F.link(ahora)) === false) nota(t('copiado')); }
 function abrirElDia() { // al abrir, y cuando cambia el día con la app abierta
-  hoy = C.diaDe(P.ahora()); const v = D.ajustes.visto, falto = v && C.entre(v, hoy) >= 3; if (v !== hoy) guardarAjustes({ visto: hoy }); ahora = falto ? F.elegir('vuelve') : F.delDia(hoy);
+  hoy = C.diaDe(P.ahora()); const v = D.ajustes.visto, falto = v && C.regreso(C.entre(v, hoy) - 1); if (v !== hoy) guardarAjustes({ visto: hoy }); ahora = falto ? F.elegir(falto) : F.delDia(hoy);
 }
 
 // ---------- Hoy ----------
@@ -43,7 +43,7 @@ function fila(h) {
 }
 function tocar(h) {
   const m = C.marca(D.marcas, h.id, hoy); marcar(h.id, hoy, m === 1 ? null : 1); verHoy(); if (m === 1) return; // desmarcar no dice nada
-  const k = C.momentoDe(D.marcas, h, hoy), f = (k && !dichos.has(hoy + k) && F.elegir(k, h.id, ahora)) || F.elegir('cumple', h.id, ahora); dichos.add(hoy + k); if (f) decir(f); I.alCumplir(h.id, hoy); // con varios hábitos que llegan juntos, lo de los siete días se dice una vez
+  const k = C.momentosDe(D.marcas, h, hoy).filter(x => !dichos.has(hoy + x)), f = (k.length && F.elegir(k, h.id, ahora)) || F.elegir('cumple', h.id, ahora); k.forEach(x => dichos.add(hoy + x)); if (f) decir(f); I.alCumplir(h.id, hoy); // con varios hábitos que llegan juntos, lo de los siete días se dice una vez
 }
 function saltear(h) {
   const m = C.marca(D.marcas, h.id, hoy); marcar(h.id, hoy, m === 0 ? null : 0); if (!D.ajustes.deslizo) guardarAjustes({ deslizo: true }); verHoy(); if (m === 0) return;

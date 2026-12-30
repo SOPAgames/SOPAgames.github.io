@@ -6,7 +6,7 @@ import * as A from './acompanante.js';
 import * as N from './nube.js';
 import * as P from './puente.js';
 export const PRECIOS = { anual: 14.99, mensual: 2.99, unico: 24.99 }; // PROVISORIOS: en dólares, los de Napodoro. Roque no los definió para esta app
-const PLANES = ['anual', 'mensual', 'unico'], LLEVA = { llevaHabitos: 'proDice', llevaFue: 'proDiceFue', llevaIntentos: '' }, n = HABITOS_GRATIS, d = $('pro');
+const PLANES = ['anual', 'mensual', 'unico'], LLEVA = { llevaHabitos: 'proDice', llevaFue: 'proDiceFue', llevaIntentos: '', llevaFrases: '' }, n = HABITOS_GRATIS, d = $('pro');
 let elegido, desde, alCerrar, espera = 0, volver = () => {}; export const alVolver = f => { volver = f; };
 export function ofrecer(cierra, por = 'llevaHabitos') { // por: qué se tocó. Eso va primero en la lista, y de eso habla él. De los intentos todavía no tiene frase
   if (pago()) return cierra?.(); elegido = 'anual'; desde = por; alCerrar = cierra; guardarAjustes({ ofrecido: true }); ver(); d.showModal(); d.scrollTop = 0; A.mudar($('proEscena')); A.mostrar('palmea', true); N.lugar($('proNube')); N.decir(D.ajustes.frases && LLEVA[por] ? t(LLEVA[por], { n }) : '');

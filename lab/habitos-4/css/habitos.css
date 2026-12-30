@@ -50,3 +50,6 @@ body > #nota { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); widt
 @media (min-height: 781px) { #fue .escenario { flex-basis: 170px; } } /* con los intentos abajo la pantalla se desliza, y él no tiene que quedar chico */
 #proNube:not(.nube) { margin-top: auto; } /* sin frase, la pantalla de pago queda al medio igual */
 #proCerrar { position: fixed; left: max(12px, calc(50vw - 228px)); } /* no se va si la pantalla se desliza */
+/* solo en Prueba: recorrer las frases por número, encima de las pestañas */
+#recorrer { position: fixed; inset: auto 0 0; z-index: 7; display: flex; justify-content: center; align-items: center; gap: 4px; min-height: 55px; padding: 0 8px env(safe-area-inset-bottom); background: var(--tinta); color: var(--papel); text-align: center; }
+#recorrer div { flex: 0 1 220px; min-width: 0; } #recorrer p { margin: 0; line-height: 1.1; } #recorrer small { display: block; font-size: .8rem; line-height: 1.1; } #recorrer button { flex: none; width: 48px; height: 48px; font-size: 1.7rem; line-height: 1; color: inherit; } #recorrer input { width: 2.6em; font: inherit; color: inherit; text-align: right; background: none; border: 0; border-bottom: 1px solid; border-radius: 0; padding: 0; }

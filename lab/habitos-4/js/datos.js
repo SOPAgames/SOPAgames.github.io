@@ -2,8 +2,8 @@
 import * as P from './puente.js';
 export const HABITOS = ['leer', 'agua', 'caminar', 'ejercicio', 'meditar', 'madrugar', 'cama', 'estudiar', 'diario', 'estirar', 'hilo', 'agradecer', 'libre']; // los 12 y el libre; el nombre de cada uno está en la planilla, con "habito_" adelante
 // Qué va gratis, aprobado por Roque el 29 de diciembre: tres hábitos con la app entera y la semana de "Cómo nos fue". El mes y el año, en la completa.
-// FRASES_PAGAS son números de textos/personaje.csv: vacío hasta que haya muchas más que las 16 de base
-export const HABITOS_GRATIS = 3, FRASES_PAGAS = [], INTENTOS = ['caminar', 'leer', 'meditar'], INTENTOS_GRATIS = ['caminar'], DIAS_INTENTO = 3; // los intentos: las escenas que hay, cuáles van gratis, y a los cuántos días cumplidos se ganan
+// FRASES_PAGAS son números de textos/personaje.csv. Las de marcar van todas gratis: hay de 3 a 5 por hábito, y con menos ya se repetirían en la primera semana
+export const HABITOS_GRATIS = 3, FRASES_PAGAS = 'n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n69 n71 n73 n74 n75 n91 n93 n95 n97 n99 n101 n103 n105 n107 n108 n110 n111 n112 n113'.split(' '), INTENTOS = ['caminar', 'leer', 'meditar'], INTENTOS_GRATIS = ['caminar'], DIAS_INTENTO = 3; // los intentos: las escenas que hay, cuáles van gratis, y a los cuántos días cumplidos se ganan
 const AJUSTES = { aspecto: 'dia', frases: true, aviso: false, hora: '20:00', empezo: null, visto: null, deslizo: false, pago: null, ofrecido: false, intentos: [] }; // pago: qué plan tiene; ofrecido: si ya vio la pantalla de pago; intentos: los que ya se ganaron; empezo: el primer día; visto: el último día que se abrió
 export const D = { ajustes: null, habitos: [], marcas: new Map(), falla: null };
 export async function cargar() {

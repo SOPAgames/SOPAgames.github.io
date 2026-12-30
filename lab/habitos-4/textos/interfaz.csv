@@ -84,6 +84,7 @@ proDiceFue,"Pantalla de pago, en su nube, si se llega desde el mes o el año. Ha
 llevaHabitos,Pantalla de pago: qué te llevás. BORRADOR,Hasta 38 letras. {n} es cuántos hábitos van gratis,,"Todos los hábitos, no solo {n}",,,,,
 llevaFue,"Pantalla de pago: qué te llevás. BORRADOR. «Cómo nos fue» es el nombre de la pestaña",Hasta 38 letras,,El mes y el año de Cómo nos fue,,,,,
 llevaIntentos,Pantalla de pago: qué te llevás. BORRADOR,Hasta 38 letras. Las escenas en que él prueba un hábito,,Sus intentos de leer y de meditar,,,,,
+llevaFrases,Pantalla de pago: qué te llevás. BORRADOR,Hasta 38 letras. Las frases del personaje que no van gratis,,Más frases suyas,,,,,
 plan_anual,Pantalla de pago: nombre del plan,Hasta 12 letras,,Anual,,,,,
 plan_mensual,Pantalla de pago: nombre del plan,Hasta 12 letras,,Mensual,,,,,
 plan_unico,Pantalla de pago: nombre del plan,Hasta 12 letras,,Pago único,,,,,

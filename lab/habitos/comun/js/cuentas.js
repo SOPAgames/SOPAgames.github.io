@@ -14,10 +14,10 @@ export function faltados(marcas, h, dia) { // cuántas veces le tocó y no lo hi
   return 0;
 }
 export const mesDe = h => Math.round(30 * h.dias.filter(Boolean).length / 7); // cuántas veces lo hace en un mes, según sus días
-export function momentoDe(marcas, h, dia) { // qué tiene de especial haberlo marcado hoy, si tiene algo
-  if (faltados(marcas, h, dia) >= 2) return 'vuelve';
-  if (racha(marcas, h.id, dia) === mesDe(h)) return 'racha30';
-  return seguidos(marcas, h.id, dia) === 7 ? 'racha7' : null;
+export const regreso = n => n < 2 ? null : n < 4 ? 'vuelve2' : n < 8 ? 'vuelve5' : 'vuelve8'; // n son los días que pasaron sin nada
+export function momentosDe(marcas, h, dia) { // qué tiene de especial haberlo marcado hoy: todos los momentos que valen, o ninguno
+  if (faltados(marcas, h, dia) >= 2) { let n = 0; while (marca(marcas, h.id, mas(dia, -n - 1)) !== 1) n++; return [regreso(n)]; }
+  const n = racha(marcas, h.id, dia), l = []; if (n === mesDe(h)) l.push('racha30'); if (seguidos(marcas, h.id, dia) === 7) l.push('racha7'); if ([3, 7, 14, 30, 100, 365].includes(n)) l.push('dias' + n); return l;
 }
 export function delMes(mes, empieza) { // las casillas del calendario: null son los huecos de antes del 1
   const uno = mes + '-01', huecos = (semana(uno) - empieza + 7) % 7, l = Array(huecos).fill(null); for (let d = uno; d.startsWith(mes); d = mas(d, 1)) l.push(d); return l;

@@ -6,6 +6,7 @@ import * as A from './acompanante.js';
 import * as N from './nube.js';
 import * as C from './cuentas.js';
 import * as H from './hojas.js';
+import * as F from './frases.js';
 import * as L from './palitos.js';
 import * as Pro from './pro.js';
 import * as I from './intentos.js';
@@ -13,10 +14,17 @@ import { tarjeta } from './tarjeta.js';
 
 let vista = 'semana', dia = null, hoy = '', nombre = h => h.id, ancho = 0;
 const GESTO = { intensa: 'sillon', tranquila: 'brinda', enCurso: 'palmea', iguales: 'sillon', nada: 'brinda', mes: 'palmea', anio: 'sillon' }; // qué hace él con cada frase de cierre
-function cierre(r) { return !r.total ? r.cerrado ? 'nada' : 'iguales' : vista !== 'semana' ? vista : !r.cerrado ? 'enCurso' : r.intenso ? 'intensa' : 'tranquila'; }
+function cierre(r) { // de qué clase fue ese período
+   return !r.total ? r.cerrado ? 'nada' : 'iguales' : vista !== 'semana' ? vista : !r.cerrado ? 'enCurso' : r.intenso ? 'intensa' : 'tranquila';
+}
+const contar = dias => C.resumen(D.marcas, elegidos(), dias, D.ajustes.empezo || hoy, hoy);
+function dice(r, k, dias) { // las de esa clase se van turnando, un período cada una: así la de cada semana es siempre la misma, y no se repite hasta que pasaron todas
+  const l = [{ texto: t('cierre_' + k), gesto: GESTO[k] }, ...(r.cerrado ? F.de('fue:' + k, k === 'nada' && vista === 'semana' ? 'fue:nadaSemana' : '') : [])]; let n = 0; if (l.length < 2) return l[0];
+  for (let d = C.periodo(vista, C.primerDia(D.marcas, D.ajustes.empezo || hoy), semanaEmpieza)[0]; d < dias[0];) { const p = C.periodo(vista, d, semanaEmpieza); if (cierre(contar(p)) === k) n++; d = C.mas(p.at(-1), 1); } return l[n % l.length];
+}
 function mirar() { // todo lo que se ve, ya contado: lo usan la pantalla y la tarjeta
-  const dias = C.periodo(vista, dia, semanaEmpieza), r = C.resumen(D.marcas, elegidos(), dias, D.ajustes.empezo || hoy, hoy), k = cierre(r), fin = dias.at(-1) < hoy ? dias.at(-1) : hoy, f = r.firme && (habito(r.firme.id) || { id: r.firme.id }), e = C.evita(elegidos(), r.firme?.id, dias[0]);
-  return { ...r, vista, dias, frase: D.ajustes.frases ? t('cierre_' + k) : '', gesto: GESTO[k], titulo: vista === 'semana' ? rango(dias[0], dias[6]) : vista === 'mes' ? fecha(dias[0], { month: 'long', year: 'numeric' }) : dias[0].slice(0, 4),
+  const dias = C.periodo(vista, dia, semanaEmpieza), r = contar(dias), dijo = dice(r, cierre(r), dias), fin = dias.at(-1) < hoy ? dias.at(-1) : hoy, f = r.firme && (habito(r.firme.id) || { id: r.firme.id }), e = C.evita(elegidos(), r.firme?.id, dias[0]);
+  return { ...r, vista, dias, frase: D.ajustes.frases ? dijo.texto : '', gesto: dijo.gesto, titulo: vista === 'semana' ? rango(dias[0], dias[6]) : vista === 'mes' ? fecha(dias[0], { month: 'long', year: 'numeric' }) : dias[0].slice(0, 4),
     duelo: r.total ? t('duelo', { n: r.total }) : t('dueloCero'), empates: r.total && r.salteados ? t(r.salteados === 1 ? 'empate' : 'empates', { n: r.salteados }) : '', firme: f && { nombre: nombre(f), dice: `${r.firme.n} ${t(r.firme.n === 1 ? 'vez' : 'veces')}` },
     evita: e && { nombre: nombre(e), dice: `${H.EMPIEZA + Math.max(0, C.entre(D.ajustes.empezo || hoy, fin))} ${t('sinHacerlo')}` }, letras: vista === 'anio' ? Array.from({ length: 12 }, (_, i) => fecha(`2026-${String(i + 1).padStart(2, '0')}-01`, { month: 'narrow' })) : Array.from({ length: 7 }, (_, i) => H.letra((semanaEmpieza + i) % 7)) };
 }
