@@ -11,6 +11,7 @@ Object.assign(POSES, Mu.POSES);
 const RESPIRA = { calma: 1, duerme: 1, sillon: 1 }; // movimientos chicos y lentos: alcanza con pocos dibujos por segundo
 const VIDA = .45, TRAZOS = 3; // cuánto vibra el lápiz (el nivel 1 de las pruebas, el que eligió Roque) y cuántas veces por segundo cambia
 const esSueno = p => p?.startsWith('sueno-') ? p.slice(6) : null;
+const deBorde = p => p in Mu.MAS; // la hoja va de lado a lado de la pantalla: hay cosas que entran y salen
 let alTrazar = null, entera = false; export const cuandoTrace = f => { alTrazar = f; }; // la nubecita vibra al mismo ritmo
 const CORTE = /^(sueno|queja|cama|encama|antifaz|riega|ovejas|infla|conreloj|despertador|enpegada|pegada|espalda|tiende|.+-(cae|antifaz|duerme))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
 export function conCosas(e, p, t) { // le suma a la escena lo que usa en ese gesto, y dónde está en el segundo t
@@ -36,8 +37,8 @@ export function texturaDelFondo() { // el grano del papel, repetido en toda la a
   c.getContext('2d').putImageData(im, 0, 0); document.documentElement.style.setProperty('--grano', `url(${c.toDataURL()}) 0 0 / ${W / s}px`);
 }
 function medir() { // el sueño ocupa todo el ancho de la pantalla; él, no más de 360. Arriba de él sobra un poco de hoja, para que saltar o cambiar de tamaño no lo corte
-  const lugar = cv.parentElement, r = { width: lugar.offsetWidth, height: lugar.offsetHeight }, sue = !!esSueno(pose), enReloj = lugar.id === 'escenario' || lugar.id === 'fueEscena', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
-  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { crece = tam && W === w && !grande ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco
+  const lugar = cv.parentElement, r = { width: lugar.offsetWidth, height: lugar.offsetHeight }, sue = !!esSueno(pose), enReloj = lugar.id === 'escenario' || lugar.id === 'fueEscena', W = sue || deBorde(pose) ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
+  if (W < 60 || util < 60) return; const k = escenaPara(Math.min(360, W), util).k; if (!sue && k !== (crece ? crece.a : tam)) { crece = tam && W === w && !grande ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco
   if (W === w && H === h && sue === grande && !vieja) return; vieja = false; grande = sue;
   w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
   hoja = sue ? null : hojaNueva(w, h, s, true); if (hoja) { hoja.vida = VIDA; hoja.amp = 1.7 * VIDA; } else Su.soltar(); cv.width = sue ? w * s : hoja.W; cv.height = sue ? h * s : hoja.H; cv.style.width = w + 'px'; cv.style.height = h + 'px';
@@ -52,8 +53,8 @@ function pintar() {
   const d = hoja.revelar(); if (entera) { entera = false; cx.putImageData(hoja.img, 0, 0); } else if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
 }
 export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si no, cambia por corte
-  if (p === pose) return; const antesP = esSueno(pose) ? null : pose; pose = p; cv.classList.toggle('sueno', !!esSueno(p)); cambio = performance.now(); if (!!esSueno(p) !== grande) medir(); if (esSueno(p)) return mover(); if (antesP === null) Su.soltar(); const [g, q] = POSES[p];
-  if (!antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && Mu.sentado(p) === Mu.sentado(antesP) && !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae')) actor.gesto(g, t); else actor.corte(g, t);
+  if (p === pose) return; const antesP = esSueno(pose) ? null : pose; pose = p; cv.classList.toggle('sueno', !!esSueno(p)); cv.classList.toggle('deBorde', deBorde(p)); cambio = performance.now(); if (!!esSueno(p) !== grande || deBorde(p) !== deBorde(antesP)) medir(); if (esSueno(p)) return mover(); if (antesP === null) Su.soltar(); const [g, q] = POSES[p], enMedio = antesP && Personaje.GESTOS[POSES[antesP][0]].dura > t - actor.t0; // una reacción a medio hacer se corta de una vez, con todo lo que tenía alrededor
+  if (!antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && !enMedio && Mu.sentado(p) === Mu.sentado(antesP) && !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae')) actor.gesto(g, t); else actor.corte(g, t);
   mover();
 }
 export function alFinal() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto

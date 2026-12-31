@@ -3,12 +3,12 @@
 /* global Lapiz, Personaje, Acciones */
 import { taza, lecho } from './gestos.js';
 const { hash, smooth, curve, lerp } = Lapiz, { ovalo, cerrar, C } = Acciones, G = Personaje.GESTOS, Z = .8, ASIENTO = 56;
-const pulso = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t)), guino = t => { const n = Math.floor(t / 3.7), q = t - n * 3.7 - hash(n + 5) * 2; return q > .8 && q < .96 ? 1 : 0; };
-const pieza = (h, T, p, col, f, sd, o) => { h.relleno(p, { tapa: 1, white: 1 }); h.relleno(p, { agua: col, f }); T(cerrar(p), { w: 4.4, p: 2.2, seed: sd, wob: .5, tin: 3, tout: 5, ...o }); };
+export const pulso = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t)), guino = t => { const n = Math.floor(t / 3.7), q = t - n * 3.7 - hash(n + 5) * 2; return q > .8 && q < .96 ? 1 : 0; };
+export const pieza = (h, T, p, col, f, sd, o) => { h.relleno(p, { tapa: 1, white: 1 }); h.relleno(p, { agua: col, f }); T(cerrar(p), { w: 4.4, p: 2.2, seed: sd, wob: .5, tin: 3, tout: 5, ...o }); };
 
-const hundido = t => ({ zoom: Z, hop: ASIENTO, sy: .95 + .014 * Math.sin(t * 1.5), gordo: .02, fy: .63, aLx: -176, aLy: 86, aLm: 18, aRx: 176, aRy: 86, aRm: 18, hoS: 134, hoX: 110, dedos: 1, mw: 15, mc: .45, blush: .85, lidL: Math.max(.30, guino(t)), lidR: Math.max(.34, guino(t)) });
+export const hundido = t => ({ zoom: Z, hop: ASIENTO, sy: .95 + .014 * Math.sin(t * 1.5), gordo: .02, fy: .63, aLx: -176, aLy: 86, aLm: 18, aRx: 176, aRy: 86, aRm: 18, hoS: 134, hoX: 110, dedos: 1, mw: 15, mc: .45, blush: .85, lidL: Math.max(.30, guino(t)), lidR: Math.max(.34, guino(t)) });
 const TANDA = 6.4;
-function sillon(t) { // sentado, sin hacer nada: mira a un lado, suspira o se hunde un poco más
+export function sillon(t) { // sentado, sin hacer nada: mira a un lado, suspira o se hunde un poco más
   const n = Math.floor(t / TANDA), q = t % TANDA, k = hash(n * 13 + 4), s = hash(n * 3 + 1) > .5 ? 1 : -1, a = pulso(q, 2.4, 2.8, 4.4, 4.9), mira = k < .5 ? a : 0, sus = k >= .5 && k < .8 ? pulso(q, 2.4, 3, 3.2, 3.6) : 0, ex = k >= .5 && k < .8 ? pulso(q, 3.4, 3.7, 4.2, 5) : 0, pie = k >= .8 ? a * Math.max(0, Math.sin(q * 9)) : 0, b = hundido(t);
   return { ...b, sy: b.sy + .05 * sus - .05 * ex, gordo: b.gordo + .03 * ex, fx: 26 * mira * s, lx: 2 * mira * s, tilt: .03 * mira * s, mo: .22 * ex, mr: ex > .1 ? 1 : 0, cheek: .5 * sus, pie: 1.5 * pie, tuL: .05 * Math.sin(t * 1.1) - .15 * mira * s, tuD: .1 * ex };
 }
@@ -31,13 +31,13 @@ zapatillas.activo = t => t % 7 < 4;
 
 // ---------- el sillón: el respaldo y el asiento van atrás de él; los apoyabrazos, entre el cuerpo y las manos ----------
 const luz = (x0, x1) => x => .72 + .32 * smooth(x0, x1, x);
-function atras(h, Q, T) {
+export function atras(h, Q, T) {
   const f = luz(Q(-200, 0)[0], Q(200, 0)[0]); for (const s of [-1, 1]) T([Q(s * 176, 12), Q(s * 180, -7)], { w: 9, p: 2.6, seed: 2000 + s, wob: .2, tin: 1, tout: 1 });
   pieza(h, T, curve([[-172, 30], [-182, 150], [-170, 252], [-118, 290], [0, 300], [118, 290], [170, 252], [182, 150], [172, 30]].map(p => Q(...p)), false, 3), C.verde, f, 2002);
   T(curve([[-150, 120], [-154, 200], [-140, 250], [-100, 270], [0, 277], [100, 270], [140, 250], [154, 200], [150, 120]].map(p => Q(...p)), false, 3), { w: 2.6, p: 1.1, seed: 2003, wob: .8, tin: 10, tout: 14, cortes: .3 });
   pieza(h, T, curve([[-152, 8], [-154, 40], [-146, 62], [-60, 68], [60, 68], [146, 62], [154, 40], [152, 8], [0, 4]].map(p => Q(...p)), true, 3), C.verde, x => f(x) + .12, 2004);
 }
-function brazos(h, Q, T) {
+export function brazos(h, Q, T) {
   const f = luz(Q(-240, 0)[0], Q(240, 0)[0]); for (const s of [-1, 1]) {
     pieza(h, T, curve([[136, 8], [133, 70], [136, 104], [152, 126], [184, 134], [216, 126], [232, 102], [233, 60], [226, 8], [180, 3]].map(p => Q(s * p[0], p[1])), true, 3), C.verde, x => f(x) + .05, 2010 + s, { w: 4.6 });
     T(curve([[158, 98], [172, 112], [194, 112], [208, 96], [202, 80], [184, 76], [172, 86], [180, 96]].map(p => Q(s * p[0], p[1])), false, 2), { w: 2.8, p: 1.4, seed: 2014 + s, wob: .5, tin: 3, tout: 8 });
@@ -68,8 +68,10 @@ function manta(h, Q, k, t) { // lo que lo tapa: sube desde los pies hasta el mec
 
 export const GESTOS = { sillon, palmea, brinda, zapatillas, tiende }; Object.assign(G, GESTOS);
 export const POSES = { sillon: ['sillon', 1], palmea: ['palmea', 1.2], brinda: ['brinda', 1.5], zapatillas: ['zapatillas', 2], tiende: ['tiende', 5] };
-export const sentado = p => p in POSES && p !== 'tiende'; // comparten el sillón: de una a otra se pasa sin corte
+export const MAS = {}; // lo que se suma desde afuera: reacciones.js
+export const sentado = p => p in MAS || (p in POSES && p !== 'tiende'); // comparten el sillón: de una a otra se pasa sin corte
 export function conMuebles(e, p, t) {
+  if (MAS[p]) return MAS[p](e, t);
   const cafe = (h, M, T, k, P, delante) => { const a = Math.max(0, Math.min(1, (P.aRx - 44) / 158)); if (a > .06 !== delante) return; const m = Personaje.mano(P, 1), x = m[0] - lerp(44, 25, a), y = m[1] + 9 * a; taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); };
   if (sentado(p)) { const Q = (x, y) => [e.cx + x * e.k * Z, e.base - y * e.k * Z]; e.fondo = (h, _, T) => atras(h, Q, T);
     e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, P, t); brazos(h, Q, T); if (p === 'brinda') cafe(h, M, T, k, P, false); }; if (p === 'brinda') e.delante = (h, M, T, k, P) => cafe(h, M, T, k, P, true); } // la taza va con la mano derecha: entre las dos manos la tapan un poco; al brindar la otra la suelta y va por delante. Se mira dónde está el brazo de verdad, que llega un poco después que alza()
