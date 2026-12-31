@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'nahabit-reacciones-2', serie: 'habitos', nombre: 'Nahabit: las reacciones, 2', fecha: '31 de diciembre, 17:47', nota: 'Cambian tres: estirar, donde ahora quiere llegar al café; estudiar, con lentes y una rampa de libros; y meditar, que flota más alto. Las otras ocho siguen igual. Todavía no están en la app.' },
   { id: 'nomoni-4', serie: 'nomoni', nombre: 'Nomoni 4', fecha: '31 de diciembre, 13:15', nota: 'Al tomar café, la taza llega a la boca. Cómo nos fue se manda como un link: una página con él animado y las barras del mes, sin montos. Lo que se manda lleva el lugar del App Store. Para verla llena: Prueba, Llenar cuatro meses de ejemplo.' },
   { id: 'nahabit-reacciones-1', serie: 'habitos', nombre: 'Nahabit: las reacciones', fecha: '31 de diciembre, 12:58', nota: 'Lo que hace Nahabit cuando marcás cada hábito: once reacciones cortas, de día y de noche. Tocá una para verla y otra vez para repetirla. Todavía no están en la app.' },
   { id: 'nomoni-3', serie: 'nomoni', nombre: 'Nomoni 3', fecha: '31 de diciembre, 3:19', nota: 'Con el carrito lleno, nada lo tapa a él. El enano va a la derecha, apoyado y medio rotado, y de la armadura queda solo el casco con la pluma. Para ver llenarse el carrito: Prueba, Pasar diez días.' },
