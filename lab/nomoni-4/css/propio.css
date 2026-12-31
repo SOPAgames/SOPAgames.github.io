@@ -53,7 +53,7 @@ dialog.alta { max-height: calc(100dvh - 24px - env(safe-area-inset-top)); paddin
 #fueTotal { display: grid; justify-items: center; text-align: center; margin: 4px 0 10px; } #fueTotal b { font: 2.5rem/1.1 Cifras, var(--letra); } #fueTotal small { color: var(--suave); font-size: 1.05rem; }
 #fueBarras { background: var(--tarjeta); border-radius: 16px; border: 1.5px solid var(--raya); overflow: hidden; } #fueBarras:empty { display: none; } #fueBarras > li + li { border-top: 1px solid var(--raya); }
 #fueBarras > li > button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 9px; padding: 8px 14px 9px; text-align: left; font-size: 1.14rem; } #fueBarras > li > button .icono { color: var(--azul); } #fueBarras .lamina { grid-column: 1 / -1; } #fueBarras .renglones { border: 0; border-top: 1px solid var(--raya); border-radius: 0; background: var(--hundido); }
-.lamina { display: block; width: 100%; background: 0 0 / 100% 300% no-repeat; animation: vive 1s step-end infinite; } .reparto { margin: 8px 0 12px; } .reparto li { display: grid; grid-template-columns: 8.4rem 1fr; align-items: center; min-height: 34px; line-height: 1.1; }
+.lamina { display: block; width: 100%; background: 0 0 / 100% 300% no-repeat; animation: vive 1s step-end infinite; } .reparto { margin: 8px 0 12px; } .reparto li { display: grid; grid-template-columns: 9.4em 1fr; align-items: center; min-height: 34px; line-height: 1.1; }
 nav button { min-width: 0; } nav span { white-space: nowrap; }
 
 @media (max-height: 780px) { #hoy #piensa { min-height: 86px; } #numeros > * { min-height: 56px; } #movidas { max-height: 40%; } .categorias button { min-height: 66px; } .tecla { min-height: 48px; } #fue .escenario { height: 140px; } }
