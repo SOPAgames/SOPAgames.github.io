@@ -1,7 +1,7 @@
 // Lo que queda guardado: ajustes, etiquetas, la sesión en curso y el historial partido por mes.
 import * as P from './puente.js';
 export const COLORES = ['#4d63c4', '#d9603f', '#2a9d8f', '#c4850f', '#8b4fb3', '#6a9a2a']; // probados para daltonismo en este orden
-const AJUSTES = { reloj: 'r1', sonido: null, volumen: .6, campana: true, idioma: 'auto', aspecto: 'dia', pago: null }, RELOJ = { nombre: '', modo: 'pomodoro', cuenta: 25, pomo: { trabajo: 25, corto: 5, largo: 15, cada: 4 } }; // reloj: cuál se está mirando
+const AJUSTES = { reloj: 'r1', sonido: null, volumen: .6, campana: true, idioma: 'auto', aspecto: 'dia', pago: null, ofrecido: false }, RELOJ = { nombre: '', modo: 'pomodoro', cuenta: 25, pomo: { trabajo: 25, corto: 5, largo: 15, cada: 4 } }; // reloj: cuál se está mirando. ofrecido: si ya vio la versión completa después de un sueño
 export const D = { ajustes: null, relojes: [], etiquetas: [], curso: null, historial: new Map(), falla: null };
 
 // Gratis: un reloj, elegir cuánto dura la concentración, un sueño, un sonido y el registro de la semana. Lo que alguien ya cargó no se borra nunca: se esconde, y vuelve al pagar
