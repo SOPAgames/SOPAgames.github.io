@@ -71,7 +71,7 @@ function ver() {
   vueltas = [hecha ? duracion(hecha.dur) : '', !esPomo ? '' : s && !descansando ? t('vueltaVa', { n: enVuelta + 1, m: pm.cada }) : falta ? t(falta === 1 ? 'falta' : 'faltan', { n: falta }) : ''].filter(Boolean).join('\n'); hora();
   const e = etiqueta(hecha ? hecha.etiqueta : s ? s.etiqueta : r.etiqueta);
   $('que').hidden = !!descansando || (!pago() && !suelto); $('que').firstElementChild.hidden = !pago(); $('sonido').hidden = !!hecha || !!descansando;
-  const [bola, quien, modo] = $('que').children; bola.style.background = COLORES[e?.color ?? 0]; quien.textContent = pago() ? r.nombre || e?.nombre || '' : ''; modo.textContent = suelto ? t(r.modo) : ''; // un solo botón: de qué es, y cómo cuenta
+  const [bola, quien, modo] = $('que').children; bola.style.background = COLORES[e?.color ?? 0]; quien.textContent = pago() ? r.nombre || e?.nombre || t('etiqueta') : ''; modo.textContent = suelto ? t(r.modo) : ''; // un solo botón: de qué es, y cómo cuenta
   $('sonido').classList.toggle('suena', !!son); $('sonido').setAttribute('aria-label', `${t('sonido')}: ${t(son || 'silencio')}`);
   const [uno, f1, dos, f2] = s ? s.estado === 'pausa' ? [t('seguir'), seguir, t('terminar'), terminar] : descansando ? [t('saltar'), terminar] : [t('pausar'), pausar]
     : hecha ? c.descansa ? [t(M.tramoDeDescanso(ciclo, pm) === 'largo' ? 'descansarLargo' : 'descansar'), () => arrancar(M.tramoDeDescanso(ciclo, pm)), t('saltarChico'), listo] : [t('listo'), listo] : [t(en ? 'cambiar' : 'empezar'), () => arrancar()];
