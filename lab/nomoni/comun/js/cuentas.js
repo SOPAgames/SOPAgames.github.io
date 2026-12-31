@@ -18,8 +18,9 @@ export function fijosDe(fijos, datos, mes, tope = Infinity) { // tope: cuántos 
     l.push({ id: f.id, tipo: f.tipo, clase: f.clase, nombre: p ? p.n : f.nombre, monto: p ? p.m : f.monto, dia: diaEn(mes, f.dia), pago: p ? p.d : null, cerrado });
   }
   for (const [id, p] of Object.entries(tildes)) if (!fijos.some(f => f.id === id)) l.push({ id, tipo: p.t, clase: p.k, nombre: p.n, monto: p.m, dia: p.d, pago: p.d, cerrado: false });
-  return l.sort((a, b) => a.dia < b.dia ? -1 : a.dia > b.dia ? 1 : 0);
+  return primeroEntra(l);
 }
+export const primeroEntra = l => ['ingreso', 'gasto'].flatMap(t => l.filter(x => x.tipo === t)); // en toda la app va primero lo que entra y después lo que sale, y adentro, como se fueron cargando
 const suma = (l, f = x => x.monto) => l.reduce((n, x) => n + f(x), 0);
 export function resumen(fijos, datos, mes, tope, limite) { // limite: el tope de gasto que puso para el mes. Si hay sueldo, manda el sueldo
   const lista = fijosDe(fijos, datos, mes, tope), van = lista.filter(x => !x.cerrado || x.pago), gastos = suma(datos?.g || [], g => g.m), de = (t, pago) => suma(van.filter(x => x.tipo === t && !!x.pago === pago));

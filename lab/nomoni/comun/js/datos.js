@@ -5,7 +5,7 @@ export const CATEGORIAS = ['super', 'afuera', 'transporte', 'casa', 'compras', '
 export const CLASES = ['alquiler', 'luz', 'agua', 'internet', 'telefono', 'suscripcion', 'gimnasio', 'seguro']; // los fijos que se ofrecen, con "fijo_" adelante; además están "sueldo" y "otro"
 // Qué va gratis: anotar sin límite, tres gastos fijos, los ingresos fijos, y este mes y el anterior en "Cómo nos fue". En la completa, todos los fijos y todos los meses.
 export const FIJOS_GRATIS = 3, MESES_GRATIS = 1, FRASES_PAGAS = [];
-const AJUSTES = { aspecto: 'dia', frases: true, idioma: null, moneda: null, tope: 0, empezo: null, visto: null, pago: null, ofrecido: false, vioFue: false }; // moneda e idioma: null, los del teléfono; pago: qué plan tiene; ofrecido y vioFue: si ya vio la pantalla de pago al empezar y en "Cómo nos fue"
+const AJUSTES = { aspecto: 'dia', frases: true, idioma: null, moneda: null, tope: 0, empezo: null, visto: null, pago: null, ofrecido: false, vioFue: false, aperturas: 0 }; // moneda e idioma: null, los del teléfono; pago: qué plan tiene; ofrecido y vioFue: si ya vio la pantalla de pago al empezar y en "Cómo nos fue"; aperturas: de cuántas viene, que dice qué cae en el carrito
 export const D = { ajustes: { ...AJUSTES }, fijos: [], meses: new Map(), falla: null };
 export async function cargar() {
   D.ajustes = { ...AJUSTES, ...await P.leer('ajustes') }; D.fijos = await P.leer('fijos') || []; D.meses = new Map();

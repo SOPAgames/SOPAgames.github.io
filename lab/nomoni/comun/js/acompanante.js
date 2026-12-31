@@ -1,18 +1,18 @@
-// El personaje. PROVISORIO. Es copia del de Napodoro, y lo propio de esta app está en sillon.js: acá solo se lo suma (buscar "Mu.").
+// El personaje. PROVISORIO. Es copia del de Napodoro, y lo propio de esta app está en carrito.js: acá solo se lo suma (buscar "Mu.").
 // La app solo le dice qué pasó (mostrar), y esta pieza decide cómo se ve. Se puede cambiar entera sin tocar lo demás.
 /* global Lapiz, Personaje */
 import * as Asp from './aspecto.js';
 import * as Su from './suenos.js';
 import { taza, lecho, planta, regadera, almohada, USA } from './gestos.js';
-import * as Mu from './sillon.js';
+import * as Mu from './carrito.js';
 export const POSES = { calma: ['calma', 1.2], duerme: ['duerme', 1.8], pausa: ['rasca', 2], cafe: ['cafe', 1], estira: ['estira', 1.2], riega: ['riega', 3], fideos: ['fideos', 5], pajaro: ['pajaro', 6], baila: ['baila', 1], lee: ['lee', 2], yoyo: ['yoyo', 8], ovejas: ['ovejas', 12], infla: ['infla', 12], conreloj: ['conreloj', 2], despertador: ['despertador', 9], enpegada: ['enpegada', 2], pegada: ['pegada', 9], espera: ['espera', 2], espalda: ['espalda', 4], antifaz: ['antifaz', 9], cae: ['cae', 9], encama: ['encama', 9], cama: ['cama', 9], vuelta: ['vuelta', 9], queja: ['quejoso', 5.3], sueno: ['cuenta', 1.5], contento: ['contento', 1.5] }; // gesto, y el momento que mejor lo muestra
 for (const x of ['duerme', 'antifaz', 'cae']) for (const y of ['contento', 'sobresalto']) POSES[`${y}-${x}`] = [`${y}-${x}`, 9]; // cómo se despierta, según cómo se había dormido
 Object.assign(POSES, Mu.POSES);
-const RESPIRA = { calma: 1, duerme: 1, sillon: 1 }; // movimientos chicos y lentos: alcanza con pocos dibujos por segundo
+const RESPIRA = { calma: 1, duerme: 1, carrito: 1 }; // movimientos chicos y lentos: alcanza con pocos dibujos por segundo
 const VIDA = .45, TRAZOS = 3; // cuánto vibra el lápiz (el nivel 1 de las pruebas, el que eligió Roque) y cuántas veces por segundo cambia
 const esSueno = p => p?.startsWith('sueno-') ? p.slice(6) : null;
 let alTrazar = null, entera = false; export const cuandoTrace = f => { alTrazar = f; }; // la nubecita vibra al mismo ritmo
-const CORTE = /^(sueno|queja|cama|encama|antifaz|riega|ovejas|infla|conreloj|despertador|enpegada|pegada|espalda|tiende|.+-(cae|antifaz|duerme))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
+const CORTE = /^(sueno|queja|cama|encama|antifaz|riega|ovejas|infla|conreloj|despertador|enpegada|pegada|espalda|.+-(cae|antifaz|duerme))$/; // lo que no se puede transformar en otra cosa empieza y termina por corte
 export function conCosas(e, p, t) { // le suma a la escena lo que usa en ese gesto, y dónde está en el segundo t
   for (const z in USA[p]) e[z] = (H, M, T, k, P) => USA[p][z](H, M, T, k, P, t);
   if (p === 'cafe') e.encima = (H, M, T, k, P) => taza(H, M, T, k, P, t); if (p === 'cama' || p === 'encama') e.fondo = (H, Q, T, k) => lecho(H, Q, T, k, p === 'cama' ? 1 - Lapiz.smooth(.75, 1, t) : 1); if (p.endsWith('cae')) e.fondo = (H, Q, T, k) => almohada(H, Q, T, k, t, p.split('-')[0]);
@@ -53,7 +53,7 @@ function pintar() {
 }
 export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si no, cambia por corte
   if (p === pose) return; const antesP = esSueno(pose) ? null : pose; pose = p; cv.classList.toggle('sueno', !!esSueno(p)); cambio = performance.now(); if (!!esSueno(p) !== grande) medir(); if (esSueno(p)) return mover(); if (antesP === null) Su.soltar(); const [g, q] = POSES[p];
-  if (!antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && Mu.sentado(p) === Mu.sentado(antesP) && !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae')) actor.gesto(g, t); else actor.corte(g, t);
+  if (!antesP) { actor.gesto(g, RESPIRA[p] ? t : t - q); actor.asentar(t); } else if (seguido && Mu.conCarrito(p) === Mu.conCarrito(antesP) && !(CORTE.test(p) || CORTE.test(antesP) || antesP === 'cae')) actor.gesto(g, t); else actor.corte(g, t);
   mover();
 }
 export function alFinal() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto
@@ -65,5 +65,5 @@ function cuadro(yo) { // no se congela nunca mientras se ve. La batería se cuid
   t += dt; actor.avanzar(dt, t); pintar();
   const costo = performance.now() - ya; if (costo > 90 && tope > 2) { tope = 2; w = 0; medir(); }
   if (!seVe()) return; const activo = Personaje.GESTOS[POSES[pose]?.[0]]?.activo, enSueno = esSueno(pose), doble = (activo ? activo(t - actor.t0) : !RESPIRA[pose]) || ya - cambio < 1200; // al cambiar de pose y en los gestos grandes, dos dibujos por trazo
-  reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(10, 1000 / (crece ? 30 : enSueno ? 20 : doble ? 12 : 6) - costo - 8, costo * (enSueno ? .6 : 1.5))); // en los sueños, 20: con 12 los rayos de la bici caían casi en el mismo lugar en cada dibujo, y la rueda parecía quieta. Y en un teléfono lento descansa más de lo que trabaja
+  reloj = setTimeout(() => requestAnimationFrame(() => cuadro(yo)), Math.max(10, 1000 / (crece ? 30 : enSueno ? 20 : Mu.cayendo() ? 24 : doble ? 12 : 6) - costo - 8, costo * (enSueno ? .6 : 1.5))); // en los sueños, 20: con 12 los rayos de la bici caían casi en el mismo lugar en cada dibujo, y la rueda parecía quieta. Y en un teléfono lento descansa más de lo que trabaja
 }
