@@ -70,8 +70,9 @@ export const GESTOS = { sillon, palmea, brinda, zapatillas, tiende }; Object.ass
 export const POSES = { sillon: ['sillon', 1], palmea: ['palmea', 1.2], brinda: ['brinda', 1.5], zapatillas: ['zapatillas', 2], tiende: ['tiende', 5] };
 export const sentado = p => p in POSES && p !== 'tiende'; // comparten el sillón: de una a otra se pasa sin corte
 export function conMuebles(e, p, t) {
+  const cafe = (h, M, T, k, P, delante) => { const a = Math.max(0, Math.min(1, (P.aRx - 44) / 158)); if (a > .06 !== delante) return; const m = Personaje.mano(P, 1), x = m[0] - lerp(44, 25, a), y = m[1] + 9 * a; taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); };
   if (sentado(p)) { const Q = (x, y) => [e.cx + x * e.k * Z, e.base - y * e.k * Z]; e.fondo = (h, _, T) => atras(h, Q, T);
-    e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, P, t); brazos(h, Q, T); if (p === 'brinda') { const m = Personaje.mano(P, 1), x = m[0] - lerp(44, 22, alza(t)), y = m[1] + 6 * alza(t); taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); } }; } // la taza va con la mano derecha: al brindar la otra la suelta
+    e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, P, t); brazos(h, Q, T); if (p === 'brinda') cafe(h, M, T, k, P, false); }; if (p === 'brinda') e.delante = (h, M, T, k, P) => cafe(h, M, T, k, P, true); } // la taza va con la mano derecha: entre las dos manos la tapan un poco; al brindar la otra la suelta y va por delante. Se mira dónde está el brazo de verdad, que llega un poco después que alza()
   if (p === 'tiende') { const z = e.k * CAMA; e.cx += 82 * z; const Q = (x, y) => [e.cx + x * z, e.base - y * z]; e.fondo = (h, q, T, k) => lecho(h, q, T, k, 1); e.delante = h => manta(h, Q, z, t); }
   return e;
 }

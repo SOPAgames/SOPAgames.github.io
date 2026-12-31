@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'habitos-6', serie: 'habitos', nombre: 'Nahabit 6', fecha: '31 de diciembre, 1:30', nota: 'Al abrir un hábito, Nahabit va arriba de todo: con su escena, si ya la ganaste, o en el sillón con una excusa distinta para cada uno. Mandar abre una página con el lugar del App Store. En el brindis, la taza va por delante de la mano.' },
   { id: 'nomoni-2', serie: 'nomoni', nombre: 'Nomoni 2', fecha: '31 de diciembre, 1:12', nota: 'Deja el sillón y sale con el carrito, que se llena con los días del mes. Pagado, pendiente y te quedaría llevan color, y siempre va primero lo que entra. Para ver llenarse el carrito: Prueba, Pasar diez días.' },
   { id: 'focus-21', serie: 'app', nombre: 'Napodoro 21', fecha: '31 de diciembre, 1:04', nota: 'La tormenta suma un poco de viento, por debajo de la lluvia. En los ajustes del Pomodoro, ahora dice Descanso largo cada.' },
   { id: 'focus-20', serie: 'app', nombre: 'Napodoro 20', fecha: '30 de diciembre, 21:18', nota: 'Lluvia, olas y viento rehechos, y una tormenta con truenos. El pop up sale por segunda vez al despertarlo del primer sueño: en Prueba, Primer sueño. En los ajustes del Pomodoro, los dos últimos cambian de lugar.' },
