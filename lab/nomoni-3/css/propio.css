@@ -1,0 +1,62 @@
+/* Lo propio de esta app. El resto (estructura.css, piel.css, letra.css) es copia de Napodoro. */
+h1, h2, h3, b { font-weight: 400; margin: 0; } em { font-style: normal; font-family: Cifras, var(--letra); }
+.ayuda { text-align: center; text-wrap: balance; padding: 2px 10px 12px; }
+#nota { top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); } dialog #nota { bottom: calc(20px + env(safe-area-inset-bottom)); } /* abajo, para no tapar lo que él dice */
+
+/* Este mes */
+#hoy { display: flex; flex-direction: column; align-items: center; padding-bottom: 10px; }
+#hoy #piensa { min-height: 112px; margin-top: 0; align-items: flex-end; } #hoy .escenario { flex: 1 1 0; min-height: 124px; }
+#cualMes { align-self: flex-start; font-size: 1.12rem; color: var(--suave); padding: 4px 4px 3px; }
+#numeros { flex: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 7px; }
+#numeros > * { min-width: 0; min-height: 62px; border-radius: 16px; background: var(--tarjeta); border: 1.5px solid var(--raya); display: grid; place-items: center; padding: 5px 4px 6px; text-align: center; }
+#numeros span { display: grid; gap: 1px; } #numeros small { font-size: 1rem; line-height: 1.15; color: var(--suave); } #numeros b { font: 1.32rem/1.15 Cifras, var(--letra); white-space: nowrap; justify-self: center; }
+:root { --verdeAgua: #dfecd3; --salmon: #f9ddd3; --celeste: #d9e5f5; } :root[data-noche] { --verdeAgua: #3c4b3b; --salmon: #5c433e; --celeste: #394963; } /* lavados a propósito: el pendiente no es una alarma */
+#numeros .pagado { background: var(--verdeAgua); border-color: color-mix(in srgb, var(--verdeAgua) 86%, #4d7a33); } #numeros .pendiente { background: var(--salmon); border-color: color-mix(in srgb, var(--salmon) 86%, #b3402f); } #numeros .queda { background: var(--celeste); border-color: color-mix(in srgb, var(--celeste) 86%, #4d63c4); } #numeros :is(.pagado, .pendiente, .queda) small { color: inherit; opacity: .8; } #numeros .queda b { font-size: 1.62rem; } #numeros .queda.falta b { font: 1.2rem/1.2 var(--letra); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+#movidas { flex: 0 1 auto; width: 100%; max-height: 44%; overflow: hidden auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; margin-top: 5px; padding: 0 0 8px; } #movidas > .suave { padding: 0 4px 6px; }
+#anotar { margin-top: 4px; }
+.titulo { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 6px 4px 0; } .titulo h2, #elegir h2, #hoja .grupo + h2, #adentro > h2 { font-size: 1.12rem; color: var(--suave); } .titulo .enlace { margin: -6px -8px; color: var(--azul); } .titulo em { color: var(--suave); }
+.colgados { width: 100%; min-height: 46px; margin-top: 8px; padding: 6px 14px; border-radius: 16px; border: 1.5px dashed var(--raya); color: var(--azul); line-height: 1.2; text-wrap: balance; }
+
+/* un renglón: un fijo, con su círculo para tildar, o un gasto, con el dibujo de su categoría */
+.renglones { background: var(--tarjeta); border: 1.5px solid var(--raya); border-radius: 16px; overflow: hidden; } .renglones li { display: flex; align-items: stretch; } .renglones li + li { border-top: 1px solid var(--raya); }
+.renglones .rotulo { padding: 5px 14px 3px; background: var(--hundido); } .rotulo h3 { font-size: .98rem; line-height: 1.2; color: var(--suave); }
+.datos { flex: 1; min-width: 0; min-height: 54px; display: flex; align-items: center; gap: 10px; padding: 4px 14px 5px 0; text-align: left; } .gasto .datos, .cerrada .datos { padding-left: 14px; }
+.datos > span:not(.icono) { flex: 1; min-width: 0; display: grid; } .datos b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.14rem; line-height: 1.3; } .datos small { color: var(--suave); font-size: .95rem; line-height: 1.15; } .datos em { flex: none; font-size: 1.14rem; }
+.tic { flex: none; width: 56px; display: grid; place-items: center; } .tic svg { width: 31px; height: 31px; stroke-width: 1.7; } .aro { stroke: var(--suave); } .si { stroke-width: 2.6; opacity: 0; } .hecho .aro { stroke: var(--azul); fill: color-mix(in srgb, var(--azul) 18%, transparent); } .hecho .si { opacity: 1; stroke: var(--azul); }
+.cerrada .datos { color: var(--suave); } .recien { animation: recien 2.4s ease-out; } @keyframes recien { from { background: color-mix(in srgb, var(--azul) 26%, transparent); } }
+.icono { flex: none; display: grid; place-items: center; } .icono svg { width: 27px; height: 27px; stroke-width: 1.7; } .puntos svg { stroke-width: 1.8; } .gasto .icono { color: var(--azul); }
+@media (prefers-reduced-motion: no-preference) { .hecho .si { stroke-dasharray: 1; animation: tilda .32s ease-out; } @keyframes tilda { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } }
+
+/* anotar: el monto, en qué, y los números abajo, al alcance del pulgar */
+dialog.alta { max-height: calc(100dvh - 24px - env(safe-area-inset-top)); padding: 8px 14px calc(12px + env(safe-area-inset-bottom)); } .alta .tapa { margin: 0 6px 2px; } #titulo { font-size: 1.5rem; }
+.cuanto { position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; margin-bottom: 8px; } .monto { font: 3.1rem/1.1 Cifras, var(--letra); white-space: nowrap; } .monto[data-largo='2'] { font-size: 2.35rem; } .monto[data-largo='3'] { font-size: 1.7rem; } .monto.vacio { color: var(--suave); opacity: .55; }
+.cuando { position: absolute; right: 4px; top: 50%; translate: 0 -50%; min-width: 58px; min-height: 40px; display: grid; place-items: center; padding: 0 12px; border: 1.5px solid var(--raya); border-radius: 20px; background: var(--tarjeta); color: var(--suave); } .cuando input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .cuanto:has(.cuando) .monto { max-width: calc(100% - 150px); }
+.cuanto:has(.cuando) .monto[data-largo='2'] { font-size: 1.95rem; } .cuanto:has(.cuando) .monto[data-largo='3'] { font-size: 1.4rem; }
+.falta { animation: falta .4s; } @keyframes falta { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+.categorias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; transition: opacity .2s; } .categorias.espera { opacity: .5; }
+.categorias button { min-height: 72px; border-radius: 14px; border: 1.5px solid var(--raya); background: var(--tarjeta); display: grid; grid-template-rows: 30px 1fr; justify-items: center; align-items: center; padding: 6px 1px 5px; } .categorias button > span:last-child { font-size: .81rem; line-height: 1.04; text-align: center; max-width: 100%; } .categorias .icono { color: var(--azul); } .categorias button[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); } .categorias button[aria-pressed=true] .icono { color: inherit; } .categorias button:active { background: var(--hundido); }
+.tecla, .categorias button, .tic { -webkit-user-select: none; user-select: none; }
+.teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .tecla { min-height: 52px; border-radius: 14px; background: var(--hundido); font: 1.7rem/1 Cifras, var(--letra); display: grid; place-items: center; } .tecla:active { background: var(--raya); } .tecla i { display: grid; } .tecla svg { width: 28px; height: 28px; }
+#adentro .teclas + .boton { margin-top: 12px; } .peligro { color: var(--rojo); } .fila input[type=text] { flex: 1; color: var(--tinta); }
+
+/* elegir los fijos, Fijos y Ajustes */
+#elegir, #fijos, #ajustes, #fue { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 20px; } #elegir h1, #fijos h1, #ajustes h1, #fue h1 { font-size: 1.6rem; margin: 6px 0 4px; min-height: 44px; display: flex; align-items: center; } #elegir h1 + p { margin-bottom: 12px; text-wrap: balance; }
+#elegir h2, #adentro > h2 { padding: 0 4px 5px; } .grupo > .fila { font-size: 1.14rem; } .fila.cerrada { color: var(--suave); } .fila .mas { width: 26px; height: 30px; padding: 0; text-align: center; font-style: normal; color: var(--azul); } .elegidos { border: 2px solid var(--tinta); } .fila.final { border-top: 2px solid var(--tinta) !important; font-size: 1.3rem; }
+#fijos .renglones { margin-bottom: 8px; } #fijos .boton { display: block; margin: 14px auto 10px; } #ajustes .ayuda { margin-top: -6px; } #ajustes .grupo:last-of-type + .ayuda { margin-top: 0; }
+#pie { flex: none; width: 100%; max-width: 480px; margin: 0 auto; padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; border-top: 1px solid var(--raya); }
+#bienvenida .lema { text-wrap: balance; padding-bottom: 12px; } .nube.titulo i { font-style: normal; } .nube.titulo i + i { color: #8b838d; }
+#proNube { font-size: 1.2rem; line-height: 1.25; } #proNube.nube span { max-width: 12.4rem; } #pro.pagado #proNube { margin-top: auto; } #pro.pagado #proEscena { margin-top: 0; } #pro .lleva { font-size: 1.08rem; } #proCerrar { position: fixed; left: max(12px, calc(50vw - 228px)); } .planes b { white-space: nowrap; } /* la X se ve igual que en Napodoro, y no se va si la pantalla se desliza: es la única salida */
+
+/* Cómo nos fue */
+.cabeza { display: flex; align-items: center; justify-content: space-between; } #fue .periodo { margin: -4px -10px 0; } #fue h3 { font-size: 1.2rem; }
+#fue { position: relative; display: flex; flex-direction: column; } #fue > * { flex: none; } #fue .escenario { height: 170px; max-height: 170px; margin-bottom: 4px; } #fueNube { position: relative; z-index: 1; align-self: center; text-align: center; text-wrap: balance; font-size: 1.2rem; line-height: 1.25; min-height: 0; } #fueNube.nube { padding: 8px 8px 26px; margin-bottom: -10px; } #fueNube.nube span { padding: 9px 20px; max-width: 18.5rem; }
+#fueTotal { display: grid; justify-items: center; text-align: center; margin: 4px 0 10px; } #fueTotal b { font: 2.5rem/1.1 Cifras, var(--letra); } #fueTotal small { color: var(--suave); font-size: 1.05rem; }
+#fueBarras { background: var(--tarjeta); border-radius: 16px; border: 1.5px solid var(--raya); overflow: hidden; } #fueBarras:empty { display: none; } #fueBarras > li + li { border-top: 1px solid var(--raya); }
+#fueBarras > li > button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 9px; padding: 8px 14px 9px; text-align: left; font-size: 1.14rem; } #fueBarras > li > button .icono { color: var(--azul); } #fueBarras .lamina { grid-column: 1 / -1; } #fueBarras .renglones { border: 0; border-top: 1px solid var(--raya); border-radius: 0; background: var(--hundido); }
+.lamina { display: block; width: 100%; background: 0 0 / 100% 300% no-repeat; animation: vive 1s step-end infinite; } .tarjeta { display: block; max-width: min(300px, 100%); max-height: 56dvh; margin: 0 auto 12px; border-radius: 14px; border: 1.5px solid var(--raya); }
+nav button { min-width: 0; } nav span { white-space: nowrap; }
+
+@media (max-height: 780px) { #hoy #piensa { min-height: 86px; } #numeros > * { min-height: 56px; } #movidas { max-height: 40%; } .categorias button { min-height: 66px; } .tecla { min-height: 48px; } #fue .escenario { height: 140px; } }
+@media (max-height: 620px) { .tarjeta { max-height: 44dvh; } #hoy .escenario { min-height: 96px; } #cualMes { display: none; } #numeros { margin-top: 4px; } .cuanto { min-height: 50px; margin-bottom: 4px; } .monto { font-size: 2.5rem; } .categorias { margin-bottom: 7px; } .categorias button { min-height: 60px; grid-template-rows: 26px 1fr; padding: 3px 1px; } .tecla { min-height: 43px; } }
+@media (max-height: 460px) { #hoy #piensa, #hoy .escenario { display: none; } #movidas { max-height: none; } }
+@media (max-width: 360px) { #globo.nube span { max-width: 14.6rem; } #proNube.nube { margin-left: 40px; } #proNube.nube span { padding: 12px 16px; } #proTexto, .lleva { font-size: 1rem; } #proTexto .boton { font-size: 1.2rem; } .categorias { gap: 4px; } .categorias button > span:last-child { font-size: .74rem; } nav { font-size: .8rem; } #numeros small { font-size: .9rem; } }

@@ -20,10 +20,10 @@ const golpe = () => { const c = caida() - CAE; return c > 0 && c < 1.2 ? Math.ex
 
 // ---------- él ----------
 const TANDA = 6.8, empuje = t => { const q = t % TANDA; return q < 2 ? 0 : smooth(2, 3.3, q) - smooth(4.1, 5.8, q); }, rodando = t => { const q = t % TANDA; return pulso(q, 1.95, 2.2, 3.2, 3.5) + .7 * pulso(q, 4.1, 4.4, 5.5, 5.9); };
-const parado = t => { // la mano derecha en la manija; con el carrito lleno queda pegado a la pila, que le tapa un ojo, y cada tanto se asoma por el costado
-  const ll = smooth(4.5, TOPE, cuantas), e = empuje(t), va = rodando(t), q = t % (TANDA * 2), asoma = ll * pulso(q, 6.9, 7.4, 9.6, 10.2), c = caida(), arriba = c > -.5 && c < CAE ? 1 : 0, paso = va * Math.sin(t * 9), tapado = ll * (1 - asoma), lean = .035 * va + .02 * e + .10 * tapado - .10 * asoma, cerca = 14 * ll;
-  return { zoom: Z, dx: (LUGAR + cerca) / Z + 11 * e, sy: 1 + .012 * Math.sin(t * 1.7) - .02 * va, lean, tilt: -.06 * asoma, hop: 2.2 * Math.abs(paso), pie: Math.max(0, paso), fy: .645, fx: 22 - 34 * asoma, lx: 1.7 - .4 * asoma, ly: .1 - 1.3 * arriba,
-    aLx: -132, aLy: 80 + 4 * paso, aLm: 28, aRx: 172 - 135 * lean - cerca / Z, aRy: 168, aRm: 18, hoS: 138, hoX: 108, dedos: 1, mw: 15 - 3 * tapado, mc: .45 - .4 * tapado, blush: .85, brow: Math.max(.9 * arriba, .9 * asoma), browY: 5 * arriba + 3 * asoma, lidL: Math.max(arriba ? 0 : .30, guino(t)), lidR: Math.max(arriba ? 0 : .34, guino(t)), tuL: -.12 * va + .05 * Math.sin(t * 1.1) };
+const parado = t => { // la mano derecha en la manija
+  const e = empuje(t), va = rodando(t), c = caida(), arriba = c > -.5 && c < CAE ? 1 : 0, paso = va * Math.sin(t * 9), lean = .035 * va + .02 * e;
+  return { zoom: Z, dx: LUGAR / Z + 11 * e, sy: 1 + .012 * Math.sin(t * 1.7) - .02 * va, lean, hop: 2.2 * Math.abs(paso), pie: Math.max(0, paso), fy: .645, fx: 22, lx: 1.7, ly: .1 - 1.3 * arriba,
+    aLx: -132, aLy: 80 + 4 * paso, aLm: 28, aRx: 172 - 135 * lean, aRy: 168, aRm: 18, hoS: 138, hoX: 108, dedos: 1, mw: 15, mc: .45, blush: .85, brow: .9 * arriba, browY: 5 * arriba, lidL: Math.max(arriba ? 0 : .30, guino(t)), lidR: Math.max(arriba ? 0 : .34, guino(t)), tuL: -.12 * va + .05 * Math.sin(t * 1.1) };
 };
 function carrito(t) { // empuja un poco, la rueda se le va, lo trae de vuelta y la mira
   const q = t % TANDA, n = Math.floor(t / TANDA), b = parado(t), rueda = pulso(q, 3, 3.3, 4, 4.3), aVos = pulso(q, 5.9, 6.1, 6.6, 6.8) * (hash(n * 7 + 3) > .4 ? 1 : 0);
@@ -79,11 +79,12 @@ const COSAS = {
     pieza(h, T, forma(R, [[-46, 30], [-50, 66], [-38, 96], [-34, 118], [-48, 122], [-64, 112], [-74, 122], [-70, 144], [-46, 154], [-20, 144], [-10, 120], [-14, 92], [-24, 66], [-20, 36]]), ROSA, luz(R, -70, -10, .85, .3), 2133);
     pieza(h, T, forma(R, [[-68, 140], [-84, 134], [-92, 116], [-86, 104], [-78, 114], [-68, 120]]), CREMA, () => .5, 2134, { w: 3.4 }); h.relleno(forma(R, [[-91, 118], [-92, 110], [-86, 104], [-79, 113], [-82, 119]]), { add: 2 }); punto(h, R, -53, 135, 2.6 * R.k);
   },
-  armadura(h, T, R) {
-    pieza(h, T, forma(R, [[-46, 0], [-52, 40], [-42, 62], [-14, 70], [14, 70], [42, 62], [52, 40], [46, 0]]), METAL, luz(R, -50, 50, .65, .45), 2140); trazo(T, R, [[0, 66], [3, 34], [0, 4]], 2141, { p: 1.2 });
-    pieza(h, T, forma(R, [[4, 136], [-6, 156], [8, 176], [36, 176], [54, 156], [56, 130], [44, 122], [40, 142], [24, 148]]), C.coral, () => 1, 2142);
-    pieza(h, T, forma(R, [[-30, 66], [-35, 100], [-26, 130], [0, 142], [26, 130], [35, 100], [30, 66], [0, 60]]), METAL, luz(R, -34, 34, .55, .5), 2143);
-    h.relleno(forma(R, [[-27, 106], [0, 111], [27, 106], [26, 97], [0, 101], [-26, 97]]), { add: 2 }); trazo(T, R, [[-34, 92], [0, 95], [34, 92]], 2144); for (const x of [-12, 0, 12]) trazo(T, R, [[x, 84], [x, 74]], 2145 + x, { tin: 1, tout: 1 });
+  casco(h, T, R) { // de armadura: el cuello, la cabeza, la visera con su bisagra, y la pluma
+    pieza(h, T, forma(R, [[4, 96], [12, 116], [2, 136], [-22, 142], [-46, 128], [-58, 102], [-56, 78], [-46, 72], [-42, 92], [-28, 108], [-12, 106]]), C.coral, () => 1, 2142); trazo(T, R, [[-2, 112], [-10, 124], [-28, 122], [-46, 100]], 2141, { p: 1.1 });
+    pieza(h, T, forma(R, [[-31, 26], [-38, 58], [-28, 88], [0, 101], [28, 88], [38, 58], [31, 26], [0, 20]]), METAL, luz(R, -36, 36, .4, .45), 2143); trazo(T, R, [[0, 100], [1, 88], [0, 76]], 2144, { p: 1.2 });
+    pieza(h, T, forma(R, [[-41, 68], [-38, 40], [-22, 20], [0, 10], [22, 20], [38, 40], [41, 68], [20, 74], [0, 76], [-20, 74]]), METAL, luz(R, -38, 38, .75, .5), 2145);
+    h.relleno(forma(R, [[-31, 60], [0, 65], [31, 60], [31, 50], [0, 54], [-31, 50]]), { add: 2.2 }); for (const x of [-15, -5, 5, 15]) trazo(T, R, [[x, 41], [x * .9, 29]], 2146 + x, { w: 2.8, tin: 1, tout: 1 });
+    pieza(h, T, forma(R, [[-30, 18], [-40, 2], [0, -6], [40, 2], [30, 18], [0, 11]]), METAL, luz(R, -38, 38, .55, .4), 2170, { w: 3.6 });
   },
   enano(h, T, R) {
     pieza(h, T, forma(R, [[-34, 0], [-38, 30], [-28, 58], [0, 66], [28, 58], [38, 30], [34, 0]]), C.indigo, luz(R, -36, 36), 2150); pieza(h, T, forma(R, [[-25, 56], [-26, 78], [0, 92], [26, 78], [25, 56], [0, 48]]), [248, 196, 160], () => .6, 2151, { w: 3 });
@@ -100,22 +101,20 @@ const COSAS = {
     for (const x of [-26, -9, 9, 26]) trazo(T, R, [[x * .4, 72], [x * 1.15, 38], [x * .7, 6]], 2171 + x, { w: 2.6, p: 1.1 }); trazo(T, R, [[0, 73], [3, 82], [11, 86]], 2179, { w: 4.4, p: 2.2, tout: 2 });
   }
 };
-const ORDEN = ['cactus', 'flamenco', 'trompeta', 'enano', 'lampara', 'melon', 'armadura', 'remo']; // en qué orden van cayendo
+const ORDEN = ['cactus', 'flamenco', 'trompeta', 'enano', 'lampara', 'melon', 'casco', 'remo']; // en qué orden van cayendo
 export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[(((v - i) % 8) + 8) % 8]); // la primera es la que cae
-// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante; lleno: cuánto se corre cuando el carrito está hasta arriba
-const DONDE = { remo: [146, 70, .27, .88, 0], lampara: [92, 70, -.06, .98, 1], trompeta: [152, 102, .26, .8, 2], cactus: [132, 88, .05, .86, 3], armadura: [86, 104, -.08, .84, 4], flamenco: [156, 100, -.02, .86, 5], enano: [80, 108, -.08, .9, 6], melon: [158, 108, .1, .9, 7] };
-const LLENO = { remo: [0, 14], lampara: [-8, 8], trompeta: [6, 30], cactus: [10, 38], armadura: [-52, 34], flamenco: [-8, 32], enano: [-86, 20], melon: [8, 4] };
+// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él: la pila crece para arriba y para la derecha
+const DONDE = { lampara: [76, 74, .02, .98, 0], remo: [156, 86, .12, .92, 1], trompeta: [114, 122, .06, .84, 2], cactus: [162, 118, .03, .84, 3], flamenco: [146, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 123, .31, .84, 7] };
 
 function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para adelante
-  const k = e.k, off = P.dx * Z - LUGAR - 14 * smooth(4.5, TOPE, cuantas), va = activo ? rodando(t) : 0, ll = smooth(3, TOPE, cuantas), g = golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
+  const k = e.k, off = P.dx * Z - LUGAR, va = activo ? rodando(t) : 0, g = golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
   const Q = (x, y) => { const X = x - X0; return [e.cx + (X0 + X * ca + y * sa + off) * k, e.base - (y * ca - X * sa * 1) * k]; }, fino = (p, sd, o) => T(p, { w: 3, p: 1.7, seed: sd, wob: .4, tin: 2, tout: 3, ...o });
   { const c = Q(120, -4), A = 112 * k, B = 11 * k; h.relleno(ovalo(...c, A, B, 26), { agua: C.gris, f: (x, y) => { const d = ((x - c[0]) / A) ** 2 + ((y - c[1]) / B) ** 2; return d < 1 ? .9 * (1 - d) : 0; } }); }
   T(curve([Q(52, 137), Q(130, 143), Q(210, 148)], false, 4), { w: 3.4, p: 1.9, seed: 2200, wob: .4 }); // el borde de atrás
   const lleva = loQueLleva(cuantas, vez).map((c, i) => [c, i]).sort((x, y) => DONDE[x[0]][4] - DONDE[y[0]][4]);
   for (const [c, i] of lleva) {
-    const [x, y, an, m] = DONDE[c], tapa = c === 'armadura' && !lleva.some(z => z[0] === 'enano') ? 1 : 0, lx = LLENO[c][0] - 36 * tapa, ly = LLENO[c][1] - 14 * tapa, // sin el enano, el ojo lo tapa ella
-      cc = caida(), cae = i === 0 && cc < CAE; if (i === 0 && cc < 0) continue;
-    const alto = cae ? 300 * (1 - (cc / CAE) ** 2) : 0, s = hash(i * 7 + 2), an2 = an + (cae ? .35 * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x + lx * ll, oy = y + ly * ll + alto + (i ? 7 : 4) * Math.max(0, -g);
+    const [x, y, an, m] = DONDE[c], cc = caida(), cae = i === 0 && cc < CAE; if (i === 0 && cc < 0) continue;
+    const alto = cae ? 300 * (1 - (cc / CAE) ** 2) : 0, s = hash(i * 7 + 2), an2 = an + (cae ? (x > 130 ? -.3 : .35) * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x, oy = y + alto + (i ? 7 : 4) * Math.max(0, -g);
     const R = (u, v) => Q(ox + (u * co + v * si) * m, oy + (v * co - u * si) * m); R.k = k * m; R.a = -an2; COSAS[c](h, T, R);
   }
   const canasto = [[38, 126], [208, 134], [188, 66], [60, 60]].map(p => Q(...p)), en = (u, v) => { const l = (a, b) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], A = l(canasto[0], canasto[1]), B = l(canasto[3], canasto[2]); return [A[0] + (B[0] - A[0]) * v, A[1] + (B[1] - A[1]) * v]; }, cont = canasto.concat([canasto[0]]);

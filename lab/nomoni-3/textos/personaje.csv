@@ -1,0 +1,67 @@
+id,en,es,ja,ko,de,zh-Hant,zh-Hans,cuando,gesto
+1,I made a budget. It cost a fortune.,Hice un presupuesto. Salió carísimo.,,,,,,abre,carrito
+2,I reviewed my spending. I forgive myself.,Revisé mis gastos. Los perdono.,,,,,,abre,palmea
+5,"Money can't buy happiness. Free shipping, though.","La plata no da la felicidad. El envío gratis, sí.",,,,,,abre,palmea
+6,Ate at home tonight. It came by scooter.,Hoy comí en casa. Lo trajo una moto.,,,,,,anota:afuera,fideos
+7,Quit expensive coffee. Now I buy two cheap ones.,Dejé el café caro. Ahora compro dos baratos.,,,,,,anota:afuera,brinda
+8,I pay for four streaming services. I watch the menus.,Pago cuatro plataformas. Miro el menú.,,,,,,tilda:suscripcion,carrito
+10,Bought it in two sizes. In case I change.,Lo compré en dos talles. Por si cambio.,,,,,,anota:compras,zapatillas
+12,Got three for the price of two. Needed zero.,Llevé tres por el precio de dos. Necesitaba cero.,,,,,,anota:compras anota:super anota:otros,baila
+14,Ended the month in the red. It's my color.,Cerré el mes en rojo. Es mi color.,,,,,,cierre:bien,brinda
+15,Went in for milk. They offered me financing.,Fui por leche. Me ofrecieron financiación.,,,,,,anota:super,pausa
+16,They shrank the package. Nobody told the price.,Achicaron el paquete. El precio no se enteró.,,,,,,anota:super,espera
+17,Paid the rent. They're letting me keep sleeping here.,Pagué el alquiler. Me dejan seguir durmiendo acá.,,,,,,tilda:alquiler,duerme
+18,The electric bill came. I read it in the dark.,Vino la cuenta de luz. La leí a oscuras.,,,,,,tilda:luz,antifaz
+20,Third ride this week. Your shoes are asking about you.,Tercer viaje de la semana. Tus zapatos preguntan por vos.,,,,,,repite:transporte,zapatillas
+28,Almost bought something. My wallet was too far away.,Quise comprar algo. La billetera quedaba lejos.,,,,,,abre,carrito
+31,"You logged ""other."" Other what?","Anotaste ""otros"". ¿Otros qué?",,,,,,anota:otros,pausa
+33,I plan to save today. First I need something to celebrate.,Hoy pienso ahorrar. Primero necesito algo para celebrar.,,,,,,abre,brinda
+34,I checked my balance and closed the app. Problem solved.,Miré mi saldo y cerré la app. Problema resuelto.,,,,,,abre,carrito
+35,"Five jars of olives. Don't like them, great glass though.","Cinco frascos de aceitunas. No me gustan, pero el vidrio es lindo.",,,,,,anota:super,carrito
+36,Bought imported cheese. Ran out of money for the bread.,Traje un queso importado. Me quedé sin plata para el pan.,,,,,,anota:super,palmea
+37,"Went in for salt, left with a melon. Still no salt.",Entré por sal y salí con un melón. Sigo sin sal.,,,,,,anota:super,pausa
+38,Organic produce in the fridge. Rotting with real prestige.,Verduras orgánicas en la heladera. Ya se pudren con prestigio.,,,,,,anota:super,carrito
+39,Cooked dinner with my thumb. Turned out great.,Cociné con el pulgar. Me salió impecable.,,,,,,anota:afuera,fideos
+40,Walking is free. That makes me suspicious.,Caminar es gratis. Por eso desconfío.,,,,,,anota:transporte,carrito
+41,The free trial ended a year ago. Feels rude to break it off.,La prueba gratis terminó hace un año. Me da cosa cortar.,,,,,,tilda:suscripcion,palmea
+42,Full toolbox. Called the repairman so he could admire it.,Caja de herramientas completa. Llamé al técnico para que la mire.,,,,,,anota:casa,palmea
+43,My cat eats a chef's menu. I ate toast standing up.,Mi gato come menú de chef. Yo cené tostadas de pie.,,,,,,anota:familia,fideos
+44,Gift chosen with care. Liked it so much I kept it.,Regalo elegido con cariño. Me gustó tanto que me lo quedé.,,,,,,anota:regalos,palmea
+45,Got paid today. Ready to share my thoughts on yachts.,Hoy cobré. Me siento listo para opinar sobre barcos.,,,,,,cobra,brinda
+46,Two tomatoes at checkout. The cashier lowered his voice to say it.,Dos tomates en la caja. El cajero bajó la voz para decir el precio.,,,,,,anota:super,espera
+47,"At this price, the coffee should include the chair.","A este precio, el café tendría que venir con silla incluida.",,,,,,anota:afuera,cafe
+48,The fare went up again. The seat stayed just as hard.,Volvió a subir el boleto. El asiento sigue igual de duro.,,,,,,anota:transporte,espera
+49,"They raised the monthly fee. To thank me, they added ads.","Subieron la cuota. Para agradecerme, pusieron anuncios.",,,,,,tilda:suscripcion,espera
+50,"Bought nothing. Checkout asked for a password, so I left.",No compré nada. Me pidieron crear contraseña y cerré todo.,,,,,,anota:compras,carrito
+51,"Skipped the shelf. Came unassembled, took it personally.",No compré la estantería. Venía desarmada y eso es personal.,,,,,,anota:casa,carrito
+52,Autopay handled it. My favorite way to exist.,Se pagó por débito automático. Mi forma favorita de existir.,,,,,,tilda,carrito
+53,Third time out this week. That table has your name on it.,Tercera vez afuera. Esa mesa ya tiene tu nombre grabado.,,,,,,repite:afuera,palmea
+54,We split the bill evenly. I ate for four.,Dividimos la cuenta en partes iguales. Yo comí por cuatro.,,,,,,anota:afuera,fideos
+55,Went out to dinner. Ordered whatever I understood least.,Fui a cenar afuera. Pedí lo que menos entendí.,,,,,,anota:afuera,fideos
+56,The menu had no prices. Nobody dared to ask.,El menú venía sin precios. Nadie quiso preguntar.,,,,,,anota:afuera,carrito
+57,Bought the dog a toy. It prefers my new shoe.,Le compré un juguete al perro. Prefiere mi zapato nuevo.,,,,,,anota:familia,zapatillas
+58,Gave a useful gift. I'll be borrowing it.,Regalé algo útil. Me lo van a prestar.,,,,,,anota:regalos,brinda
+59,It was a small gift. The bag cost more.,El regalo era chico. La bolsa costó más.,,,,,,anota:regalos,carrito
+60,I'm rich today. Ask me tomorrow.,Hoy soy rico. Mañana les cuento.,,,,,,cobra,baila
+61,Got paid. The money and I had a moment.,Cobré. La plata y yo nos vimos un ratito.,,,,,,cobra,palmea
+62,Got paid. The plan was ready. The money was late.,"Me pagaron. Ya sabía en qué, faltaba con qué.",,,,,,cobra,brinda
+63,Paid the water bill. Showering twice today.,Pagué el agua. Hoy me baño dos veces.,,,,,,tilda:agua,riega
+64,Paid for internet. Now I can see everything I can't buy.,Pagué internet. Ya puedo ver lo que no puedo comprar.,,,,,,tilda:internet,carrito
+65,All bills paid. Nobody touch anything.,Todas las cuentas pagas. No toquen nada.,,,,,,todo,brinda
+66,Tried to balance the month. Fell to one side.,Quise hacer el balance del mes. Me caí para un lado.,,,,,,cierre,cae
+67,Spent less this month. It had fewer days.,Gasté menos que el mes pasado. Tenía menos días.,,,,,,cierre:menos,palmea
+68,Month's over. Just me and the cart now.,Cerró el mes. Quedamos el carrito y yo.,,,,,,cierre,carrito
+69,Canceled the subscription. Three emails so far. They miss me.,Cancelé la suscripción. Me mandaron tres mails. Me extrañan.,,,,,,cancela,palmea
+70,You're back. I didn't log anything either.,Volviste. Yo tampoco anoté nada.,,,,,,vuelve,carrito
+71,Bought a very expensive cream. The jar is aging beautifully.,Compré una crema carísima. El frasco envejece muy bien.,,,,,,anota:salud,carrito
+72,"Got a haircut. Same cut as always, brand-new price.",Fui a la peluquería. Pedí lo de siempre y pagué lo de ahora.,,,,,,anota:salud,espera
+73,Twelve-herb shampoo. I counted eleven.,Champú de doce hierbas. Conté once.,,,,,,anota:salud,pausa
+74,New shoes for the kids. They outgrew them on the way home.,Zapatillas para los chicos. Crecieron en el camino a casa.,,,,,,anota:familia,zapatillas
+75,"Family birthday. Blew out the candles, got the bill.",Cumpleaños en familia. Soplé las velas y vino la cuenta.,,,,,,anota:familia,fideos
+76,Front-row ticket. Fell asleep halfway through.,Entrada en primera fila. Me quedé dormido en la mitad.,,,,,,anota:diversion,cae
+77,Said I'd stay briefly. Helped turn off the lights.,Dije que me quedaba un rato. Ayudé a apagar las luces del lugar.,,,,,,anota:diversion,baila
+78,Paid for the boat trip. Water was extra.,Pagué el paseo en barco. El agua se cobraba aparte.,,,,,,anota:diversion,espera
+79,It was on sale. Saved so much I have nothing left.,Estaba en oferta. Ahorré tanto que no me queda nada.,,,,,,anota:otros,baila
+80,Forest-scented candle. My living room smells like bad decisions.,Vela con olor a bosque. Mi living ahora huele a gasto innecesario.,,,,,,anota:casa,duerme
+81,They're called fixed bills. Yet they grow like houseplants.,Las cuentas se llaman fijas. Pero crecen como plantas.,,,,,,tilda,riega
+82,Nothing here. Looks like my account.,Acá no hay nada. Parece mi cuenta.,,,,,,vacio,carrito
