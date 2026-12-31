@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'focus-22', serie: 'app', nombre: 'Napodoro 22', fecha: '31 de diciembre, 3:08', nota: 'La tormenta, rehecha: solo lluvia y truenos, que ahora se escuchan bastante más que la lluvia, con el crujido del rayo antes de cada uno. Y el mango de la regadera ya no se sale.' },
   { id: 'habitos-6', serie: 'habitos', nombre: 'Nahabit 6', fecha: '31 de diciembre, 1:30', nota: 'Al abrir un hábito, Nahabit va arriba de todo: con su escena, si ya la ganaste, o en el sillón con una excusa distinta para cada uno. Mandar abre una página con el lugar del App Store. En el brindis, la taza va por delante de la mano.' },
   { id: 'nomoni-2', serie: 'nomoni', nombre: 'Nomoni 2', fecha: '31 de diciembre, 1:12', nota: 'Deja el sillón y sale con el carrito, que se llena con los días del mes. Pagado, pendiente y te quedaría llevan color, y siempre va primero lo que entra. Para ver llenarse el carrito: Prueba, Pasar diez días.' },
   { id: 'focus-21', serie: 'app', nombre: 'Napodoro 21', fecha: '31 de diciembre, 1:04', nota: 'La tormenta suma un poco de viento, por debajo de la lluvia. En los ajustes del Pomodoro, ahora dice Descanso largo cada.' },

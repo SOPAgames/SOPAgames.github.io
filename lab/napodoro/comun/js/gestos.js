@@ -324,7 +324,7 @@ export function planta(h, T, k, t, Q) {
 export function regadera(h, M, T, k, P, t, Q) { // va delante de la mano
   const a = echa(t), px = 204, H = (x, y) => Q(px + x, y);
   const m = M(P.aRx + 4, P.aRy + 6), g = .55 * a, c = Math.cos(g), s = Math.sin(g), R = (x, y) => [m[0] + (x * c - y * s) * k, m[1] + (x * s + y * c) * k];
-  T(curve([R(-20, 2), R(-8, -26), R(26, -24), R(32, 8)], false, 2), { w: 4.4, p: 2.2, seed: 865, wob: .3, tin: 1, tout: 1 }); pieza(h, T, curve([R(40, 34), R(72, 2), R(80, 8), R(52, 46)], false, 1), TINTE.cielo, () => .7, 866); pieza(h, T, curve([R(-14, 4), R(-18, 50), R(48, 50), R(44, 4)], false, 1.5), TINTE.cielo, (x) => .6 + .4 * smooth(0, 50, (x - m[0]) / k), 867);
+  T(curve([R(-6, 12), R(-3, -25), R(26, -24), R(32, 8)], false, 2), { w: 4.4, p: 2.2, seed: 865, wob: .3, tin: 1, tout: 1 }); pieza(h, T, curve([R(40, 34), R(72, 2), R(80, 8), R(52, 46)], false, 1), TINTE.cielo, () => .7, 866); pieza(h, T, curve([R(-14, 4), R(-18, 50), R(48, 50), R(44, 4)], false, 1.5), TINTE.cielo, (x) => .6 + .4 * smooth(0, 50, (x - m[0]) / k), 867);
   if (a > .7) { const b = R(78, 4), fin = H(-14, 54); for (let i = 0; i < 6; i++) { const f = (t * 1.7 + i / 6) % 1, x = b[0] + (2 + 9 * (i % 3)) * k * (.4 + f), y = b[1] + (fin[1] - b[1]) * f * f + 6 * k; T([[x, y], [x + 1 * k, y + 10 * k]], { w: 4.8, p: 2.6, seed: 870 + i, wob: .1, tin: 1, tout: 2 }); } }
 }
 export function almohada(h, Q, T, k, t, cual) { // cae del cielo cuando él bosteza, y la cabeza la hunde. Si ya estaba acostado, está desde el principio
