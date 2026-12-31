@@ -133,7 +133,7 @@ export const GESTOS = { carrito, palmea, brinda, zapatillas }; Object.assign(G, 
 export const POSES = { carrito: ['carrito', 1], palmea: ['palmea', 1.2], brinda: ['brinda', 1.5], zapatillas: ['zapatillas', 2] };
 export const conCarrito = p => p in POSES; // comparten el carrito: de una a otra se pasa sin corte
 export function conMuebles(e, p, t) {
-  if (conCarrito(p)) e.k = Math.min(e.k, e.w * .9 / 430); // en una pantalla angosta, los bordes del lienzo se esfuman y le comían la punta al remo
+  if (conCarrito(p)) e.k = Math.min(e.k * 1.08, e.w * .9 / 430); // en una pantalla angosta, los bordes del lienzo se esfuman y le comían la punta al remo
   if (conCarrito(p)) e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, t); chango(h, e, T, P, t, p === 'carrito'); if (p === 'brinda') { const m = Personaje.mano(P, -1), x = m[0] + 20, y = m[1] + 8; taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); } };
   return e;
 }
