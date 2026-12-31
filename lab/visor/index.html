@@ -13,8 +13,8 @@
 </head>
 <body>
 <script>
-  // Muestra una app de lab/ en varios tamaños de celular: /lab/visor/?app=prueba
-  const app = (new URLSearchParams(location.search).get('app') || 'prueba').replace(/[^a-z0-9-]/g, '');
+  // Muestra una app de lab/ en varios tamaños de celular: /lab/visor/?app=prueba, o una página compartida: ?app=nomoni/es-fue&m=2026-12
+  const app = (new URLSearchParams(location.search).get('app') || 'prueba').replace(/[^a-z0-9/-]/g, '');
   for (const [nombre, w, h] of [['chico', 320, 568], ['iPhone SE', 375, 667], ['iPhone 15', 393, 852], ['con teclado abierto', 393, 430]]) {
     const f = document.createElement('figure'), c = document.createElement('figcaption'), m = document.createElement('iframe');
     c.textContent = `${nombre} · ${w}×${h}`; m.width = w; m.height = h; m.title = nombre; m.src = `/lab/${app}/?t=${Date.now()}&${new URLSearchParams(location.search)}`; // evita ver una copia vieja

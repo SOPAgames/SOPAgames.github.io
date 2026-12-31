@@ -33,14 +33,9 @@ export const oscuro = () => !!modo?.matches; // el modo del teléfono, que puede
 export const alCambiarModo = f => modo?.addEventListener('change', f);
 
 // Mandar
-export const LINK = 'https://sopa.games/lab/nomoni/'; // LA ÚNICA dirección de las frases compartidas. Si cambia, se rompen los links ya mandados
+export const LINK = 'https://sopa.games/lab/nomoni/'; // LA ÚNICA dirección de lo que se manda. Si cambia, se rompen los links ya mandados
 export async function compartirLink(url, text) { // false si solo se pudo copiar
   if (navigator.share) try { await navigator.share(text ? { text, url } : { url }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
   try { await navigator.clipboard.writeText(text ? `${text} ${url}` : url); return false; } catch { return null; }
-}
-export async function compartir(archivo) { // true si se mandó, null si se arrepintió, false si solo se pudo bajar
-  let puede = false; try { puede = !!navigator.canShare?.({ files: [archivo] }); } catch { /* no puede */ }
-  if (puede) try { await navigator.share({ files: [archivo] }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(archivo); a.download = archivo.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return false;
 }
 export function sinConexion() { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); }

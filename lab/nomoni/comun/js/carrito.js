@@ -38,7 +38,7 @@ palmea.activo = t => t % 6.8 < 5;
 const alza = t => pulso(t % 9.4, .5, 1.1, 2.1, 2.7);
 function brinda(t) { // una mano en el carrito, y con la otra levanta el café y toma
   const a = alza(t), s = pulso(t % 9.4, 3.2, 3.9, 5.4, 6.1), ah = pulso(t % 9.4, 6.1, 6.4, 7.6, 8), b = { ...parado(0), sy: 1 + .012 * Math.sin(t * 1.7) }, cierra = s > .4 || ah > .5;
-  return { ...b, sy: b.sy + .03 * a + .02 * ah, aLx: lerp(-62 - 96 * a, -16, s), aLy: 96 + 106 * a + 40 * s, aLm: 30 - 20 * a, tilt: -.04 * a, fx: b.fx - 24 * a - 18 * s, lx: b.lx - 2 * a, lidL: cierra ? 1 : a > .4 ? .5 : Math.max(.3, guino(t)), lidR: cierra ? 1 : a > .4 ? .12 : Math.max(.34, guino(t)), arc: s > .4 ? 1 : -1, brow: a, browY: 5 * a, browT: -.2 * a, mw: 16 + 3 * a, mc: .6, mo: .22 * ah, cheek: .3 * s, blush: .85 + .2 * ah, tuD: .1 * s };
+  return { ...b, sy: b.sy + .03 * a + .02 * ah, aLx: lerp(-62 - 96 * a, -16, s), aLy: 96 + 106 * a + 15 * s, aLm: 30 - 20 * a, tilt: -.04 * a, fx: b.fx - 24 * a - 18 * s, lx: b.lx - 2 * a, lidL: cierra ? 1 : a > .4 ? .5 : Math.max(.3, guino(t)), lidR: cierra ? 1 : a > .4 ? .12 : Math.max(.34, guino(t)), arc: s > .4 ? 1 : -1, brow: a, browY: 5 * a, browT: -.2 * a, mw: 16 + 3 * a, mc: .6, mo: .22 * ah, cheek: .3 * s, blush: .85 + .2 * ah, tuD: .1 * s };
 }
 brinda.activo = t => { const q = t % 9.4; return q > .4 && q < 6.6; };
 function zapatillas(t) { // estrena zapatillas: mueve la punta y se las mira
@@ -128,7 +128,9 @@ function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para ad
   if (va > .3) for (const s of [0, 1]) T([Q(208 + s * 9, 22 - s * 10), Q(217 + s * 10, 27 - s * 9)], { w: 2.6, p: 1.6 * va, seed: 2250 + s, wob: .3, tin: 1, tout: 3 });
 }
 
-export const GESTOS = { carrito, palmea, brinda, zapatillas }; Object.assign(G, GESTOS);
+// El café con las dos manos es el de gestos.js, pero la taza sube hasta la boca y no hasta los ojos
+const aDosManos = G.cafe, cafe = t => { const b = aDosManos(t), y = 88 + (b.aLy - 88) * .6; return { ...b, aLy: y, aRy: y }; }; cafe.activo = aDosManos.activo;
+export const GESTOS = { carrito, palmea, brinda, zapatillas, cafe }; Object.assign(G, GESTOS);
 export const POSES = { carrito: ['carrito', 1], palmea: ['palmea', 1.2], brinda: ['brinda', 1.5], zapatillas: ['zapatillas', 2] };
 export const conCarrito = p => p in POSES; // comparten el carrito: de una a otra se pasa sin corte
 export function conMuebles(e, p, t) {
