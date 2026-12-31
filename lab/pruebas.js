@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'nahabit-reacciones-1', serie: 'habitos', nombre: 'Nahabit: las reacciones', fecha: '31 de diciembre, 12:58', nota: 'Lo que hace Nahabit cuando marcás cada hábito: once reacciones cortas, de día y de noche. Tocá una para verla y otra vez para repetirla. Todavía no están en la app.' },
   { id: 'nomoni-3', serie: 'nomoni', nombre: 'Nomoni 3', fecha: '31 de diciembre, 3:19', nota: 'Con el carrito lleno, nada lo tapa a él. El enano va a la derecha, apoyado y medio rotado, y de la armadura queda solo el casco con la pluma. Para ver llenarse el carrito: Prueba, Pasar diez días.' },
   { id: 'habitos-7', serie: 'habitos', nombre: 'Nahabit 7', fecha: '31 de diciembre, 3:08', nota: 'Mandar va siempre debajo de la nube, y todos los hábitos tienen una. Cómo nos fue queda con un solo recuadro, y la semana se manda con sus palitos. Al arrancar ya no salta: en Prueba, Pantalla de apertura.' },
   { id: 'focus-22', serie: 'app', nombre: 'Napodoro 22', fecha: '31 de diciembre, 3:08', nota: 'La tormenta, rehecha: solo lluvia y truenos, que ahora se escuchan bastante más que la lluvia, con el crujido del rayo antes de cada uno. Y el mango de la regadera ya no se sale.' },
