@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'nahabit-escenas-1', serie: 'habitos', nombre: 'Nahabit: las nueve escenas', fecha: '31 de diciembre, 20:50', nota: 'Nahabit prueba los nueve hábitos que faltaban, y le salen a su manera: ejercicio, madrugar, estirar, diario, hilo dental, la cama, estudiar, agua y agradecer. De día y de noche. Todavía no están en la app.' },
   { id: 'habitos-9', serie: 'habitos', nombre: 'Nahabit 9', fecha: '31 de diciembre, 20:13', nota: 'Al abrir y al tocar Hoy no, Nahabit casi nunca se queda quieto: los seis gestos cortos van con 30 frases, también en gratis. Y al tomar café, la taza llega a la boca. Para verlos: Prueba, y recorrer las frases por número.' },
   { id: 'focus-23', serie: 'app', nombre: 'Napodoro 23', fecha: '31 de diciembre, 20:11', nota: 'Al tomar café, la taza llega a la boca y no a los ojos. Y sale la tormenta: quedan ruido blanco, olas, lluvia, viento y música tranquila.' },
   { id: 'nahabit-gestos-1', serie: 'habitos', nombre: 'Nahabit: los gestos cortos', fecha: '31 de diciembre, 18:27', nota: 'Seis gestos para cuando abrís la app o tocás Hoy no: amaga pararse, la manta corta, se hunde, mira atrás, el mechón y busca un café en el sillón. Todavía no están en la app.' },

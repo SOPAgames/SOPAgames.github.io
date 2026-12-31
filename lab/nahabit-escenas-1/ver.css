@@ -1,0 +1,11 @@
+:root { --papel: #f6f1e6; --tinta: #1e1b1f; --suave: #6a636c; color-scheme: only light; } :root[data-noche] { --papel: #2b2b2e; --suave: #b0aeb2; color-scheme: only dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html, body { height: 100%; margin: 0; overflow: hidden; } body { background: var(--papel); color: var(--tinta); }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+#escena { position: relative; height: 100%; max-width: 520px; margin: 0 auto; overflow: hidden; } #toma { position: absolute; inset: 0; width: 100%; height: 100%; }
+#frase { position: absolute; margin: 0; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(300px, calc(100% - 40px)); padding: 14px 24px; text-align: center; text-wrap: balance; font-size: 1.45rem; line-height: 1.22; opacity: 0; transition: opacity .25s; } #frase.esta { opacity: 1; } #frase canvas { position: absolute; z-index: -1; left: -17px; top: -17px; } #frase { z-index: 1; isolation: isolate; }
+#pie { position: absolute; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; transition: opacity .3s; } #pie.espera { opacity: 0; visibility: hidden; }
+#cuales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(400px, calc(100% - 16px)); }
+.boton { min-height: 48px; padding: 0; font-size: 1.12rem; color: #1e1b1f; background: none 0 0 / 100% 300% no-repeat; animation: vive 1s step-end infinite; } .boton:active { transform: scale(.97); } @keyframes vive { 0% { background-position: 0 0; } 33% { background-position: 0 50%; } 66% { background-position: 0 100%; } }
+#luz { min-height: 44px; padding: 0 18px; font-size: 1.1rem; color: var(--suave); }
+@media (max-height: 640px) { #cuales { gap: 4px; } .boton { min-height: 40px; } #frase { font-size: 1.3rem; padding: 10px 20px; } #luz { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { #frase, #pie { transition: none; } }
