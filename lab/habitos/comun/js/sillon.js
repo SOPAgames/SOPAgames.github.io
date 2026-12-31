@@ -19,9 +19,9 @@ function palmea(t) { // le da dos palmaditas al apoyabrazos, y te mira
 }
 palmea.activo = t => t % 6.2 < 5;
 const alza = t => pulso(t % 9.4, .5, 1.1, 2.1, 2.7);
-function brinda(t) { // levanta el café como quien brinda, y toma
+function brinda(t) { // levanta el café como quien brinda, y toma. La taza llega a la boca, no a los ojos: 29 de subida, y no más
   const a = alza(t), s = pulso(t % 9.4, 3.2, 3.9, 5.4, 6.1), ah = pulso(t % 9.4, 6.1, 6.4, 7.6, 8), b = hundido(t);
-  return { ...b, sy: b.sy + .03 * a + .02 * ah, aLx: -44 - 132 * a, aLy: 88 + 50 * s - 2 * a, aLm: 34 - 16 * a, aRx: 44 + 158 * a, aRy: 88 + 50 * s + 78 * a, aRm: 34 - 10 * a, tilt: .05 * a, lean: .03 * a, fx: 10 * a, lx: a, dedos: .3 * a, lidL: s > .4 || ah > .5 ? 1 : a > .4 ? .12 : b.lidL, lidR: s > .4 || ah > .5 ? 1 : a > .4 ? .6 : b.lidR, arc: s > .4 ? 1 : -1, brow: a, browY: 5 * a, browT: -.2 * a, mw: 16 + 3 * a, mc: .6, mo: .22 * ah, cheek: .3 * s, blush: .85 + .2 * ah, tuD: .1 * s };
+  return { ...b, sy: b.sy + .03 * a + .02 * ah, aLx: -44 - 132 * a, aLy: 88 + 29 * s - 2 * a, aLm: 34 - 16 * a, aRx: 44 + 158 * a, aRy: 88 + 29 * s + 78 * a, aRm: 34 - 10 * a, tilt: .05 * a, lean: .03 * a, fx: 10 * a, lx: a, dedos: .3 * a, lidL: s > .4 || ah > .5 ? 1 : a > .4 ? .12 : b.lidL, lidR: s > .4 || ah > .5 ? 1 : a > .4 ? .6 : b.lidR, arc: s > .4 ? 1 : -1, brow: a, browY: 5 * a, browT: -.2 * a, mw: 16 + 3 * a, mc: .6, mo: .22 * ah, cheek: .3 * s, blush: .85 + .2 * ah, tuD: .1 * s };
 }
 brinda.activo = t => { const q = t % 9.4; return q > .4 && q < 6.6; };
 function zapatillas(t) { // estrena zapatillas, sentado: mueve los pies y se los mira
