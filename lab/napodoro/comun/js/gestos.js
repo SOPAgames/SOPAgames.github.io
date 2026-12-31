@@ -29,7 +29,7 @@ rasca.activo = t => t % 8.6 < 5.6;
 const sorbo = t => pulso(t % 9.4, 3.2, 3.9, 5.4, 6.1);
 function cafe(t) { // descanso: toma algo caliente, con las dos manos
   const a = sorbo(t), ah = pulso(t % 9.4, 6.1, 6.4, 7.6, 8);
-  return { ...brazos, sy: 1 + .014 * Math.sin(t * 1.7) + .02 * ah, fy: .64 + .012 * a, lean: .012 * Math.sin(t * .8), aLx: -44, aLy: 88 + 50 * a, aLm: 34, aRx: 44, aRy: 88 + 50 * a, aRm: 34, hoS: 134, hoX: 110, lidL: a > .4 || ah > .5 ? 1 : guino(t), lidR: a > .4 || ah > .5 ? 1 : guino(t), arc: a > .4 ? 1 : -1, mw: 17, mc: .6, mo: .22 * ah, blush: .85 + .25 * ah, cheek: .3 * a, ly: .3 * (1 - a), tuL: .06 * Math.sin(t * 1.1), tuD: .1 * a, dedos: 0 };
+  return { ...brazos, sy: 1 + .014 * Math.sin(t * 1.7) + .02 * ah, fy: .64 + .012 * a, lean: .012 * Math.sin(t * .8), aLx: -44, aLy: 88 + 30 * a, aLm: 34, aRx: 44, aRy: 88 + 30 * a, aRm: 34, hoS: 134, hoX: 110, lidL: a > .4 || ah > .5 ? 1 : guino(t), lidR: a > .4 || ah > .5 ? 1 : guino(t), arc: a > .4 ? 1 : -1, mw: 17, mc: .6, mo: .22 * ah, blush: .85 + .25 * ah, cheek: .3 * a, ly: .3 * (1 - a), tuL: .06 * Math.sin(t * 1.1), tuD: .1 * a, dedos: 0 };
 }
 cafe.activo = t => { const q = t % 9.4; return q > 3 && q < 6.6; };
 export function taza(hoja, M, T, k, P, t) { // la sostiene entre las manos

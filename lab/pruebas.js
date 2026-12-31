@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'focus-23', serie: 'app', nombre: 'Napodoro 23', fecha: '31 de diciembre, 20:11', nota: 'Al tomar café, la taza llega a la boca y no a los ojos. Y sale la tormenta: quedan ruido blanco, olas, lluvia, viento y música tranquila.' },
   { id: 'nahabit-gestos-1', serie: 'habitos', nombre: 'Nahabit: los gestos cortos', fecha: '31 de diciembre, 18:27', nota: 'Seis gestos para cuando abrís la app o tocás Hoy no: amaga pararse, la manta corta, se hunde, mira atrás, el mechón y busca un café en el sillón. Todavía no están en la app.' },
   { id: 'habitos-8', serie: 'habitos', nombre: 'Nahabit 8', fecha: '31 de diciembre, 18:18', nota: 'Al marcar un hábito, Nahabit hace la reacción de ese hábito: once, también en gratis. Si marcás otro en el medio, corta y pasa a la que sigue. Para tenerlos todos: Prueba, Versión completa, y elegirlos en Hábitos.' },
   { id: 'nahabit-reacciones-2', serie: 'habitos', nombre: 'Nahabit: las reacciones, 2', fecha: '31 de diciembre, 17:47', nota: 'Cambian tres: estirar, donde ahora quiere llegar al café; estudiar, con lentes y una rampa de libros; y meditar, que flota más alto. Las otras ocho siguen igual. Todavía no están en la app.' },
