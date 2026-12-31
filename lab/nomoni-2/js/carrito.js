@@ -103,7 +103,7 @@ const COSAS = {
 const ORDEN = ['cactus', 'flamenco', 'trompeta', 'enano', 'lampara', 'melon', 'armadura', 'remo']; // en qué orden van cayendo
 export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[(((v - i) % 8) + 8) % 8]); // la primera es la que cae
 // dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante; lleno: cuánto se corre cuando el carrito está hasta arriba
-const DONDE = { remo: [150, 70, .30, .88, 0], lampara: [92, 70, -.06, .98, 1], trompeta: [152, 102, .26, .8, 2], cactus: [132, 88, .05, .86, 3], armadura: [86, 104, -.08, .84, 4], flamenco: [156, 100, -.02, .86, 5], enano: [80, 108, -.08, .9, 6], melon: [158, 108, .1, .9, 7] };
+const DONDE = { remo: [146, 70, .27, .88, 0], lampara: [92, 70, -.06, .98, 1], trompeta: [152, 102, .26, .8, 2], cactus: [132, 88, .05, .86, 3], armadura: [86, 104, -.08, .84, 4], flamenco: [156, 100, -.02, .86, 5], enano: [80, 108, -.08, .9, 6], melon: [158, 108, .1, .9, 7] };
 const LLENO = { remo: [0, 14], lampara: [-8, 8], trompeta: [6, 30], cactus: [10, 38], armadura: [-52, 34], flamenco: [-8, 32], enano: [-86, 20], melon: [8, 4] };
 
 function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para adelante
@@ -113,7 +113,8 @@ function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para ad
   T(curve([Q(52, 137), Q(130, 143), Q(210, 148)], false, 4), { w: 3.4, p: 1.9, seed: 2200, wob: .4 }); // el borde de atrás
   const lleva = loQueLleva(cuantas, vez).map((c, i) => [c, i]).sort((x, y) => DONDE[x[0]][4] - DONDE[y[0]][4]);
   for (const [c, i] of lleva) {
-    const [x, y, an, m] = DONDE[c], ly = LLENO[c][1], lx = LLENO[c][0] - (c === 'armadura' && !lleva.some(z => z[0] === 'enano') ? 36 : 0), cc = caida(), cae = i === 0 && cc < CAE; if (i === 0 && cc < 0) continue;
+    const [x, y, an, m] = DONDE[c], tapa = c === 'armadura' && !lleva.some(z => z[0] === 'enano') ? 1 : 0, lx = LLENO[c][0] - 36 * tapa, ly = LLENO[c][1] - 14 * tapa, // sin el enano, el ojo lo tapa ella
+      cc = caida(), cae = i === 0 && cc < CAE; if (i === 0 && cc < 0) continue;
     const alto = cae ? 300 * (1 - (cc / CAE) ** 2) : 0, s = hash(i * 7 + 2), an2 = an + (cae ? .35 * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x + lx * ll, oy = y + ly * ll + alto + (i ? 7 : 4) * Math.max(0, -g);
     const R = (u, v) => Q(ox + (u * co + v * si) * m, oy + (v * co - u * si) * m); R.k = k * m; R.a = -an2; COSAS[c](h, T, R);
   }
@@ -132,6 +133,7 @@ export const GESTOS = { carrito, palmea, brinda, zapatillas }; Object.assign(G, 
 export const POSES = { carrito: ['carrito', 1], palmea: ['palmea', 1.2], brinda: ['brinda', 1.5], zapatillas: ['zapatillas', 2] };
 export const conCarrito = p => p in POSES; // comparten el carrito: de una a otra se pasa sin corte
 export function conMuebles(e, p, t) {
+  if (conCarrito(p)) e.k = Math.min(e.k, e.w * .9 / 430); // en una pantalla angosta, los bordes del lienzo se esfuman y le comían la punta al remo
   if (conCarrito(p)) e.encima = (h, M, T, k, P) => { if (p === 'zapatillas') puestas(h, M, T, k, t); chango(h, e, T, P, t, p === 'carrito'); if (p === 'brinda') { const m = Personaje.mano(P, -1), x = m[0] + 20, y = m[1] + 8; taza(h, M, T, k, { aLx: x, aRx: x, aLy: y, aRy: y }, t); } };
   return e;
 }
