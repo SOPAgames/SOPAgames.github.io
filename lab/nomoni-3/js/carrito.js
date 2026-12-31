@@ -103,8 +103,8 @@ const COSAS = {
 };
 const ORDEN = ['cactus', 'flamenco', 'trompeta', 'enano', 'lampara', 'melon', 'casco', 'remo']; // en qué orden van cayendo
 export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[(((v - i) % 8) + 8) % 8]); // la primera es la que cae
-// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él: la pila crece para arriba y para la derecha
-const DONDE = { lampara: [76, 74, .02, .98, 0], remo: [156, 86, .12, .92, 1], trompeta: [114, 122, .06, .84, 2], cactus: [162, 118, .03, .84, 3], flamenco: [146, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 123, .31, .84, 7] };
+// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él, y a la derecha de 130 ninguna pasa de 260 de alto: ahí arriba está el botón Mandar
+const DONDE = { lampara: [56, 74, 0, .98, 0], remo: [100, 76, 0, .88, 1], trompeta: [138, 105, .04, .82, 2], cactus: [164, 106, .06, .84, 3], flamenco: [142, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 120, .31, .84, 7] };
 
 function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para adelante
   const k = e.k, off = P.dx * Z - LUGAR, va = activo ? rodando(t) : 0, g = golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
