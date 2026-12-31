@@ -41,6 +41,3 @@ export function resumen(marcas, habitos, dias, empezo, hoy) { // habitos: los el
   return { total: suman, salteados, porDia, firme: orden.length ? { id: orden[0], n: suma[orden[0]] } : null, cerrado: dias.at(-1) <= hoy, intenso: suman > 0 && (suman * 2 >= tocaban || suman >= dias.length * 2) };
 }
 export function porMes(porDia) { const l = Array.from({ length: 12 }, () => ({ n: 0 })); for (const d of porDia) l[+d.dia.slice(5, 7) - 1].n += d.n; return l; }
-export function evita(habitos, firme, dia) { // el que Nahabit evita: evita todos por igual, así que va rotando entre los tuyos, uno por período, y no es el más firme si hay otro
-  const l = habitos.filter(h => h.id !== firme), k = l.length ? l : habitos; return k[Math.floor(entre('2026-01-05', dia) / 7 + 5200) % k.length] || null;
-}

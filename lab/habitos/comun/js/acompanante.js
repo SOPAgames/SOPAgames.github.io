@@ -58,6 +58,11 @@ export function mostrar(p, seguido) { // seguido: pasa de una pose a la otra; si
 }
 export function alFinal() { const [g, q] = POSES[pose] || []; if (g) { actor.gesto(g, t - q); actor.asentar(t); mover(); } } // va derecho al final del gesto
 export function mover() { const yo = ++turno, ya = performance.now(); if (ya - antes > 1000) antes = ya; clearTimeout(reloj); if (w && pose && seVe()) cuadro(yo); } // el turno deja un solo bucle vivo: sin él, un toque a destiempo sumaba otro
+export function donde() { const r = cv.getBoundingClientRect(); return tam && r.width ? { x: r.left + r.width / 2, y: r.bottom - 20 * Math.max(.6, tam), k: tam } : null; } // el medio, el piso y el tamaño, en la pantalla
+export function venirDe(d) { // ya está en su lugar nuevo, y se lo ve llegar desde el de antes. Con Reducir movimiento aparece directo
+  const a = donde(); if (!d || !a || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const o = { transformOrigin: `50% calc(100% - ${20 * Math.max(.6, a.k)}px)` };
+  cv.animate([{ ...o, transform: `translate(${d.x - a.x}px, ${d.y - a.y}px) scale(${d.k / a.k})` }, { ...o, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.35, 0, .2, 1)' });
+}
 const seVe = () => !document.hidden && cv.offsetParent !== null;
 export function quieto() { turno++; clearTimeout(reloj); }
 function cuadro(yo) { // no se congela nunca mientras se ve. La batería se cuida con pocos dibujos por segundo
