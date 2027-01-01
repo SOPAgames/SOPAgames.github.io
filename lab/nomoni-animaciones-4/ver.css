@@ -1,4 +1,4 @@
-:root { --papel: #f6f1e6; --tinta: #1e1b1f; --suave: #6a636c; --azul: #4d63c4; color-scheme: only light; } :root[data-noche] { --papel: #2b2b2e; --tinta: #f0ebe0; --suave: #b0aeb2; --azul: #98a9f6; color-scheme: only dark; }
+:root { --papel: #f6f1e6; --tinta: #1e1b1f; --suave: #6a636c; --azul: #4d63c4; color-scheme: only light; } :root[data-noche] { --papel: #20394f; --tinta: #f0ebe0; --suave: #aebccb; --azul: #b3c1ff; color-scheme: only dark; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html, body { height: 100%; margin: 0; overflow: hidden; } body { background: var(--papel) var(--grano, none); color: var(--tinta); } [hidden] { display: none !important; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 #escena { position: relative; height: 100%; max-width: 520px; margin: 0 auto; overflow: hidden; } #toma { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -10,4 +10,4 @@ header { position: absolute; z-index: 1; left: 12px; right: 12px; top: calc(12px
 @media (max-height: 640px) { header { top: 6px; } h1 { font-size: 1.3rem; } #cuando { font-size: 1rem; margin: 0; } .cuales { gap: 4px; } .boton { min-height: 44px; font-size: 1.08rem; } #frase { font-size: 1.22rem; padding: 9px 18px; } #abajo button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { #frase { transition: none; } }
 [data-solo] :is(#verLargas, #verCortas) { display: none; } /* una tanda sola no tiene pestañas */
-#largas:has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, 1fr); } #largas:has(> :nth-child(7):last-child) > * { grid-column: span 3; } #largas:has(> :nth-child(7):last-child) > :nth-child(n + 5) { grid-column: span 4; } /* siete: cuatro arriba y tres abajo */
+#largas:has(> :nth-child(7):last-child) { grid-template-columns: repeat(24, 1fr); } #largas:has(> :nth-child(7):last-child) > * { grid-column: span 8; } #largas:has(> :nth-child(7):last-child) > :nth-child(n + 4) { grid-column: span 6; } #largas:has(> :nth-child(7):last-child) > :nth-child(4) { grid-column: span 7; } #largas:has(> :nth-child(7):last-child) > :nth-child(7) { grid-column: span 5; } /* siete: tres arriba y cuatro abajo, con más lugar para Diversión */

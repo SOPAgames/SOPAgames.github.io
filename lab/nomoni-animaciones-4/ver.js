@@ -1,12 +1,12 @@
 // Pasa las animaciones de Nomoni, la que se elija abajo. Con data-solo="ticket,baile" en #escena muestra nada más que esas: así salen las páginas de una tanda. Con ?ver=eco arranca en esa; con &seg=3.5 la deja quieta en ese segundo; con ?noche, de noche; y ?mide pone en el título cuánto tarda cada dibujo.
 /* global Lapiz */
-import { LARGAS, CORTAS, CIERRES, ESCENAS, vista } from './app-55b75425/escenas/todas.js';
-import { cuadro, carro, enManija } from './app-55b75425/escenas/comun.js';
-import * as Asp from './app-55b75425/js/aspecto.js';
-import { D } from './app-55b75425/js/datos.js';
-import { granoDe, montar, pintarDeNuevo } from './app-55b75425/js/acompanante.js';
-import { hacer } from './app-55b75425/js/nube.js';
-import * as Bo from './app-55b75425/js/boton.js';
+import { LARGAS, CORTAS, CIERRES, ESCENAS, vista } from './app-5998e395/escenas/todas.js';
+import { cuadro, carro, enManija } from './app-5998e395/escenas/comun.js';
+import * as Asp from './app-5998e395/js/aspecto.js';
+import { D } from './app-5998e395/js/datos.js';
+import { granoDe, montar, pintarDeNuevo } from './app-5998e395/js/acompanante.js';
+import { hacer } from './app-5998e395/js/nube.js';
+import * as Bo from './app-5998e395/js/boton.js';
 const $ = id => document.getElementById(id), cv = $('toma'), cx = cv.getContext('2d'), pide = new URLSearchParams(location.search);
 const NOMBRES = { // en el botón, arriba, y cuándo sale
   puerta: ['La puerta', 'La puerta giratoria', 'Al tildar el sueldo. Va en la gratis.'], eco: ['El eco', 'El eco y la polilla', 'Al pagar todos los fijos'], ropa: ['Ropa', 'Ropa', 'Al cerrar el mes, si gastaste más en Compras'], mascota: ['Mascota', 'Mascota', 'Al cerrar el mes, si gastaste más en Familia y mascotas'], delivery: ['Delivery', 'Delivery', 'Al cerrar el mes, si gastaste más en Comer afuera'],
