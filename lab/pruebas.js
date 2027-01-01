@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'nomoni-animaciones-4', serie: 'nomoni', nombre: 'Nomoni: las siete del cierre de mes', fecha: '1 de enero, 15:36', nota: 'Siete largas, con su frase, para las categorías que no tenían: súper, transporte, casa, diversión, salud y cuidado, regalos y otros. De día y de noche. Todavía no están en la app.' },
   { id: 'nomoni-5', serie: 'nomoni', nombre: 'Nomoni 5', fecha: '1 de enero, 8:00', nota: 'Las animaciones, en su momento: la puerta giratoria al tildar el sueldo, el eco al pagar todos los fijos, y ropa, mascota o delivery al cerrar el mes. Las ocho cortas van con las frases. Y la noche es azul, como el descanso de Napodoro. Para verlas sin esperar: Prueba, Animaciones largas o Animaciones cortas.' },
   { id: 'nomoni-animaciones-3', serie: 'nomoni', nombre: 'Nomoni: tres cortas, el ticket corregido', fecha: '1 de enero, 7:36', nota: 'El ticket ahora es amarillento y queda de bufanda, justo debajo de la boca, con tres vueltas. Al girar ya no pierde los brazos. El baile y la calculadora siguen igual. Todavía no están en la app.' },
   { id: 'nomoni-animaciones-2', serie: 'nomoni', nombre: 'Nomoni: tres cortas más', fecha: '1 de enero, 7:30', nota: 'El ticket, que sale tan largo que termina de bufanda. El baile, ahora con el carrito de pareja. Y la calculadora, que dada vuelta le gusta más. De día y de noche. Todavía no están en la app.' },
