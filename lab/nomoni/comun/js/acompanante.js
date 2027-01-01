@@ -20,7 +20,7 @@ export function conCosas(e, p, t) { // le suma a la escena lo que usa en ese ges
   if (p === 'riega') { const Q = (x, y) => [e.cx + x * e.k * .78, e.base - y * e.k * .78]; e.encima = (H, M, T, k) => planta(H, T, k, t, Q); e.delante = (H, M, T, k, P) => regadera(H, M, T, k, P, t, Q); } return Mu.conMuebles(e, p, t);
 }
 const actor = new Personaje.Actor(), granos = {};
-let cv, cx, ojo, hoja, w = 0, h = 0, pose = null, t = 0, cambio = 0, antes = 0, reloj = 0, turno = 0, trazo = 0, desde = 0, vieja = false, tope = 3, tam = 0, crece = null, grande = false, empieza = 0, enCorta = false, salto = 0, borde = 0, tapado = false; // empieza: la animación corta; enCorta: si ahora está en ella, y no en la pausa
+let cv, cx, ojo, hoja, w = 0, h = 0, pose = null, t = 0, cambio = 0, antes = 0, reloj = 0, turno = 0, trazo = 0, desde = 0, vieja = false, tope = 3, tam = 0, crece = null, grande = false, empieza = 0, enCorta = false, salto = 0, borde = 0, tapado = false, nacio = 0; // empieza: la animación corta; enCorta: si ahora está en ella, y no en la pausa
 
 export function escenaPara(w, h, conNube, fijo) { // fijo: el tamaño, si no sale del lugar
   const k = fijo || (conNube ? Math.min((w - 12) / 350, (h - 20) / 462) : Math.min((w - 12) / 430, (h - 24) / 350)), base = Math.round(h - 20 * Math.max(.6, k));
@@ -38,7 +38,7 @@ export function texturaDelFondo() { // el grano del papel, repetido en toda la a
 }
 function medir() { // el sueño ocupa todo el ancho de la pantalla; él, no más de 360. Arriba de él sobra un poco de hoja, para que saltar o cambiar de tamaño no lo corte
   const lugar = cv.parentElement, r = { width: lugar.offsetWidth, height: lugar.offsetHeight }, sue = !!esSueno(pose), enReloj = lugar.id === 'escenario' || lugar.id === 'fueEscena', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
-  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { crece = tam && W === w && !grande ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco
+  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { nacio ||= performance.now(); crece = tam && W === w && !grande && performance.now() - nacio > 1500 ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco. Al abrir no: aparecía grande, con la nubecita encima de la cara
   if (W === w && H === h && sue === grande && !vieja) return; vieja = false; grande = sue;
   w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
   hoja = sue ? null : hojaNueva(w, h, s, true); if (hoja) { hoja.vida = VIDA; hoja.amp = 1.7 * VIDA; } else Su.soltar(); cv.width = sue ? w * s : hoja.W; cv.height = sue ? h * s : hoja.H; cv.style.width = w + 'px'; cv.style.height = h + 'px';
