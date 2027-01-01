@@ -29,7 +29,7 @@ export function escenaPara(w, h, conNube, fijo) { // fijo: el tamaño, si no sal
 export const granoDe = s => granos[s] ||= Lapiz.makeGrain(Lapiz.G, s);
 const hojaNueva = (w, h, s, capa) => new Lapiz.Hoja(w, h, s, { ...Asp.hoja(), capa, grain: granoDe(s), imageData: (a, b) => new ImageData(a, b) });
 export function montar(canvas) { cv = canvas; cx = cv.getContext('2d'); ojo = new ResizeObserver(medir); ojo.observe(cv.parentElement); }
-export function mudar(lugar) { if (cv.parentElement !== lugar) { ojo.disconnect(); lugar.append(cv); ojo.observe(lugar); tam = 0; } medir(); mover(); } // es uno solo: va a la pantalla que se esté mirando
+export function mudar(lugar) { if (cv.parentElement !== lugar) { ojo.disconnect(); lugar.append(cv); ojo.observe(lugar); tam = nacio = 0; } medir(); mover(); } // es uno solo: va a la pantalla que se esté mirando
 export function pintarDeNuevo() { vieja = true; medir(); texturaDelFondo(); } // al arrancar y al pasar de día a noche
 export function texturaDelFondo() { // el grano del papel, repetido en toda la app. Va transparente, y el personaje también: así el color de fondo puede cambiar solo
   const s = 2, W = Lapiz.G, g = granoDe(s), im = new ImageData(W, W), c = document.createElement('canvas'), claro = Asp.hoja().papel[0]; c.width = c.height = W;
@@ -38,7 +38,7 @@ export function texturaDelFondo() { // el grano del papel, repetido en toda la a
 }
 function medir() { // el sueño ocupa todo el ancho de la pantalla; él, no más de 360. Arriba de él sobra un poco de hoja, para que saltar o cambiar de tamaño no lo corte
   const lugar = cv.parentElement, r = { width: lugar.offsetWidth, height: lugar.offsetHeight }, sue = !!esSueno(pose), enReloj = lugar.id === 'escenario' || lugar.id === 'fueEscena', W = sue ? Math.min(560, Math.floor(enReloj ? innerWidth : r.width)) : Math.min(360, Math.floor(r.width)), util = Math.floor(sue && !enReloj ? r.height : Math.min(r.height, 350)), H = util + (sue || !enReloj ? 0 : Math.min(110, lugar.offsetTop));
-  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { nacio ||= performance.now(); crece = tam && W === w && !grande && performance.now() - nacio > 1500 ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco. Al abrir no: aparecía grande, con la nubecita encima de la cara
+  if (W < 60 || util < 60) return; const k = escenaPara(W, util).k; if (!sue && k !== (crece ? crece.a : tam)) { nacio ||= performance.now(); crece = tam && W === w && !grande && performance.now() - nacio > 1500 ? { de: tam, a: k, desde: performance.now() } : null; if (!crece) tam = k; } // si cambia el lugar, el tamaño pasa de a poco. Recién llegado a una pantalla no: aparecía grande, con la nubecita encima de la cara
   if (W === w && H === h && sue === grande && !vieja) return; vieja = false; grande = sue;
   w = W; h = H; const s = Math.max(2, Math.min(tope, Math.ceil(devicePixelRatio || 1)));
   hoja = sue ? null : hojaNueva(w, h, s, true); if (hoja) { hoja.vida = VIDA; hoja.amp = 1.7 * VIDA; } else Su.soltar(); cv.width = sue ? w * s : hoja.W; cv.height = sue ? h * s : hoja.H; cv.style.width = w + 'px'; cv.style.height = h + 'px';
