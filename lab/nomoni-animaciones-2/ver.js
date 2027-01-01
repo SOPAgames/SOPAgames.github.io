@@ -1,17 +1,17 @@
 // Pasa las animaciones de Nomoni, la que se elija abajo. Con data-solo="ticket,baile" en #escena muestra nada más que esas: así salen las páginas de una tanda. Con ?ver=eco arranca en esa; con &seg=3.5 la deja quieta en ese segundo; con ?noche, de noche; y ?mide pone en el título cuánto tarda cada dibujo.
 /* global Lapiz */
-import { LARGAS, CORTAS, ESCENAS, vista } from './app-ee2df09c/escenas/todas.js';
-import { cuadro, carro, enManija } from './app-ee2df09c/escenas/comun.js';
-import * as Asp from './app-ee2df09c/js/aspecto.js';
-import { D } from './app-ee2df09c/js/datos.js';
-import { granoDe, montar, pintarDeNuevo } from './app-ee2df09c/js/acompanante.js';
-import { hacer } from './app-ee2df09c/js/nube.js';
-import * as Bo from './app-ee2df09c/js/boton.js';
+import { LARGAS, CORTAS, ESCENAS, vista } from './app-14fa25f2/escenas/todas.js';
+import { cuadro, carro, enManija } from './app-14fa25f2/escenas/comun.js';
+import * as Asp from './app-14fa25f2/js/aspecto.js';
+import { D } from './app-14fa25f2/js/datos.js';
+import { granoDe, montar, pintarDeNuevo } from './app-14fa25f2/js/acompanante.js';
+import { hacer } from './app-14fa25f2/js/nube.js';
+import * as Bo from './app-14fa25f2/js/boton.js';
 const $ = id => document.getElementById(id), cv = $('toma'), cx = cv.getContext('2d'), pide = new URLSearchParams(location.search);
 const NOMBRES = { // en el botón, arriba, y cuándo sale
   puerta: ['La puerta', 'La puerta giratoria', 'Al tildar el sueldo. Va en la gratis.'], eco: ['El eco', 'El eco y la polilla', 'Al pagar todos los fijos'], ropa: ['Ropa', 'Ropa', 'Al cerrar el mes, si gastaste más en Compras'], mascota: ['Mascota', 'Mascota', 'Al cerrar el mes, si gastaste más en Familia y mascotas'], delivery: ['Delivery', 'Delivery', 'Al cerrar el mes, si gastaste más en Comer afuera'],
   alcancia: ['Alcancía', 'La alcancía', 'Corta'], avioncito: ['Avioncito', 'El avioncito', 'Corta'], esconde: ['Sobre', 'El sobre', 'Corta'], precio: ['Etiqueta', 'La etiqueta', 'Corta'], bolsaEnorme: ['Bolsa', 'La bolsa enorme', 'Corta'], aplasta: ['Factura', 'La factura aplastada', 'Reemplazada por La calculadora'],
-  ticket: ['El ticket', 'El ticket', 'Corta. En lugar de los fideos.'], baile: ['El baile', 'El baile', 'Corta. Con el carrito de pareja.'], calculadora: ['La calculadora', 'La calculadora', 'Corta. En lugar de la factura aplastada.'] };
+  ticket: ['Ticket', 'El ticket', 'Corta. En lugar de los fideos.'], baile: ['Baile', 'El baile', 'Corta. Con el carrito de pareja.'], calculadora: ['Calculadora', 'La calculadora', 'Corta. En lugar de la factura aplastada.'] };
 const SOLO = document.getElementById('escena').dataset.solo?.split(',');
 const QUIETO = { DURA: 1e9, ALTO: 262, FRASE: '', camara: () => ({ x: 0, w: 446 }), dibujar: (h, t, V) => cuadro(h, t, V, enManija(t), { encima: X => carro(X) }) }; // antes de elegir
 let E = QUIETO, w = 0, h = 0, S = 2, piso = 0, alto = 0, hoja = null, nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.5, lentos = 0;

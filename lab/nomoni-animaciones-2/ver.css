@@ -9,3 +9,4 @@ header { position: absolute; z-index: 1; left: 12px; right: 12px; top: calc(12px
 #abajo { display: flex; justify-content: center; gap: 10px; } #abajo button { min-height: 46px; padding: 0 14px; font-size: 1.15rem; color: var(--azul); } #abajo [aria-pressed=true] { color: var(--tinta); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 @media (max-height: 640px) { header { top: 6px; } h1 { font-size: 1.3rem; } #cuando { font-size: 1rem; margin: 0; } .cuales { gap: 4px; } .boton { min-height: 44px; font-size: 1.08rem; } #frase { font-size: 1.22rem; padding: 9px 18px; } #abajo button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { #frase { transition: none; } }
+[data-solo] :is(#verLargas, #verCortas) { display: none; } /* una tanda sola no tiene pestañas */
