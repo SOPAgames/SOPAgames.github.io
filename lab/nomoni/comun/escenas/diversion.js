@@ -1,7 +1,7 @@
 // Cerró el mes, Diversión: la entrada del cine sale una moneda. El balde de pochoclo es más grande que él, y se lleva todas las demás.
 import { tramo, pulso, rebote, mover, cruza, enManija, guinos, cuadro, chango, pieza, linea, girar, recta, caja, luz, sombra, rayitas, polvo, piso, sobreMano, bocaDe, deQ, moneda, recorrido, camina, C, CREMA, ovalo, smooth, curve, lerp, hash, Z, LUGAR } from './comun.js';
 const { sin, cos, PI, max, min, abs } = Math;
-export const DURA = 13, ALTO = 400, FRASE = 'La entrada fue barata. El pochoclo va en cuotas.';
+export const DURA = 13, ALTO = 418, FRASE = 'La entrada fue barata. El pochoclo va en cuotas.';
 const BOLE = -282, UNA = .75, ENTRADA = 1.35, GUARDA = 2.35, CAE = 3.1, PAGA = 4.1, CUOTAS = 24, EMPUJA = 7.05, FRENA = 9.2, SALTA = 9.75, ATAJA = 10.3, COME = 10.95;
 export const FOTO = 5;
 export const camara = t => ({ x: tramo(t, 2.5, -96, 3.3, -66, 7, -66, 8.4, 2), w: tramo(t, 2.5, 510, 3.3, 592, 7, 592, 8.4, 520) });
