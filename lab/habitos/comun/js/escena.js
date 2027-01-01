@@ -5,10 +5,19 @@ import * as Mu from '../intentos/mundo.js';
 import * as caminar from '../intentos/caminar.js';
 import * as leer from '../intentos/leer.js';
 import * as meditar from '../intentos/meditar.js';
+import * as ejercicio from '../intentos/ejercicio.js';
+import * as madrugar from '../intentos/madrugar.js';
+import * as estirar from '../intentos/estirar.js';
+import * as diario from '../intentos/diario.js';
+import * as hilo from '../intentos/hilo.js';
+import * as cama from '../intentos/cama.js';
+import * as estudiar from '../intentos/estudiar.js';
+import * as agua from '../intentos/agua.js';
+import * as agradecer from '../intentos/agradecer.js';
 import * as Asp from './aspecto.js';
 import { granoDe } from './acompanante.js';
 import { hacer } from './nube.js';
-export const ESCENAS = { caminar, leer, meditar };
+export const ESCENAS = { caminar, leer, meditar, ejercicio, madrugar, estirar, diario, hilo, cama, estudiar, agua, agradecer };
 const PEDAZO = 360, arriba = () => o.arriba || (h < 500 ? h * .28 : 190), lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // arriba: lo que se guarda para la frase, sin que pise la X
 let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, dpr = 1, S = 2, piso = 0, ancho = 0, viva, tela, fondo = [], nubes = [], nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.4, lentos = 0, termino = false;
 const final = () => E.camara(E.DURA + 1).w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba

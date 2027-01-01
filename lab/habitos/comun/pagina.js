@@ -3,6 +3,7 @@ import * as A from './js/acompanante.js';
 import * as N from './js/nube.js';
 import * as Bo from './js/boton.js';
 import { segun } from './js/cortos.js';
+import './js/momentos.js';
 import { $ } from './js/dom.js';
 import { n, dias, empieza, piensa } from './reenviar.js';
 import * as L from './js/palitos.js';

@@ -11,7 +11,7 @@ const rebote = (t, a, v = 5, w = 16) => t < a ? 0 : Math.exp(-(t - a) * v) * cos
 const linea = (X, p, o) => X.T(curve(p, false, 2), { w: 3, p: 1.7, wob: .4, tin: 2, tout: 5, ...o });
 const polvo = (X, x, y, f, sd) => { if (f > 0 && f < 1) for (const s of [-1, 1]) { const c = X.Q(x + s * (252 + 50 * f), y + 16 * f), r = (9 + 9 * f) * X.k; X.T(curve(ovalo(c[0], c[1], r * 1.3, r, 9), true, 2), { w: 2.8, p: 1.5 * (1 - f), seed: sd + s, wob: .5, tin: 1, tout: 3 }); } };
 export const CADA = 15;
-const calma = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'); export const segun = g => g in DURA && calma?.matches ? 'sillon' : g; // con Reducir movimiento no hace ninguno de estos: queda sentado, con la misma frase
+const calma = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'); export const segun = g => (g in DURA || g?.startsWith('m-')) && calma?.matches ? 'sillon' : g; // con Reducir movimiento no hace ninguno de estos: queda sentado, con la misma frase
 const R = {};
 
 // ---------- amaga pararse: se despega un poco, lo piensa, y vuelve a caer en el mismo hueco ----------

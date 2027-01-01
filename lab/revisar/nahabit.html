@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Revisar Nahabit</title>
+<style>body { margin: 0; padding: 8px; background: #333; color: #eee; font: 12px ui-monospace, monospace; } #g { display: flex; flex-wrap: wrap; gap: 8px; } figure { margin: 0; } figure div { overflow: hidden; } iframe { border: 0; background: #fff; transform-origin: 0 0; } pre { white-space: pre-wrap; margin: 6px 0; }</style>
+</head>
+<body>
+<pre id="r">abriendo…</pre><div id="g" aria-hidden="true"></div>
+<script>
+  // Nahabit en muchas pantallas a la vez, cada una con datos propios, hasta un momento, y ahí se queda quieta.
+  // /lab/revisar/nahabit.html?app=habitos-10&tam=320x568,393x852&aspecto=dia&casos=en-agua,sale-agua,cuadro-agua,asoma-agua,telarana:2&escala=.6&vel=3     El número después de : es el segundo en que se para
+  const q = new URLSearchParams(location.search), app = (q.get('app') || 'habitos-10').replace(/[^a-z0-9-]/g, ''), lista = (k, d) => (q.get(k) || d).split(','), R = document.getElementById('r'), G = document.getElementById('g'), dicho = [], espera = s => new Promise(f => setTimeout(f, s * 1000)), vel = +(q.get('vel') || 1);
+  const TODOS = 'leer,agua,caminar,ejercicio,meditar,madrugar,cama,estudiar,diario,estirar,hilo,agradecer', marca = i => `#mios li:nth-child(${i}) .marca`, no = i => `#mios li:nth-child(${i}) .hoyNo`, nombre = i => `#mios li:nth-child(${i}) .cual`;
+  const CASOS = { // datos, y los pasos: un selector se toca, un número espera, y un texto con ? adelante se anota (si él está haciendo eso)
+    telarana: ['visto=4&total=5&corta=4&habitos=leer,agua,caminar', []], telaranaPro: ['visto=9&total=5&corta=9&pago=anual&habitos=' + TODOS, []], trofeo: ['total=29&habitos=leer,agua,caminar', [marca(1)]], trofeo100: ['total=99&habitos=leer', [marca(1)]], trofeo365: ['total=364&habitos=leer,libre', [marca(2)]], caja: ['total=1&habitos=leer,agua,libre', [marca(3)]], cajaPro: ['total=1&pago=anual&habitos=' + TODOS + ',libre', [marca(13)]],
+    // los cruces
+    seguidos: ['total=8&habitos=leer,agua,caminar&intentos=leer,agua,caminar', [marca(1), .5, '?r-leer', marca(2), .5, '?r-agua', marca(3), .5, '?r-caminar', marca(3), .3, '?sillon']],
+    trofeoYotros: ['total=29&habitos=leer,agua,libre', [marca(1), .6, '?m-trofeo', marca(2), .6, '?m-trofeo', marca(3), .6, '?m-trofeo', no(3), .3, '?m-trofeo', 1.5, '!intento', marca(1), .4, '?sillon', marca(1), .5, '?r-leer', 1.2, '!intento']],
+    trofeoYescena: ['total=29&habitos=leer,caminar', [marca(2), .5, '?m-trofeo', 1.5, '!intento']], escenaYtrofeo: ['total=2&habitos=caminar,leer', [marca(1), 1.6, '!intento', '#intentoCerrar', .3, '!intento', marca(2), 1.6, '!intento']],
+    libre30: ['total=29&habitos=libre,agua', [marca(1), .5, '?m-trofeo']], telaranaYmarca: ['visto=4&total=4&corta=3&habitos=ejercicio,agua&intentos=ejercicio', [.3, '?m-telarana', marca(1), .5, '?r-ejercicio', '#irAjustes', .3, '#irHoy', .5, '?sillon']], telaranaYvuelve: ['visto=4&total=4&corta=3&habitos=ejercicio', [.3, '?m-telarana', '#irFue', .5, '#irHoy', .5, '?sillon']], ayer: ['visto=1&total=2&habitos=leer', [.5, '?sillon']], dosDias: ['visto=2&total=2&corta=1&habitos=leer', [.5, '?sillon']], tresDias: ['visto=3&total=2&corta=2&habitos=leer', [.5, '?m-telarana']],
+    libreDentro: ['total=6&habitos=libre', [nombre(1), 1]], libreTres: ['total=2&habitos=libre', [marca(1), .5, '?m-caja', 1.5, '!intento']],
+    calmaTela: ['calma=1&visto=5&total=4&corta=4&habitos=leer', [.5, '?sillon']], calmaTrofeo: ['calma=1&total=29&habitos=leer', [marca(1), .5, '?sillon']], calmaCaja: ['calma=1&total=1&habitos=libre', [marca(1), .5, '?sillon']], calmaEscena: ['calma=1&total=2&habitos=agua&pago=anual', [marca(1), 1.8, '!intento']],
+    callado: ['callado=1&total=29&habitos=leer', [marca(1), .5, '?m-trofeo']], pagaDesdeEscena: ['total=2&habitos=agua', [marca(1), 1.6, '!intento', '#intentoMandar', .6, '!pro', '#proTexto .boton', 5.2, '!intento', '!pro']], pagaDesdeHabito: ['total=6&habitos=hilo', [nombre(1), 1, '.cartel .tambien .enlace', .6, '!pro', '#proTexto .boton', 5.2, '!hoja', '!pro', 1]], pro: ['total=6&habitos=hilo', [nombre(1), 1, '.cartel .tambien .enlace', .8]], mandarTrofeo: ['total=29&habitos=leer', [marca(1), 1, '=.avion']]
+  };
+  function caso(n) { const [k, id] = n.split('-'); if (!id) return CASOS[k]; return { en: [`total=6&pago=anual&habitos=${id}`, [nombre(1)]], sale: [`total=2&pago=anual&habitos=${id}`, [marca(1)]], cuadro: [`total=6&habitos=${id}`, [nombre(1), 1]], asoma: [`total=2&habitos=${id}`, [marca(1), 2]], antes: [`total=1&pago=anual&habitos=${id}`, [nombre(1), 1]] }[k]; }
+  function revisar(d, W) { // lo escrito de las escenas: que no se corte arriba ni pise la X
+    const r = [], p = [...d.querySelectorAll('.toma > p.esta')].find(x => x.getClientRects().length), c = p?.getBoundingClientRect(), t = p?.parentElement.getBoundingClientRect(); if (p) { const x = d.getElementById('intento').open && d.getElementById('intentoCerrar').getBoundingClientRect(); r.push(`frase a ${Math.round(c.top - t.top)} del borde, ${Math.round(c.height)} de alto`); if (c.top - 14 < t.top) r.push('SE CORTA ARRIBA'); if (x && c.top - 12 < x.bottom && c.left - 12 < x.right) r.push('PISA LA X'); }
+    for (const e of d.querySelectorAll('button, span, p, h1, h2, small, li')) { if (e.closest('#prueba') || !e.getClientRects().length || !e.textContent.trim() || (d.querySelector('dialog[open]') && !e.closest('dialog'))) continue; const z = e.getBoundingClientRect(); if (z.right > W.innerWidth + 1 || z.left < -1) r.push('SE SALE: ' + e.textContent.slice(0, 30)); } return r;
+  }
+  async function una(tam, asp, n0) {
+    const [n, seg] = n0.split(':'), [w, h] = tam.split('x').map(Number), k = +(q.get('escala') || 1), [datos, pasos] = caso(n), f = document.createElement('iframe'), c = document.createElement('figure'), m = document.createElement('div'), notas = []; f.width = w; f.height = h; f.style.transform = `scale(${k})`; m.style.cssText = `width:${w * k}px;height:${h * k}px`; m.append(f); c.append(n0, m); G.append(c);
+    await new Promise(z => { f.onload = z; f.src = `marco-nahabit.html?app=${app}&aspecto=${asp}&vel=${vel}&${datos}`; }); const W = f.contentWindow, d = f.contentDocument; for (let i = 0; i < 80 && !d.documentElement.hasAttribute('data-lista'); i++) await espera(.1);
+    const A = await W.eval(`import(new URL('../${app}/js/acompanante.js', location.href).href)`);
+    for (const x of pasos) { if (typeof x === 'number') await espera(x / vel); else if (x[0] === '?') { const ya = Object.keys(A.POSES).find(p => /^[rm]-/.test(p) && A.haciendo(p)) || 'sillon'; notas.push(ya === x.slice(1) ? `bien, ${ya}` : `MAL: ${ya} en vez de ${x.slice(1)}`); }; else if (x[0] === '!') notas.push(`${x.slice(1)} ${d.getElementById(x.slice(1)).open ? 'abierto' : 'cerrado'}`); else if (x[0] === '=') notas.push(`${x}: ${d.querySelector(x.slice(1)) ? 'está' : 'NO ESTÁ'}`); else { const e = d.querySelector(x); if (!e) { notas.push('NO ESTÁ ' + x); continue; } e.click(); } }
+    if (/^(en|sale)-/.test(n) && !seg) { for (let i = 0; i < 400 && !d.querySelector('.toma > p.esta'); i++) await espera(.1); await espera(.5); } else await espera((+seg || .2) / vel);
+    const g = d.getElementById('globo'); notas.push(...revisar(d, W), '«' + (d.querySelector('.toma > p.esta')?.childNodes[1]?.textContent || g.querySelector('span')?.firstChild?.textContent || '') + '»', ...W.errores.map(x => 'ERROR ' + x)); W.quieto = true; dicho.push(`${tam} ${n0}: ${notas.join(' · ')}`);
+  }
+  (async () => {
+    if (q.has('fresco')) { const l = [...(await (await fetch(`../${app}/sw.js`, { cache: 'reload' })).text()).matchAll(/"([^"]+\.\w+)"/g)].map(x => x[1]); await Promise.all(['', ...l].map(x => fetch(`../${app}/${x}`, { cache: 'reload' }))); await fetch('marco-nahabit.html', { cache: 'reload' }); }
+    const cola = []; for (const tam of lista('tam', '320x568')) for (const asp of lista('aspecto', 'dia')) for (const n of lista('casos', Object.keys(CASOS).join())) cola.push([tam, asp, n]); const total = cola.length;
+    await Promise.all(Array.from({ length: +(q.get('juntas') || 4) }, async () => { while (cola.length) { const x = cola.shift(); try { await una(...x); } catch (e) { dicho.push(x + ' FALLA ' + e.message); } R.textContent = `faltan ${cola.length}\n` + dicho.join('\n'); } })); R.textContent = `LISTO: ${total}\n` + dicho.join('\n'); document.title = 'LISTO';
+  })();
+</script>
+</body>
+</html>
