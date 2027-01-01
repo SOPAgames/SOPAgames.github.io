@@ -1,12 +1,12 @@
 // Pasa las once animaciones de Nomoni, la que se elija abajo. Con ?ver=eco arranca en esa; con &seg=3.5 la deja quieta en ese segundo; con ?noche, de noche; y ?mide pone en el título cuánto tarda cada dibujo.
 /* global Lapiz */
-import { LARGAS, CORTAS, ESCENAS, vista } from './app-1619b8e8/escenas/todas.js';
-import { cuadro, carro, enManija } from './app-1619b8e8/escenas/comun.js';
-import * as Asp from './app-1619b8e8/js/aspecto.js';
-import { D } from './app-1619b8e8/js/datos.js';
-import { granoDe, montar, pintarDeNuevo } from './app-1619b8e8/js/acompanante.js';
-import { hacer } from './app-1619b8e8/js/nube.js';
-import * as Bo from './app-1619b8e8/js/boton.js';
+import { LARGAS, CORTAS, ESCENAS, vista } from './app-c853364a/escenas/todas.js';
+import { cuadro, carro, enManija } from './app-c853364a/escenas/comun.js';
+import * as Asp from './app-c853364a/js/aspecto.js';
+import { D } from './app-c853364a/js/datos.js';
+import { granoDe, montar, pintarDeNuevo } from './app-c853364a/js/acompanante.js';
+import { hacer } from './app-c853364a/js/nube.js';
+import * as Bo from './app-c853364a/js/boton.js';
 const $ = id => document.getElementById(id), cv = $('toma'), cx = cv.getContext('2d'), pide = new URLSearchParams(location.search);
 const NOMBRES = { // en el botón, arriba, y cuándo sale
   puerta: ['La puerta', 'La puerta giratoria', 'Al tildar el sueldo. Va en la gratis.'], eco: ['El eco', 'El eco y la polilla', 'Al pagar todos los fijos'], ropa: ['Ropa', 'Ropa', 'Al cerrar el mes, si gastaste más en Compras'], mascota: ['Mascota', 'Mascota', 'Al cerrar el mes, si gastaste más en Familia y mascotas'], delivery: ['Delivery', 'Delivery', 'Al cerrar el mes, si gastaste más en Comer afuera'],

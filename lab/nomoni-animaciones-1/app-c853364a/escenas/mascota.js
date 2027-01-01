@@ -7,7 +7,7 @@ const FRENA = 2.9, OFRECE = [3.6, 3.95], TOCA = 5.15, CAE = [5.5, 5.95], MANDA =
 export const FOTO = 1.9;
 export const camara = t => ({ x: tramo(t, 3, -2, 4, -12, 6.4, -12, 7.2, -2), w: tramo(t, 3, 456, 4, 424, 6.4, 424, 7.2, 456) });
 const vel = t => t < 3.4 ? 118 * smooth(.35, 1, t) * (1 - smooth(FRENA - .25, FRENA + .15, t)) : 190 * smooth(VA, VA + .5, t) * (1 - .72 * smooth(DUERME, DUERME + .9, t)); // a cuánto van
-const PASOS = (() => { const l = [0]; for (let i = 1; i < 3000; i++) l.push(l[i - 1] + vel(i / 100) / 100); return l; })(), andado = t => { const q = max(0, min(29.9, t)) * 100, i = floor(q); return lerp(PASOS[i], PASOS[i + 1], q - i); };
+const PASOS = (() => { const l = [0]; for (let i = 1; i < 60000; i++) l.push(l[i - 1] + vel(i / 100) / 100); return l; })(), andado = t => { const q = max(0, min(599, t)) * 100, i = floor(q); return lerp(PASOS[i], PASOS[i + 1], q - i); };
 const VUELTA = 900, CALLE = [['arbol', 60, 1.35, 44], ['farol', 250, 1.5, 61], ['pino', 392, 1.15, 31], ['pasto', 150, 1, 5], ['flor', 318, 1.1, 9], ['arbol', 560, 1.15, 45], ['piedra', 470, 1.2, 12], ['farol', 716, 1.5, 62], ['pasto', 640, 1.1, 7], ['pino', 830, 1.3, 33]];
 function calle(X) { // pasa por atrás y da la vuelta
   const { h, t, Q, k } = X, d = andado(t), m = X.V.w / 2 / k + 90; for (const [c, x, e, sd] of CALLE) { let u = ((x - d - X.V.x) % VUELTA + VUELTA) % VUELTA; if (u > VUELTA / 2) u -= VUELTA; if (abs(u) < m) COSAS[c](h, ...Q(u + X.V.x, 26), e * k, sd); }
