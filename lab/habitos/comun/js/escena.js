@@ -18,7 +18,7 @@ import * as Asp from './aspecto.js';
 import { granoDe } from './acompanante.js';
 import { hacer } from './nube.js';
 export const ESCENAS = { caminar, leer, meditar, ejercicio, madrugar, estirar, diario, hilo, cama, estudiar, agua, agradecer };
-const PEDAZO = 360, arriba = () => o.arriba || (h < 500 ? h * .28 : Math.max(190, o.callado ? 0 : alto + 117)), lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // arriba: lo que se guarda para la frase, sin que pise la X, aunque lleve tres renglones
+const PEDAZO = 360, arriba = () => Math.max(o.arriba || (h < 500 ? h * .28 : 190), o.callado ? 0 : alto + (o.arriba ? 46 : h < 500 ? 60 : 117)), lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // arriba: lo que se guarda para la frase, sin que pise la X, aunque lleve tres renglones
 let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, dpr = 1, S = 2, piso = 0, ancho = 0, viva, tela, fondo = [], nubes = [], nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.4, lentos = 0, termino = false, alto = 0;
 const alFin = () => E.camara(o.quieta ?? E.DURA + 1), final = () => alFin().w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
 const nueva = (a, b, sola) => { const x = new Lapiz.Hoja(a, b, S, { ...Asp.hoja(), sola, capa: true, grain: granoDe(2), imageData: (p, q) => new ImageData(p, q) }); x.amp = .8; x.vida = .6; return x; };

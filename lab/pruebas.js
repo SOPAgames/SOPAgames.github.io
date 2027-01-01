@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'habitos-10', serie: 'habitos', nombre: 'Nahabit 10', fecha: '1 de enero, 6:51', nota: 'Las doce escenas, una por hábito, al tercer día y adentro del hábito. Una telaraña al volver después de varios días, un trofeo a los 30, 100 y 365, y una caja al marcar tu hábito libre. Para verlo todo sin esperar: Prueba, Versión completa, y los botones de cada escena y cada momento.' },
   { id: 'nomoni-animaciones-1', serie: 'nomoni', nombre: 'Nomoni: las once animaciones', fecha: '1 de enero, 0:06', nota: 'Cinco largas, con su frase: la puerta giratoria, el eco y la polilla, ropa, mascota y delivery. Y seis cortas: alcancía, avioncito, sobre, etiqueta, bolsa y factura. De día y de noche. Todavía no están en la app.' },
   { id: 'nahabit-momentos-1', serie: 'habitos', nombre: 'Nahabit: los momentos', fecha: '31 de diciembre, 23:20', nota: 'Tres animaciones: la telaraña de cuando volvés después de varios días, el trofeo de los 30, 100 y 365, y la caja de tu hábito libre. De día y de noche. Todavía no están en la app.' },
   { id: 'nahabit-escenas-1', serie: 'habitos', nombre: 'Nahabit: las nueve escenas', fecha: '31 de diciembre, 20:50', nota: 'Nahabit prueba los nueve hábitos que faltaban, y le salen a su manera: ejercicio, madrugar, estirar, diario, hilo dental, la cama, estudiar, agua y agradecer. De día y de noche. Todavía no están en la app.' },
