@@ -2,8 +2,8 @@
 // Cada una: DURA, camara y dibujar. Donde necesita lugar del lado izquierdo, la cámara se corre un poco y vuelve.
 /* global Personaje */
 import { tramo, pulso, rebote, mover, brincos, conPeso, cruza, enManija, MANIJA, cierra, guinos, cuadro, carro, chango, pieza, linea, girar, forma, recta, caja, luz, punto, sombra, rayitas, polvo, sobreMano, deQ, remera, etiqueta, sobre, C, CREMA, ROSA, ovalo, cerrar, smooth, curve, lerp, Z, LUGAR } from './comun.js';
-const { sin, cos, PI, max, min, abs } = Math, ALTO = 262, FRASE = '', NADA = { x: 0, w: 430 };
-const corre = (a, b, c, d, x, w) => t => { const f = pulso(t, a, b, c, d); return { x: lerp(0, x, f), w: lerp(430, w, f) }; }, VUELVE = { aLx: null, aLy: null, aLm: null, aRx: null, aRy: null, aRm: null, fx: null, lx: null, ly: null, lidL: null, lidR: null, arc: 1, brow: 0, browY: 0, browT: 0, mc: null, mw: null, mo: 0, tilt: 0, lean: 0, eye: 1, cheek: 0, blush: null };
+const { sin, cos, PI, max, min, abs } = Math, ALTO = 262, FRASE = '', NADA = { x: 0, w: 446 };
+const corre = (a, b, c, d, x, w) => t => { const f = pulso(t, a, b, c, d); return { x: lerp(0, x, f), w: lerp(446, w, f) }; }, VUELVE = { aLx: null, aLy: null, aLm: null, aRx: null, aRy: null, aRm: null, fx: null, lx: null, ly: null, lidL: null, lidR: null, arc: 1, brow: 0, browY: 0, browT: 0, mc: null, mw: null, mo: 0, tilt: 0, lean: 0, eye: 1, cheek: 0, blush: null };
 
 // ---------- la alcancía: la agita, no suena, y le da dos palmaditas ----------
 function chancho(X, c, g, z = 1) {

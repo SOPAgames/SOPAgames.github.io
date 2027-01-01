@@ -1,17 +1,17 @@
 // Pasa las once animaciones de Nomoni, la que se elija abajo. Con ?ver=eco arranca en esa; con &seg=3.5 la deja quieta en ese segundo; con ?noche, de noche; y ?mide pone en el título cuánto tarda cada dibujo.
 /* global Lapiz */
-import { LARGAS, CORTAS, ESCENAS, vista } from './app-5f059e98/escenas/todas.js';
-import { cuadro, carro, enManija } from './app-5f059e98/escenas/comun.js';
-import * as Asp from './app-5f059e98/js/aspecto.js';
-import { D } from './app-5f059e98/js/datos.js';
-import { granoDe, montar, pintarDeNuevo } from './app-5f059e98/js/acompanante.js';
-import { hacer } from './app-5f059e98/js/nube.js';
-import * as Bo from './app-5f059e98/js/boton.js';
+import { LARGAS, CORTAS, ESCENAS, vista } from './app-1619b8e8/escenas/todas.js';
+import { cuadro, carro, enManija } from './app-1619b8e8/escenas/comun.js';
+import * as Asp from './app-1619b8e8/js/aspecto.js';
+import { D } from './app-1619b8e8/js/datos.js';
+import { granoDe, montar, pintarDeNuevo } from './app-1619b8e8/js/acompanante.js';
+import { hacer } from './app-1619b8e8/js/nube.js';
+import * as Bo from './app-1619b8e8/js/boton.js';
 const $ = id => document.getElementById(id), cv = $('toma'), cx = cv.getContext('2d'), pide = new URLSearchParams(location.search);
 const NOMBRES = { // en el botón, arriba, y cuándo sale
   puerta: ['La puerta', 'La puerta giratoria', 'Al tildar el sueldo. Va en la gratis.'], eco: ['El eco', 'El eco y la polilla', 'Al pagar todos los fijos'], ropa: ['Ropa', 'Ropa', 'Al cerrar el mes, si gastaste más en Compras'], mascota: ['Mascota', 'Mascota', 'Al cerrar el mes, si gastaste más en Familia y mascotas'], delivery: ['Delivery', 'Delivery', 'Al cerrar el mes, si gastaste más en Comer afuera'],
   alcancia: ['Alcancía', 'La alcancía', 'Corta'], avioncito: ['Avioncito', 'El avioncito', 'Corta'], esconde: ['Sobre', 'El sobre', 'Corta'], precio: ['Etiqueta', 'La etiqueta', 'Corta'], bolsaEnorme: ['Bolsa', 'La bolsa enorme', 'Corta'], aplasta: ['Factura', 'La factura aplastada', 'Corta'] };
-const QUIETO = { DURA: 1e9, ALTO: 262, FRASE: '', camara: () => ({ x: 0, w: 430 }), dibujar: (h, t, V) => cuadro(h, t, V, enManija(t), { encima: X => carro(X) }) }; // antes de elegir
+const QUIETO = { DURA: 1e9, ALTO: 262, FRASE: '', camara: () => ({ x: 0, w: 446 }), dibujar: (h, t, V) => cuadro(h, t, V, enManija(t), { encima: X => carro(X) }) }; // antes de elegir
 let E = QUIETO, w = 0, h = 0, S = 2, piso = 0, alto = 0, hoja = null, nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.5, lentos = 0;
 D.ajustes = { ...D.ajustes, aspecto: pide.has('noche') ? 'noche' : 'dia' };
 function preparar() {
