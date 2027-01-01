@@ -22,7 +22,7 @@ export const resumen = mes => C.resumen(D.fijos, D.meses.get(mes), mes, tope(), 
 export const primerMes = hoy => [...D.meses].filter(([, x]) => x.g.length || Object.keys(x.f).length).reduce((a, [m]) => m < a ? m : a, C.mesDe(D.ajustes.empezo || hoy));
 
 // ---------- las animaciones largas: cuál sale, si sale ----------
-export const AL_CERRAR = { compras: 'ropa', familia: 'mascota', afuera: 'delivery' }; // por la categoría en la que más se fue, sin contar los fijos. Las demás todavía no tienen escena: queda la frase
+export const AL_CERRAR = { compras: 'ropa', familia: 'mascota', afuera: 'delivery', super: 'super', transporte: 'transporte', casa: 'casa', diversion: 'diversion', salud: 'salud', regalos: 'regalos', otros: 'otros' }; // por la categoría en la que más se fue, sin contar los fijos
 export function largaPara(momento, mes) { // momento: sueldo, todo (pagó todos los fijos) o cierre (terminó ese mes). Una vez por mes cada una
   const id = momento === 'sueldo' ? 'puerta' : momento === 'todo' ? 'eco' : AL_CERRAR[C.porCategoria(D.meses.get(mes)?.g)[0]?.cat]; return id && (pago() || LARGAS_GRATIS.includes(id)) && D.ajustes.largas?.[momento] !== mes ? id : null;
 }

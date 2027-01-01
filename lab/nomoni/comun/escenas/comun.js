@@ -1,9 +1,9 @@
 // Lo que comparten las escenas: cómo se para él, cómo se mueve, la cámara, y con qué se dibuja. Todo sale de t: no hay cuadros guardados.
 // Medidas: las del carrito, con el piso en 0 y para arriba. Él va a Z de su tamaño. Q(x, y) es un lugar de la escena; M(x, y), uno de su cuerpo (300 x 296, desde el medio).
 // Una escena exporta DURA, FRASE, ALTO (dónde termina su cabeza al final: arriba va la frase), camara(t), con x (el medio) y w (cuánto entra a lo ancho), y dibujar(hoja, t, V).
-/* global Lapiz, Personaje, Acciones */
-import { chango } from '../js/carrito.js';
-export { chango };
+/* global Lapiz, Personaje, Acciones, Objetos */
+import { chango, COSAS } from '../js/carrito.js';
+export { chango, COSAS };
 const { smooth, curve, lerp, clamp, hash } = Lapiz, { C, ovalo, cerrar, lavado } = Acciones, { sin, cos, PI, max, min, abs } = Math;
 export { C, ovalo, cerrar, smooth, curve, lerp, clamp, hash };
 export const Z = .72, LUGAR = -104, CREMA = [250, 232, 196], MADERA = [206, 164, 122], METAL = [150, 164, 196], ROSA = [246, 150, 172];
@@ -26,13 +26,13 @@ export const MANIJA = { aRx: 172, aRy: 168, aRm: 18, fx: 22, lx: 1.7 }, enManija
 export const cierra = (P, v = 1) => { P.lidL = max(P.lidL, v); P.lidR = max(P.lidR, v); return P; };
 export const guinos = (P, t, ...a) => a.some(x => t > x && t < x + .14) ? cierra(P) : P;
 
-// ---------- armar el cuadro: de atrás para adelante, antes, él (encima va entre el cuerpo y las manos), delante y despues ----------
+// ---------- armar el cuadro: de atrás para adelante, antes, él (encima va entre el cuerpo y las manos; P.suelo: más para el fondo o más para adelante), delante y despues ----------
 export const lugarDe = V => (x, y) => [V.cx + (x - V.x) * V.k, V.base - y * V.k];
 export function cuadro(h, t, V, P, o) {
-  Acciones.version(h); const k = V.k, Q = lugarDe(V), lw = clamp(k, .72, 1.15) * lerp(1, Z, .4), T = (p, q) => h.trazo(p, { ...q, w: (q.w || 3) * lw }), z = P.zoom || Z, X = { h, t, k, P, Q, T, e: { cx: Q(0, 0)[0], base: Q(0, 0)[1], k } };
+  Acciones.version(h); const k = V.k, Q = lugarDe(V), lw = clamp(k, .72, 1.15) * lerp(1, Z, .4), T = (p, q) => h.trazo(p, { ...q, w: (q.w || 3) * lw }), z = P.zoom || Z, X = { h, t, k, V, P, Q, T, e: { cx: Q(0, 0)[0], base: Q(0, 0)[1], k } };
   o.antes?.(X); const con = (hc, M) => ({ ...X, M, kz: k * z }); // kz: el tamaño de él en la pantalla
   const gira = abs((P.rot || 0) % (2 * PI)) > .01;
-  Personaje.dibujar(h, { ...Personaje.BASE, ...P, zoom: z, dx: P.x / z, hop: (P.hop || 0) + (P.y || 0) / z }, { ...X.e, fondo: () => o.fondo?.(X), encima: (hc, M) => o.encima?.({ ...con(hc, M), hc, gira }), delante: (hc, M) => o.delante?.({ ...con(hc, M), hc, gira }) }, t, 'calma', 99);
+  Personaje.dibujar(h, { ...Personaje.BASE, ...P, zoom: z, dx: P.x / z, hop: (P.hop || 0) + (P.y || 0) / z }, { ...X.e, base: Q(0, P.suelo || 0)[1], fondo: () => o.fondo?.(X), encima: (hc, M) => o.encima?.({ ...con(hc, M), hc, gira }), delante: (hc, M) => o.delante?.({ ...con(hc, M), hc, gira }) }, t, 'calma', 99);
   o.despues?.(X);
 }
 export const carro = (X, o = {}) => chango(X.h, X.e, X.T, { dx: LUGAR / Z }, X.t, false, { off: 0, g: 0, ...o });
@@ -73,4 +73,22 @@ export function sobre(X, x, y, o = {}) { // una cuenta: el sobre, y si tiene pat
   if (o.patas) for (const s of [-1, 1]) { const a = o.paso ? 9 * sin(o.paso + (s > 0 ? PI : 0)) : 0, l = o.paso ? max(0, 6 * cos(o.paso + (s > 0 ? PI : 0))) : 0; linea(X, [R(s * 15, 20), R(s * 15 + a * .5, 10), R(s * 15 + a, l)], { w: 3.6, p: 2, seed: sd + 20 + s, tin: 1, tout: 1 }); linea(X, [R(s * 15 + a - 2, l), R(s * 15 + a + 8 * (o.mira || 1), l)], { w: 4.4, p: 2.2, seed: sd + 22 + s, tin: 1, tout: 1 }); }
   const b = o.patas ? 18 : 0; pieza(X, caja(R, -42, b, 42, b + 54, 4), col, .5, sd); linea(X, [R(-40, b + 52), R(0, b + 24), R(40, b + 52)], { w: 3.2, p: 1.9, seed: sd + 1 }); pieza(X, recta(R, [[20, b + 7], [20, b + 20], [33, b + 20], [33, b + 7]]), C.coral, 1, sd + 2, { w: 2.4, p: 1.5 });
   if (o.patas) { const m = (o.mira || 1) * 4, ya = b + 17, cerrado = o.cierra; for (const s of [-1, 1]) { if (cerrado) linea(X, [R(m + s * 10 - 4, ya), R(m + s * 10, ya + 3), R(m + s * 10 + 4, ya)], { w: 3.2, p: 2, seed: sd + 5 + s, tin: 1, tout: 1 }); else punto(X, R(m + s * 10, ya), 2.9 * X.k * z); if (o.serio) linea(X, [R(m + s * 15, ya + 9), R(m + s * 5, ya + 5)], { w: 3.4, p: 2, seed: sd + 7 + s, tin: 1, tout: 1 }); } linea(X, [R(m - 4, ya - 9 - (o.serio ? 1 : -1)), R(m, ya - 9), R(m + 4, ya - 9 - (o.serio ? 1 : -1))], { w: 2.8, p: 1.8, seed: sd + 10, tin: 1, tout: 1 }); }
+}
+
+// ---------- de las siete de cierre de mes ----------
+export const recorrido = (vel, hasta) => { const l = [0]; for (let i = 1; i <= hasta * 100; i++) l.push(l[i - 1] + vel(i / 100) / 100); return t => { const q = clamp(t * 100, 0, l.length - 1.001), i = Math.floor(q); return lerp(l[i], l[i + 1], q - i); }; }; // de la velocidad, cuánto anduvo
+export const camina = (P, d, v) => { const p = d * .075; P.lean = (P.lean || 0) + .05 * v; P.y = (P.y || 0) + 5 * abs(sin(p)) * min(1, v * 2); P.pie = max(0, sin(p)) * min(1, v * 3); P.aRx -= 135 * .05 * v; P.tuL -= .25 * v; return P; }; // empujando el carrito
+export function moneda(X, x, y, r, gi = 0, sd = 5000, g = 0) { const c = X.Q(x, y), a = Math.max(.14, abs(cos(gi))), R = r * X.k; pieza(X, ovalo(...c, R * a, R, 18, g), C.mostaza, 1.05, sd, { w: 3.4 }); if (a > .5) X.T(ovalo(...c, R * .62 * a, R * .62, 14, g), { w: 2.2, p: 1.2, seed: sd + 1, tin: 1, tout: 1 }); }
+export function monedaPiso(X, x, y, r, sd = 5010) { const c = X.Q(x, y); pieza(X, ovalo(...c, r * X.k, r * .42 * X.k, 18), C.mostaza, 1.05, sd, { w: 3.4 }); X.T(ovalo(...c, r * .6 * X.k, r * .22 * X.k, 12), { w: 2, p: 1.1, seed: sd + 1, tin: 1, tout: 1 }); } // acostada
+export function gota(X, x, y, r, col = C.mar, sd = 5020) { const R = (a, b) => X.Q(x + a * r, y + b * r); pieza(X, curve([[0, 2], [.75, .35], [.7, -.55], [0, -1], [-.7, -.55], [-.75, .35]].map(q => R(...q)), true, 1.5), col, 1, sd, { w: 2.8, p: 1.8 }); }
+export const bocaDe = X => { const P = X.P; return [P.fx * 1.15 + (P.mx || 0), P.fy * 296 - 30]; }; // dónde está la boca, en medidas de su cuerpo: lo que come tiene que llegar hasta acá
+const VUELTA = 900, CALLE = [['arbol', 60, 1.35, 44], ['farol', 250, 1.5, 61], ['pino', 392, 1.15, 31], ['pasto', 150, 1, 5], ['flor', 318, 1.1, 9], ['arbol', 560, 1.15, 45], ['piedra', 470, 1.2, 12], ['farol', 716, 1.5, 62], ['pasto', 640, 1.1, 7], ['pino', 830, 1.3, 33]];
+export function calle(X, d) { // pasa por atrás y da la vuelta
+  const { h, Q, k } = X, { COSAS } = Objetos, m = X.V.cx / k + 90; for (const [c, x, e, sd] of CALLE) { let u = ((x - d - X.V.x) % VUELTA + VUELTA) % VUELTA; if (u > VUELTA / 2) u -= VUELTA; if (abs(u) < m) COSAS[c](h, ...Q(u + X.V.x, 26), e * k, sd); }
+  const raya = (y, o) => { const p = []; for (let x = -m; x <= m; x += 16) p.push(Q(X.V.x + x, y + 1.3 * sin((x + d) * .021))); X.T(p, { wob: .5, tin: 6, tout: 8, ...o }); }; raya(24, { w: 3, p: 1.5, seed: 740, cortes: .2 }); raya(-34, { w: 3.2, p: 1.8, seed: 742, cortes: .1 }); raya(-43, { w: 2.4, p: 1.2, seed: 743, cortes: .1 });
+  for (let i = -5; i < 6; i++) { const u = ((i * 130 - d) % 1430 + 1430 + 715) % 1430 - 715; if (abs(u) < m) X.T([Q(X.V.x + u + 12, 22), Q(X.V.x + u - 14, -32)], { w: 2.2, p: .9, seed: 745 + i, wob: .4, tin: 2, tout: 4 }); } // las baldosas
+}
+export const mordida = (p, x, y, r) => p.map(q => { const dx = q[0] - x, dy = q[1] - y, d = Math.hypot(dx, dy); return d >= r || d < .01 ? q : [x + dx / d * r, y + dy / d * r]; }); // le saca un bocado redondo a una forma (en la pantalla)
+export function tubo(X, p, w, col, sd) { // una manguera: p, el medio, en la pantalla; w, medio ancho. Con un trazo grueso, de noche cambiaba de color al salir de arriba de él
+  const q = curve(p, false, 3), A = [], B = []; q.forEach((c, i) => { const m = q[max(0, i - 1)], n = q[min(q.length - 1, i + 1)], l = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, x = -(n[1] - m[1]) / l * w * X.k, y = (n[0] - m[0]) / l * w * X.k; A.push([c[0] + x, c[1] + y]); B.push([c[0] - x, c[1] - y]); }); pieza(X, A.concat(B.reverse()), col, .95, sd, { w: 3 });
 }

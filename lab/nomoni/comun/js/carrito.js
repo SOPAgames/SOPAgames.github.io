@@ -58,7 +58,7 @@ function puestas(h, M, T, k, t) { // de punta, mirando apenas para el carrito
 const trazo = (T, R, p, sd, o) => T(curve(p.map(q => R(...q)), false, 2), { w: 3, p: 1.7, seed: sd, wob: .4, tin: 3, tout: 5, ...o }), forma = (R, p) => curve(p.map(q => R(...q)), true, 3), recta = (R, p) => p.map(q => R(...q)).concat([R(...p[0])]);
 const punto = (h, R, x, y, r) => h.relleno(ovalo(...R(x, y), r, r * 1.25, 10), { add: 2.4 });
 const luz = (R, a, b, d = .7, e = .35) => { const x0 = R(a, 0)[0], x1 = R(b, 0)[0]; return x => d + e * smooth(x0, x1, x); };
-const COSAS = {
+export const COSAS = {
   remo(h, T, R) {
     pieza(h, T, recta(R, [[-5, 0], [-5, 168], [5, 168], [5, 0]]), C.ocre, () => .85, 2100, { w: 3.6 });
     pieza(h, T, forma(R, [[-6, 160], [-19, 186], [-21, 226], [-12, 246], [0, 250], [12, 246], [21, 226], [19, 186], [6, 160]]), C.mostaza, luz(R, -20, 20), 2101);
@@ -107,7 +107,7 @@ export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[((
 // dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él, y a la derecha de 130 ninguna pasa de 260 de alto: ahí arriba está el botón Mandar
 const DONDE = { lampara: [56, 74, 0, .98, 0], remo: [100, 76, 0, .88, 1], trompeta: [138, 105, .04, .82, 2], cactus: [164, 106, .06, .84, 3], flamenco: [142, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 120, .31, .84, 7] };
 
-// o lo usan solo las escenas: off, cuánto está corrido; va, cuánto traquetea; rueda, lo que anduvo; cosas, qué lleva, por nombre; g, un golpe; a, cuánto se inclina; zx, de canto al girar sobre sí mismo (1 derecho, -1 al revés); parte, 'atras' (hasta lo que lleva) o 'adelante'
+// o lo usan solo las escenas: off, cuánto está corrido; va, cuánto traquetea; rueda, lo que anduvo; cosas, qué lleva, por nombre; g, un golpe; vuela, lo que todavía está en el aire: { cosa: [x, altura, giro] } desde su lugar; a, cuánto se inclina; zx, de canto al girar sobre sí mismo (1 derecho, -1 al revés); parte, 'atras' (hasta lo que lleva) o 'adelante'
 export function chango(h, e, T, P, t, activo, o = {}) { // el carrito entero, de atrás para adelante
   const k = e.k, off = o.off ?? P.dx * Z - LUGAR, va = o.va ?? (activo ? rodando(t) : 0), g = o.g ?? golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g + (o.a || 0), zx = o.zx ?? 1, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
   const Q = (x, y) => { const X = x - X0; return [e.cx + (120 + (X0 - 120 + X * ca + y * sa) * zx + off) * k, e.base - (y * ca - X * sa * 1) * k]; }, fino = (p, sd, o) => T(p, { w: 3, p: 1.7, seed: sd, wob: .4, tin: 2, tout: 3, ...o });
@@ -117,7 +117,7 @@ export function chango(h, e, T, P, t, activo, o = {}) { // el carrito entero, de
   const lleva = (o.cosas || loQueLleva(cuantas, vez)).map((c, i) => [c, i]).sort((x, y) => DONDE[x[0]][4] - DONDE[y[0]][4]);
   for (const [c, i] of lleva) {
     const [x, y, an, m] = DONDE[c], cc = caida(), cae = !o.cosas && i === 0 && cc < CAE; if (!o.cosas && i === 0 && cc < 0) continue;
-    const alto = cae ? 300 * (1 - (cc / CAE) ** 2) : 0, s = hash(i * 7 + 2), an2 = an + (cae ? (x > 130 ? -.3 : .35) * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x, oy = y + alto + (i ? 7 : 4) * Math.max(0, -g);
+    const [vx, vy, vg] = o.vuela?.[c] || [0, 0, 0], alto = cae ? 300 * (1 - (cc / CAE) ** 2) : vy, s = hash(i * 7 + 2), an2 = an + vg + (cae ? (x > 130 ? -.3 : .35) * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x + vx, oy = y + alto + (i ? 7 : 4) * Math.max(0, -g);
     const R = (u, v) => Q(ox + (u * co + v * si) * m, oy + (v * co - u * si) * m); R.k = k * m; R.a = -an2; COSAS[c](h, T, R);
   }
   } if (o.parte === 'atras') return Q;

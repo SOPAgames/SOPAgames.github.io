@@ -1,19 +1,12 @@
 // Cerró el mes, Familia y mascotas: la gata va sentada en el carrito, y él empuja. Señala, y él va; da un golpecito, y él frena. Lo que él le ofrece, lo tira.
-/* global Objetos */
-import { tramo, pulso, rebote, mover, enManija, cierra, guinos, cuadro, chango, pieza, linea, girar, forma, caja, luz, punto, sombra, rayitas, polvo, sobreMano, deQ, C, CREMA, ROSA, ovalo, cerrar, smooth, curve, lerp, Z, LUGAR } from './comun.js';
-const { sin, cos, PI, max, min, abs, floor } = Math, { COSAS } = Objetos;
+import { calle, tramo, pulso, rebote, mover, enManija, cierra, guinos, cuadro, chango, pieza, linea, girar, forma, caja, luz, punto, sombra, rayitas, polvo, sobreMano, deQ, C, CREMA, ROSA, ovalo, cerrar, smooth, curve, lerp, Z, LUGAR } from './comun.js';
+const { sin, cos, PI, max, min, abs, floor } = Math;
 export const DURA = 12.6, ALTO = 262, FRASE = 'Es su carrito. Yo empujo.';
 const FRENA = 2.9, OFRECE = [3.6, 3.95], TOCA = 5.15, CAE = [5.5, 5.95], MANDA = 6.75, VA = 7.35, DUERME = 9.6;
 export const FOTO = 1.9;
 export const camara = t => ({ x: tramo(t, 3, -2, 4, -12, 6.4, -12, 7.2, -2), w: tramo(t, 3, 456, 4, 424, 6.4, 424, 7.2, 456) });
 const vel = t => t < 3.4 ? 118 * smooth(.35, 1, t) * (1 - smooth(FRENA - .25, FRENA + .15, t)) : 190 * smooth(VA, VA + .5, t) * (1 - .72 * smooth(DUERME, DUERME + .9, t)); // a cuánto van
 const PASOS = (() => { const l = [0]; for (let i = 1; i < 60000; i++) l.push(l[i - 1] + vel(i / 100) / 100); return l; })(), andado = t => { const q = max(0, min(599, t)) * 100, i = floor(q); return lerp(PASOS[i], PASOS[i + 1], q - i); };
-const VUELTA = 900, CALLE = [['arbol', 60, 1.35, 44], ['farol', 250, 1.5, 61], ['pino', 392, 1.15, 31], ['pasto', 150, 1, 5], ['flor', 318, 1.1, 9], ['arbol', 560, 1.15, 45], ['piedra', 470, 1.2, 12], ['farol', 716, 1.5, 62], ['pasto', 640, 1.1, 7], ['pino', 830, 1.3, 33]];
-function calle(X) { // pasa por atrás y da la vuelta
-  const { h, t, Q, k } = X, d = andado(t), m = X.V.w / 2 / k + 90; for (const [c, x, e, sd] of CALLE) { let u = ((x - d - X.V.x) % VUELTA + VUELTA) % VUELTA; if (u > VUELTA / 2) u -= VUELTA; if (abs(u) < m) COSAS[c](h, ...Q(u + X.V.x, 26), e * k, sd); }
-  const raya = (y, o) => { const p = []; for (let x = -m; x <= m; x += 16) p.push(Q(X.V.x + x, y + 1.3 * sin((x + d) * .021))); X.T(p, { wob: .5, tin: 6, tout: 8, ...o }); }; raya(24, { w: 3, p: 1.5, seed: 740, cortes: .2 }); raya(-34, { w: 3.2, p: 1.8, seed: 742, cortes: .1 }); raya(-43, { w: 2.4, p: 1.2, seed: 743, cortes: .1 });
-  for (let i = -5; i < 6; i++) { const u = ((i * 130 - d) % 1430 + 1430 + 715) % 1430 - 715; if (abs(u) < m) X.T([Q(X.V.x + u + 12, 22), Q(X.V.x + u - 14, -32)], { w: 2.2, p: .9, seed: 745 + i, wob: .4, tin: 2, tout: 4 }); } // las baldosas
-}
 function gata(X, Q0, parte) { // naranja y a rayas. Se sienta como si el carrito fuera un trono
   const { t, k } = X, senala = pulso(t, .5, .75, 1.5, 1.75) + pulso(t, MANDA, MANDA + .2, 8.3, 8.6), para = pulso(t, FRENA - .35, FRENA - .2, FRENA + .25, FRENA + .45), ve = pulso(t, 4.1, 4.3, TOCA + .3, TOCA + .5), zarpa = pulso(t, TOCA - .12, TOCA, TOCA + .12, TOCA + .35), dor = smooth(DUERME, DUERME + .7, t), desd = pulso(t, 5.75, 5.95, 6.6, 6.75), res = .012 * sin(t * (dor > .5 ? 2 : 3)), v = vel(t) / 190, bo = 2.2 * abs(sin(t * 15)) * v;
   const R0 = (x, y) => Q0(118 + x, 108 + bo + y), col = [240, 168, 96], osc = [206, 118, 62];
@@ -36,7 +29,7 @@ export function dibujar(h, t, V) {
   const v = vel(t) / 190, paso = andado(t) * .075, b = enManija(t), da = pulso(t, OFRECE[0], OFRECE[1], CAE[0], 6.2), fr = rebote(t, FRENA + .1, 5, 14), dor = smooth(DUERME, DUERME + .6, t);
   const P = mover(t, b, [.5, .8, { fx: 26, lx: 1.8, ly: -.3 }], [FRENA - .1, FRENA + .1, { lidL: .05, lidR: .05, brow: 1, browY: 5 }], [3.35, 3.55, { aLx: -152, aLy: 62 }], [OFRECE[0], OFRECE[1], { aLx: 66, aLy: 76, aLm: 40, lidL: .2, lidR: .2, mw: 17, mc: .6 }], [4.2, 4.4, { browT: -.35, blush: 1.1 }], [TOCA + .05, TOCA + .2, { lx: 1.9, ly: 1.5, lidL: 0, lidR: 0, mw: 10, mc: -.1, browT: -.5, browY: 8 }], [6.1, 6.5, { aLx: null, aLy: null, aLm: null, ly: .2, browT: 0 }], [6.6, 6.8, { lidL: .7, lidR: .7, browY: -3 }], [MANDA + .15, MANDA + .3, { lidL: .05, lidR: .05, browY: 5, ly: -.4 }], [VA, VA + .4, { mc: .45, mw: 15, lidL: .2, lidR: .24, brow: 0 }], [DUERME + .3, DUERME + .6, { brow: .9, browY: 6, lidL: .05, lidR: .05, mw: 9, mc: .1, ly: .2 }], [11.4, 11.7, { fx: 0, lx: 0, ly: 0, brow: 0, lidL: .3, lidR: .34, mw: 17, mc: .6 }]);
   P.lean = .055 * v * (1 - .5 * dor) - .05 * fr; P.y = 5 * abs(sin(paso)) * min(1, v * 2) * (1 + dor); P.pie = max(0, sin(paso)) * min(1, v * 3); P.sy -= .02 * v + .02 * fr; P.aRx -= 135 * P.lean; P.tuL -= .25 * v; guinos(P, t, 1.2, 2.3, 4.55, 8.6, 10.6, 12.1);
-  cuadro(h, t, V, P, { antes: X => calle({ ...X, V: { ...V, w: V.cx * 2 } }), encima: X => {
+  cuadro(h, t, V, P, { antes: X => calle(X, andado(t)), encima: X => {
     const o = { off: 0, g: .8 * fr, va: v * .55, rueda: andado(t), cosas: [] }, P0 = { dx: LUGAR / Z }, Q0 = chango(X.h, X.e, X.T, P0, t, false, { ...o, parte: 'atras' }); gata(X, Q0, 'cola'); const al = girar(Q0, 120, 106); pieza(X, forma(al, [[-72, 0], [-74, 14], [-60, 22], [0, 18], [60, 22], [74, 14], [72, 0], [0, -6]]), C.rojo, .95, 3955); gata(X, Q0); chango(X.h, X.e, X.T, P0, t, false, { ...o, parte: 'adelante' }); },
     delante: X => { if (t > 3.5 && t < TOCA) lata(X, sobreMano(X, -1, 4, 30), .02 * sin(t * 8)); },
     despues: X => { const u = (t - TOCA) / (CAE[1] - TOCA); if (u > 0 && t < 7.9) { const d = andado(t) - andado(VA), y = u < 1 ? lerp(78, -14, u * u) + 46 * u * (1 - u) : -14, x = lerp(-50, -12, min(1, u)) + 24 * smooth(1, 2, u) - d; lata(X, X.Q(x, y + 5 * max(0, rebote(t, CAE[1], 5, 15)) * (u > 1)), u < 1 ? -5 * u : -6.28 - 1.57 * smooth(1, 1.3, u)); } rayitas(X, -12, -8, 30, 44, .5, PI - .5, 4, pulso(t, CAE[1], CAE[1] + .05, 6.15, 6.3), 3960); rayitas(X, 76, 158, 14, 26, 1.9, 3.4, 3, pulso(t, FRENA - .25, FRENA - .18, FRENA + .2, FRENA + .35), 3965);
