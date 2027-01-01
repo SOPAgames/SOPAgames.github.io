@@ -4,8 +4,8 @@ import * as C from './cuentas.js';
 export const CATEGORIAS = ['super', 'afuera', 'transporte', 'casa', 'compras', 'diversion', 'salud', 'familia', 'regalos', 'otros']; // el nombre de cada una está en la planilla, con "cat_" adelante
 export const CLASES = ['alquiler', 'luz', 'agua', 'internet', 'telefono', 'suscripcion', 'gimnasio', 'seguro']; // los fijos que se ofrecen, con "fijo_" adelante; además están "sueldo" y "otro"
 // Qué va gratis: anotar sin límite, tres gastos fijos, los ingresos fijos, y este mes y el anterior en "Cómo nos fue". En la completa, todos los fijos y todos los meses.
-export const FIJOS_GRATIS = 3, MESES_GRATIS = 1, FRASES_PAGAS = [];
-const AJUSTES = { aspecto: 'dia', frases: true, idioma: null, moneda: null, tope: 0, empezo: null, visto: null, pago: null, ofrecido: false, vioFue: false, aperturas: 0 }; // moneda e idioma: null, los del teléfono; pago: qué plan tiene; ofrecido y vioFue: si ya vio la pantalla de pago al empezar y en "Cómo nos fue"; aperturas: de cuántas viene, que dice qué cae en el carrito
+export const FIJOS_GRATIS = 3, MESES_GRATIS = 1, LARGAS_GRATIS = ['puerta'];
+const AJUSTES = { aspecto: 'dia', frases: true, idioma: null, moneda: null, tope: 0, empezo: null, visto: null, pago: null, ofrecido: false, vioFue: false, aperturas: 0, largas: {} }; // moneda e idioma: null, los del teléfono; pago: qué plan tiene; ofrecido y vioFue: si ya vio la pantalla de pago al empezar y en "Cómo nos fue"; aperturas: de cuántas viene, que dice qué cae en el carrito; largas: en qué mes salió cada animación larga
 export const D = { ajustes: { ...AJUSTES }, fijos: [], meses: new Map(), falla: null };
 export async function cargar() {
   D.ajustes = { ...AJUSTES, ...await P.leer('ajustes') }; D.fijos = await P.leer('fijos') || []; D.meses = new Map();
@@ -20,6 +20,12 @@ const guardarMes = mes => escribir('mes:' + mes, D.meses.get(mes));
 export function delMes(mes) { if (!D.meses.has(mes)) D.meses.set(mes, { g: [], f: {} }); return D.meses.get(mes); }
 export const resumen = mes => C.resumen(D.fijos, D.meses.get(mes), mes, tope(), D.ajustes.tope);
 export const primerMes = hoy => [...D.meses].filter(([, x]) => x.g.length || Object.keys(x.f).length).reduce((a, [m]) => m < a ? m : a, C.mesDe(D.ajustes.empezo || hoy));
+
+// ---------- las animaciones largas: cuál sale, si sale ----------
+export const AL_CERRAR = { compras: 'ropa', familia: 'mascota', afuera: 'delivery' }; // por la categoría en la que más se fue, sin contar los fijos. Las demás todavía no tienen escena: queda la frase
+export function largaPara(momento, mes) { // momento: sueldo, todo (pagó todos los fijos) o cierre (terminó ese mes). Una vez por mes cada una
+  const id = momento === 'sueldo' ? 'puerta' : momento === 'todo' ? 'eco' : AL_CERRAR[C.porCategoria(D.meses.get(mes)?.g)[0]?.cat]; return id && (pago() || LARGAS_GRATIS.includes(id)) && D.ajustes.largas?.[momento] !== mes ? id : null;
+}
 
 // ---------- los gastos: { i: número propio, m: monto, c: categoría, d: día } ----------
 export function anotar(g) { const x = { i: nuevo(), ...g }; delMes(C.mesDe(x.d)).g.push(x); guardarMes(C.mesDe(x.d)); return x; }

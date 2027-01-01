@@ -2,9 +2,10 @@
 // y el que cae sobre algo pintado de blanco sigue siendo tinta. Sirve para cualquier dibujo que pinte de blanco su cuerpo antes de las líneas de adentro.
 import * as P from './puente.js';
 import { D } from './datos.js';
-export const DIA = { papel: [246, 241, 230], grafito: [30, 27, 31] }, NOCHE = { papel: [43, 43, 46], blanco: [232, 228, 220], tiza: [184, 178, 174], grafito: [30, 27, 31] };
+export const DIA = { papel: [246, 241, 230], grafito: [30, 27, 31] }, NOCHE = { papel: [32, 57, 79], blanco: [232, 228, 220], tiza: [184, 178, 174], grafito: [30, 27, 31] };
 let noche = false;
 export const esNoche = () => noche;
+export const cola = antes => noche ? antes + 'noche=1' : ''; // lo que se manda de noche se abre de noche
 export const hoja = () => noche ? NOCHE : DIA; // para dibujos con papel
 export const suelta = () => ({ opaque: false, grafito: noche ? NOCHE.tiza : DIA.grafito }); // para lo que va solo, sobre el fondo de la app
 export const color = k => getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();

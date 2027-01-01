@@ -3,7 +3,7 @@
 // Medidas de la escena: 430 de ancho y 350 de alto, desde el medio, con el piso en 0. Las de él son las del cuerpo, 300 x 296, achicadas por Z.
 /* global Lapiz, Personaje, Acciones */
 import { taza } from './gestos.js';
-const { hash, smooth, curve, lerp, clamp } = Lapiz, { ovalo, cerrar, C } = Acciones, G = Personaje.GESTOS, Z = .72, LUGAR = -104, TAU = Math.PI * 2;
+const { hash, smooth, curve, lerp, clamp } = Lapiz, { ovalo, cerrar, C } = Acciones, G = Personaje.GESTOS, TAU = Math.PI * 2; export const Z = .72, LUGAR = -104;
 const ROSA = [246, 150, 172], TERRACOTA = [222, 132, 96], METAL = [150, 164, 196], CREMA = [250, 226, 168];
 const pulso = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t)), guino = t => { const n = Math.floor(t / 3.7), q = t - n * 3.7 - hash(n + 5) * 2; return q > .8 && q < .96 ? 1 : 0; };
 const pieza = (h, T, p, col, f, sd, o) => { h.relleno(p, { tapa: 1, white: 1 }); if (col) h.relleno(p, { agua: col, f }); T(cerrar(p), { w: 4, p: 2.2, seed: sd, wob: .45, tin: 3, tout: 5, ...o }); };
@@ -16,6 +16,7 @@ export function cargar(n, v) { cuantas = n; vez = v; }
 export function estrenar() { desde = performance.now() + 900; }
 const caida = () => desde ? (performance.now() - desde) / 1000 : 99; // segundos desde que empieza a caer lo nuevo
 export const cayendo = () => { const c = caida(); return c > -.1 && c < ASIENTA; };
+export const faltaCaer = () => desde ? Math.max(0, ASIENTA - caida()) : 0; // cuánto falta para que lo nuevo quede quieto
 const golpe = () => { const c = caida() - CAE; return c > 0 && c < 1.2 ? Math.exp(-c * 5) * Math.cos(c * 17) : 0; };
 
 // ---------- él ----------
@@ -106,26 +107,30 @@ export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[((
 // dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él, y a la derecha de 130 ninguna pasa de 260 de alto: ahí arriba está el botón Mandar
 const DONDE = { lampara: [56, 74, 0, .98, 0], remo: [100, 76, 0, .88, 1], trompeta: [138, 105, .04, .82, 2], cactus: [164, 106, .06, .84, 3], flamenco: [142, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 120, .31, .84, 7] };
 
-function chango(h, e, T, P, t, activo) { // el carrito entero, de atrás para adelante
-  const k = e.k, off = P.dx * Z - LUGAR, va = activo ? rodando(t) : 0, g = golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
-  const Q = (x, y) => { const X = x - X0; return [e.cx + (X0 + X * ca + y * sa + off) * k, e.base - (y * ca - X * sa * 1) * k]; }, fino = (p, sd, o) => T(p, { w: 3, p: 1.7, seed: sd, wob: .4, tin: 2, tout: 3, ...o });
-  { const c = Q(120, -4), A = 112 * k, B = 11 * k; h.relleno(ovalo(...c, A, B, 26), { agua: C.gris, f: (x, y) => { const d = ((x - c[0]) / A) ** 2 + ((y - c[1]) / B) ** 2; return d < 1 ? .9 * (1 - d) : 0; } }); }
+// o lo usan solo las escenas: off, cuánto está corrido; va, cuánto traquetea; rueda, lo que anduvo; cosas, qué lleva, por nombre; g, un golpe; a, cuánto se inclina; zx, de canto al girar sobre sí mismo (1 derecho, -1 al revés); parte, 'atras' (hasta lo que lleva) o 'adelante'
+export function chango(h, e, T, P, t, activo, o = {}) { // el carrito entero, de atrás para adelante
+  const k = e.k, off = o.off ?? P.dx * Z - LUGAR, va = o.va ?? (activo ? rodando(t) : 0), g = o.g ?? golpe(), a = va * (.022 * Math.sin(t * 15) - .012) + .02 * g + (o.a || 0), zx = o.zx ?? 1, X0 = 58, ca = Math.cos(a), sa = Math.sin(a), tira = 5 * va * Math.sin(t * 7.5);
+  const Q = (x, y) => { const X = x - X0; return [e.cx + (120 + (X0 - 120 + X * ca + y * sa) * zx + off) * k, e.base - (y * ca - X * sa * 1) * k]; }, fino = (p, sd, o) => T(p, { w: 3, p: 1.7, seed: sd, wob: .4, tin: 2, tout: 3, ...o });
+  if (o.parte !== 'adelante') {
+  { const c = Q(120, -4), A = 112 * k * Math.max(.3, Math.abs(zx)), B = 11 * k; h.relleno(ovalo(...c, A, B, 26), { agua: C.gris, f: (x, y) => { const d = ((x - c[0]) / A) ** 2 + ((y - c[1]) / B) ** 2; return d < 1 ? .9 * (1 - d) : 0; } }); }
   T(curve([Q(52, 137), Q(130, 143), Q(210, 148)], false, 4), { w: 3.4, p: 1.9, seed: 2200, wob: .4 }); // el borde de atrás
-  const lleva = loQueLleva(cuantas, vez).map((c, i) => [c, i]).sort((x, y) => DONDE[x[0]][4] - DONDE[y[0]][4]);
+  const lleva = (o.cosas || loQueLleva(cuantas, vez)).map((c, i) => [c, i]).sort((x, y) => DONDE[x[0]][4] - DONDE[y[0]][4]);
   for (const [c, i] of lleva) {
-    const [x, y, an, m] = DONDE[c], cc = caida(), cae = i === 0 && cc < CAE; if (i === 0 && cc < 0) continue;
+    const [x, y, an, m] = DONDE[c], cc = caida(), cae = !o.cosas && i === 0 && cc < CAE; if (!o.cosas && i === 0 && cc < 0) continue;
     const alto = cae ? 300 * (1 - (cc / CAE) ** 2) : 0, s = hash(i * 7 + 2), an2 = an + (cae ? (x > 130 ? -.3 : .35) * (1 - cc / CAE) : 0) + va * .035 * Math.sin(t * 7.5 + s * 6) + .05 * g * (s - .5), co = Math.cos(an2), si = Math.sin(an2), ox = x, oy = y + alto + (i ? 7 : 4) * Math.max(0, -g);
     const R = (u, v) => Q(ox + (u * co + v * si) * m, oy + (v * co - u * si) * m); R.k = k * m; R.a = -an2; COSAS[c](h, T, R);
   }
+  } if (o.parte === 'atras') return Q;
   const canasto = [[38, 126], [208, 134], [188, 66], [60, 60]].map(p => Q(...p)), en = (u, v) => { const l = (a, b) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], A = l(canasto[0], canasto[1]), B = l(canasto[3], canasto[2]); return [A[0] + (B[0] - A[0]) * v, A[1] + (B[1] - A[1]) * v]; }, cont = canasto.concat([canasto[0]]);
   h.relleno(cont, { tapa: 1, white: 1 }); h.relleno(cont, { agua: C.cielo, f: () => .42 });
   for (const u of [.13, .27, .41, .55, .69, .83]) fino([en(u, 0), en(u, 1)], 2210 + u * 100, { w: 2.5, p: 1.35 }); for (const v of [.36, .68]) fino([en(0, v), en(1, v)], 2220 + v * 100, { w: 2.5, p: 1.35 }); T(cont, { w: 4.2, p: 2.3, seed: 2230, wob: .4 });
   const rim = [[32, 132], [211, 141], [212, 129], [34, 120]]; pieza(h, T, recta(Q, rim), C.coral, () => 1, 2231, { w: 3.6 });
   T(curve([Q(62, 62), Q(52, 40), Q(60, 28), Q(120, 26), Q(196, 27)], false, 3), { w: 5, p: 2.4, seed: 2232, wob: .4 }); fino([Q(186, 66), Q(178, 28)], 2233, { w: 4.4, p: 2.2 }); // las patas
   T(curve([Q(36, 126), Q(26, 134), Q(12, 135)], false, 2), { w: 5, p: 2.4, seed: 2234, wob: .3 }); pieza(h, T, curve([[28, 142], [6, 141], [1, 134], [6, 127], [28, 128]].map(p => Q(...p)), true, 2), C.coral, () => 1, 2235, { w: 3.6 }); // la manija
-  const vuelta = -off / 13, rueda = (x, giro, sd) => { const c = Q(x, 13), an = .34 + .66 * Math.abs(Math.cos(giro)), r = 13 * k, o = ovalo(c[0], c[1], r * an, r, 20, giro ? .5 * Math.sin(giro) : 0); pieza(h, T, o.concat([o[0]]), C.gris, () => .75, sd, { w: 4 }); for (const z of [0, Math.PI / 2]) { const A = vuelta + z; T([[c[0] + Math.cos(A) * r * .55 * an, c[1] + Math.sin(A) * r * .55], [c[0] - Math.cos(A) * r * .55 * an, c[1] - Math.sin(A) * r * .55]], { w: 2.4, p: 1.5, seed: sd + 1 + z, wob: .2, tin: 1, tout: 1 }); } };
+  const vuelta = (o.rueda ?? -off) / 13, rueda = (x, giro, sd) => { const c = Q(x, 13), an = .34 + .66 * Math.abs(Math.cos(giro)) * Math.abs(zx), r = 13 * k, o = ovalo(c[0], c[1], r * an, r, 20, giro ? .5 * Math.sin(giro) : 0); pieza(h, T, o.concat([o[0]]), C.gris, () => .75, sd, { w: 4 }); for (const z of [0, Math.PI / 2]) { const A = vuelta + z; T([[c[0] + Math.cos(A) * r * .55 * an, c[1] + Math.sin(A) * r * .55], [c[0] - Math.cos(A) * r * .55 * an, c[1] - Math.sin(A) * r * .55]], { w: 2.4, p: 1.5, seed: sd + 1 + z, wob: .2, tin: 1, tout: 1 }); } };
   rueda(66, 0, 2240); rueda(188 + tira, .95 + va * 1.1 * Math.sin(t * 15), 2245); // la de adelante nunca apunta para donde va
   if (va > .3) for (const s of [0, 1]) T([Q(208 + s * 9, 22 - s * 10), Q(217 + s * 10, 27 - s * 9)], { w: 2.6, p: 1.6 * va, seed: 2250 + s, wob: .3, tin: 1, tout: 3 });
+  return Q;
 }
 
 // El café con las dos manos es el de gestos.js, pero la taza sube hasta la boca y no hasta los ojos
