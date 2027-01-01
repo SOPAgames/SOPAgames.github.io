@@ -48,7 +48,7 @@ const crecer = ya => { if (crece) { const u = Math.min(1, (ya - crece.desde) / 8
 function pintar() {
   const ya = performance.now(), sue = esSueno(pose); if (ya - desde > 1000 / TRAZOS - 25) { desde = ya; cv.trazo = ++trazo; alTrazar?.(trazo); } const va = [0, 3, 1, 4, 2, 5][trazo % 6]; // el trazo lleva su propio ritmo, se dibuje lo que se dibuje: atado a los dibujos, después de cada toque temblaba acelerado
   if (sue) { if (!Su.listo(sue, 'el')) Su.preparar(sue, w, h, Math.min(3, devicePixelRatio || 1), granoDe, 'el'); entera = true; return Su.pintar(cx, t, va, VIDA); }
-  if (corta(ya, va)) return; const g = POSES[pose][0], esc = conCosas(escenaPara(w, h, false, crecer(ya)), pose, t - actor.t0); hoja.variant = va;
+  if (corta(ya, va)) return; const g = POSES[pose][0], esc = conCosas(escenaPara(w, h, false, crecer(ya)), Co.es(pose) ? 'carrito' : pose, t - actor.t0); hoja.variant = va;
   Personaje.dibujar(hoja, actor.p, esc, t, g, 99); revelar();
 }
 function revelar() { const d = hoja.revelar(); if (entera) { entera = false; cx.putImageData(hoja.img, 0, 0); } else if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
