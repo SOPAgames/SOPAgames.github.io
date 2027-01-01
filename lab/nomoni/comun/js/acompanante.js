@@ -54,7 +54,7 @@ function pintar() {
 function revelar() { const d = hoja.revelar(); if (entera) { entera = false; cx.putImageData(hoja.img, 0, 0); } else if (d[2] > d[0]) cx.putImageData(hoja.img, 0, 0, d[0], d[1], d[2] - d[0], d[3] - d[1]);
 }
 function corta(ya, va) { // las animaciones cortas dibujan la escena entera. Devuelve si dibujó
-  const q = Co.es(pose) ? Co.enQue(pose, t - empieza) : null, e = escenaPara(w, h, false, tam); if (Co.es(pose)) Mu.conMuebles(e, 'carrito', 0); const b = Co.es(pose) ? Math.max(0, Math.round((w - Co.ANCHO * e.k) / 2 / w * 1000) / 10) : 0; if (b !== borde) { borde = b; cv.style.setProperty('--borde', b + '%'); } // en un lugar bajo sobra ancho, y se veía entrar y salir de la nada lo que va de costado
+  const q = Co.es(pose) ? Co.enQue(pose, t - empieza) : null, e = escenaPara(w, h, false, tam); if (Co.es(pose)) Mu.conMuebles(e, 'carrito', 0); const b = Co.es(pose) ? Math.max(0, Math.round((w - Co.ANCHO * e.k) / 2 / w * 1000) / 10 - 5) : 0; if (b !== borde) { borde = b; cv.style.setProperty('--borde', b + '%'); } // en un lugar bajo sobra ancho, y se veía entrar y salir de la nada lo que va de costado
   if (q === null) { if (enCorta) { enCorta = false; if (Co.es(pose)) { actor.gesto('carrito', t); actor.asentar(t); } } return false; }
   if (!enCorta) { enCorta = true; salto = actor.p.dx * Mu.Z - Mu.LUGAR; if (Math.abs(salto) > 12) salto = 0; } // si justo estaba empujando, vuelve de a poco a su lugar
   e.k = escenaPara(w, h, false, crecer(ya)).k; Mu.conMuebles(e, 'carrito', 0); hoja.variant = va; Co.dibujar(hoja, pose, q, e, salto * e.k * (1 - Lapiz.smooth(0, .35, q))); revelar(); return true;
