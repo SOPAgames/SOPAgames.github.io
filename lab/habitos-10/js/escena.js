@@ -20,7 +20,7 @@ import { hacer } from './nube.js';
 export const ESCENAS = { caminar, leer, meditar, ejercicio, madrugar, estirar, diario, hilo, cama, estudiar, agua, agradecer };
 const PEDAZO = 360, arriba = () => o.arriba || (h < 500 ? h * .28 : Math.max(190, o.callado ? 0 : alto + 117)), lienzo = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return c; }; // arriba: lo que se guarda para la frase, sin que pise la X, aunque lleve tres renglones
 let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, dpr = 1, S = 2, piso = 0, ancho = 0, viva, tela, fondo = [], nubes = [], nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.4, lentos = 0, termino = false, alto = 0;
-const final = () => E.camara(E.DURA + 1).w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
+const alFin = () => E.camara(o.quieta ?? E.DURA + 1), final = () => alFin().w, zoom = c => Math.min(w / c.w, (piso - arriba()) / E.NUBE[1] * final() / c.w); // en pantallas bajas se ve más chico, para que la frase entre arriba
 const nueva = (a, b, sola) => { const x = new Lapiz.Hoja(a, b, S, { ...Asp.hoja(), sola, capa: true, grain: granoDe(2), imageData: (p, q) => new ImageData(p, q) }); x.amp = .8; x.vida = .6; return x; };
 const espera = () => new Promise(r => setTimeout(r)), copia = x => { x.revelar(); const l = lienzo(x.W, x.H); l.getContext('2d').putImageData(x.img, 0, 0); return l; };
 export function pasar(lugar, id, opciones = {}) { // opciones: pie, lo que ocupan los botones de abajo; arriba, lo que se guarda para la frase, si el lugar es chico; suelo, a qué altura va el piso; callado, sin la frase; boton, el de Mandar, que va abajo de la nube; libre, algo que va escrito encima, para que ninguna nubecita del cielo le quede atrás; quieta, un segundo de la escena en el que se queda, sin avanzar; alFinal
@@ -35,8 +35,8 @@ async function preparar() {
   let x = null; for (let a = Mu.QUIETO[0]; a < Mu.QUIETO[1]; a += PEDAZO) if (a + PEDAZO > x0 && a < x1) { await espera(); if (yo !== turno) return; x ||= nueva(PEDAZO, Mu.ALTO, 1); x.variant = 0; Acciones.version(x); Mu.fijo(x, a); ya.push([a, copia(x)]); }
   fondo = ya; nubes = cielo; antes = performance.now(); cuadro(yo); caja.classList.add('lista');
 }
-function tapa([X, Y]) { // si al final esa nubecita queda detrás de lo escrito, en esa escena no va
-  const c = E.camara(E.DURA + 1), z = zoom(c), x = w / 2 + (X - c.x * Mu.LEJOS) * z, y = piso - (Y - (c.y || 0) * Mu.SUBEN) * z, r = caja.getBoundingClientRect();
+function tapa([X, Y]) { // si al final, o en el cuadro quieto, esa nubecita queda detrás de lo escrito, en esa escena no va
+  const c = alFin(), z = zoom(c), x = w / 2 + (X - c.x * Mu.LEJOS) * z, y = piso - (Y - (c.y || 0) * Mu.SUBEN) * z, r = caja.getBoundingClientRect();
   return [o.boton, o.libre].some(e => { if (!e?.isConnected) return false; const a = e.getBoundingClientRect(); return x + 50 * z > a.left - r.left && x - 50 * z < a.right - r.left && y + 26 * z > a.top - r.top && y - 26 * z < a.bottom - r.top; });
 }
 function pintar() {
