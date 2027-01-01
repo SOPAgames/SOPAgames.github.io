@@ -1,4 +1,4 @@
-// Cinco largas y ocho cortas, y GUARDADAS: las que Roque reemplazó, que no se tiran. Todavía no las usa la app: se miran en ../../escenas/
+// Cinco largas y ocho cortas, y GUARDADAS: las que Roque reemplazó, que no se tiran. Las cortas entran a la app por ../js/cortas.js, y las largas, por ../js/largas.js. Sueltas se miran en ../../escenas/
 import * as puerta from './puerta.js';
 import * as eco from './eco.js';
 import * as ropa from './ropa.js';
