@@ -1,0 +1,11 @@
+:root { --papel: #f6f1e6; --tinta: #1e1b1f; --suave: #6a636c; --azul: #4d63c4; color-scheme: only light; } :root[data-noche] { --papel: #2b2b2e; --tinta: #f0ebe0; --suave: #b0aeb2; --azul: #98a9f6; color-scheme: only dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html, body { height: 100%; margin: 0; overflow: hidden; } body { display: flex; flex-direction: column; align-items: center; background: var(--papel) var(--grano, none); color: var(--tinta); }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+/* El lugar de Nahabit mide lo mismo que en Hoy con tres hábitos: arriba va lo que ocupa la nube, y abajo, la lista */
+#cual { flex: none; height: 120px; margin: 0; padding-top: calc(22px + env(safe-area-inset-top)); font-size: 1.7rem; font-weight: 400; } .escenario { flex: 1 1 0; min-height: 130px; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; } .escenario canvas { display: block; flex: none; pointer-events: none; --m: linear-gradient(#0000, #000 9% 96%, #0000); -webkit-mask: var(--m); mask: var(--m); }
+#pie { flex: none; height: 349px; width: min(420px, 100%); padding: 14px 10px 0; } #cuales { display: grid; grid-template-columns: 1fr; gap: 4px; } @media (min-height: 780px) { #cual { height: 157px; } }
+.boton { min-height: 54px; padding: 0; font-size: 1.2rem; color: #1e1b1f; background: none 0 0 / 100% 300% no-repeat; animation: vive 1s step-end infinite; } .boton:active { transform: scale(.97); } .boton[aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } @keyframes vive { 0% { background-position: 0 0; } 33% { background-position: 0 50%; } 66% { background-position: 0 100%; } }
+#abajo { display: flex; justify-content: center; gap: 14px; } #abajo button { min-height: 48px; padding: 0 9px; white-space: nowrap; font-size: 1.15rem; color: var(--azul); } :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+@media (max-width: 350px) { .boton { font-size: 1.05rem !important; } }
+@media (max-height: 600px) { #pie { height: 275px; padding-top: 6px; } .boton { min-height: 48px; } #cual { font-size: 1.4rem; } }
+#abajo button:disabled { opacity: .4; cursor: default; }
