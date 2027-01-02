@@ -49,7 +49,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 #reparto, #lista { margin-bottom: 14px; } #reparto:empty, #lista:empty { display: none; }
 #registro > .enlace { display: block; margin: 0 auto; }
 
-#opciones { overflow-y: auto; } #opciones h1 { margin: 8px 0 14px; min-height: 44px; display: flex; align-items: center; } #opciones p { text-align: center; }
+#opciones { overflow-y: auto; } #opciones h1 { margin: 8px 0 14px; min-height: 44px; display: flex; align-items: center; } #opciones p { text-align: center; margin-bottom: 18px; }
 #bienvenida { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center; } #bienvenida > p:first-child { margin-top: auto; min-height: 134px; } #bienvenida .escenario { max-height: 270px; } #bienvenida .lema { margin: 26px 0 auto; } .nube.titulo span { padding: 14px 30px; }
 #pro { inset: 0; height: 100%; max-height: none; padding: calc(8px + env(safe-area-inset-top)) 22px calc(10px + env(safe-area-inset-bottom)); } #pro[open] { display: flex; flex-direction: column; align-items: center; } #proCerrar { position: absolute; left: 12px; top: calc(8px + env(safe-area-inset-top)); width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; z-index: 2; }
 #proEscena { flex: 1 1 90px; min-height: 90px; max-height: 200px; } #proNube { --sueno: 138px; min-height: 0; } #proNube.nube { margin: auto 0 -16px; padding-bottom: 32px; } #proNube.escena span { padding: 0 14px; } #proTexto { width: 100%; max-width: 360px; text-align: center; margin-bottom: auto; } #pro.pagado #proEscena { max-height: 300px; margin-top: auto; }
@@ -60,7 +60,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 nav { flex: none; display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); } nav button { flex: 0 1 200px; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
 
 dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; width: 100%; max-width: 480px; max-height: calc(88dvh - var(--teclado, 0px)); overflow-y: auto; border: 0; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); }
-.tapa { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px; } .tapa .enlace { margin-right: -12px; }
+.tapa { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px; } .tapa .enlace { margin-right: -12px; } .tapa:has(> #cerrar[hidden]) { justify-content: center; text-align: center; }
 .opciones button, .fila { width: 100%; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 4px 14px; text-align: left; } .opciones span, .fila > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .fila > span:has(+ input[type=range]) { flex: none; } .fila > span + .suave { text-align: right; } .fila > .valor { flex: 0 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; } .valor::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); opacity: .5; flex: none; margin: 0 4px 0 2px; }
 .grupo { margin: 0 0 14px; }
