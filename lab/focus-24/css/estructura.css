@@ -36,7 +36,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 
 #registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
 .tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
-.tramos button, .planes button, .legales .enlace, .colores button { position: relative; } :is(.tramos, .planes, .colores) button::before, .legales .enlace::before { content: ''; position: absolute; inset: -3px 0; } .colores button::before { inset: -2px; } .legales .enlace::before { inset: -4px 0; } /* se ven igual, pero el dedo tiene 44 puntos, que es lo que pide Apple */
+.tramos button, .planes button, .legales .enlace, .colores button { position: relative; } :is(.tramos, .planes, .colores) button::before, .legales .enlace::before { content: ''; position: absolute; inset: -3px 0; } .colores button::before { inset: -2px; } .planes button::before { inset: -4.5px 0; } .legales .enlace::before { inset: -4px 0; } /* se ven igual, pero el dedo tiene 44 puntos, que es lo que pide Apple */
 .periodo { display: flex; align-items: center; justify-content: space-between; margin: 10px -10px 0; } .periodo h1 { font-size: 1.2rem; text-align: center; text-wrap: balance; } #barras button:disabled { cursor: default; }
 .flecha { width: 44px; height: 44px; display: grid; place-items: center; } .flecha:disabled { opacity: .2; }
 #total { text-align: center; margin: 6px 0 18px; } #vacio { text-align: center; margin: 14px 0 20px; } #vacio .escenario { height: 230px; margin-bottom: 10px; }
