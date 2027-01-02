@@ -7,7 +7,7 @@ const ok=(n,x)=>log((x?'ok  ':'MAL ')+n),para=()=>++paso>=hasta&&new Promise(()=
 const teclas=async s=>{for(const c of s){b(c,$('#hoja .teclas')).click()}await esp(100)};
 const largaQue=()=>$('#larga').open;
 (async()=>{try{
-limpiar();await abrir();medir('apertura');await para();
+limpiar();localStorage.setItem('nom:ajustes',JSON.stringify({idioma:'es',aspecto:q.has('noche')?'noche':'dia'}));await abrir();medir('apertura');await para();
 b('Empezar').click();await esp(600);ok('el pago sale al empezar',$('#pro').open);medir('pago');log('X '+w.getComputedStyle($('#proCerrar')).borderWidth+' '+w.getComputedStyle($('#proCerrar')).backgroundColor);await para(); //2
 $('#proCerrar').click();await esp(500);ok('entra directo a Este mes',!$('#hoy').hidden&&!$('#pro').open&&!$('nav').hidden);medir('este mes vacío');await para(); //3
 $('#irFue').click();await esp(300);ok('fue vacío sin pago',!$('#pro').open);$('#irHoy').click();await esp(200);
