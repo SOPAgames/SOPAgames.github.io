@@ -104,7 +104,7 @@ export const COSAS = {
 };
 const ORDEN = ['cactus', 'flamenco', 'trompeta', 'enano', 'lampara', 'melon', 'casco', 'remo']; // en qué orden van cayendo
 export const loQueLleva = (n, v) => Array.from({ length: n }, (_, i) => ORDEN[(((v - i) % 8) + 8) % 8]); // la primera es la que cae
-// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él, y a la derecha de 130 ninguna pasa de 260 de alto: ahí arriba está el botón Mandar
+// dónde va cada una: x, altura del fondo, cuánto se inclina, cuánto mide, y de atrás para adelante. Ninguna llega hasta él, y a la derecha de 130 ninguna pasa de 260 de alto: ahí arriba está el botón Compartir
 const DONDE = { lampara: [56, 74, 0, .98, 0], remo: [100, 76, 0, .88, 1], trompeta: [138, 105, .04, .82, 2], cactus: [164, 106, .06, .84, 3], flamenco: [142, 102, 0, .82, 4], casco: [74, 116, -.04, .74, 5], melon: [122, 104, .04, .8, 6], enano: [162, 120, .31, .84, 7] };
 
 // o lo usan solo las escenas: off, cuánto está corrido; va, cuánto traquetea; rueda, lo que anduvo; cosas, qué lleva, por nombre; g, un golpe; vuela, lo que todavía está en el aire: { cosa: [x, altura, giro] } desde su lugar; a, cuánto se inclina; zx, de canto al girar sobre sí mismo (1 derecho, -1 al revés); parte, 'atras' (hasta lo que lleva) o 'adelante'

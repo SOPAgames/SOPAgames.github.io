@@ -7,7 +7,7 @@ import { hacer } from './nube.js';
 import { el } from './dom.js';
 let E = null, caja, cv, cx, f, o = {}, w = 0, h = 0, S = 2, piso = 0, alto = 0, hoja = null, nube = null, t = 0, antes = 0, reloj = 0, turno = 0, tope = 2.5, lentos = 0, termino = false;
 const calma = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
-export function pasar(lugar, id, opciones) { // opciones: frase (vacía si no van); boton, el de Mandar, que aparece con la nube; pie, lo que ocupan los botones de abajo; arriba, lo que ocupa la X; alFinal
+export function pasar(lugar, id, opciones) { // opciones: frase (vacía si no van); boton, el de Compartir, que aparece con la nube; pie, lo que ocupan los botones de abajo; arriba, lo que ocupa la X; alFinal
   parar(); E = LARGAS[id]; o = opciones; caja = lugar; cv = el('canvas', { role: 'img' }); cx = cv.getContext('2d'); f = el('p', { role: 'status' }); caja.replaceChildren(cv, f, o.boton || ''); t = calma?.matches ? E.DURA - .1 : 0; termino = false; preparar(); // con Reducir movimiento va derecho al final
 }
 export function parar() { turno++; clearTimeout(reloj); if (caja) { caja.classList.remove('lista', 'dicha'); caja.replaceChildren(); } E = caja = hoja = nube = null; }
