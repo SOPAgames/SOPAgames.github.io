@@ -25,9 +25,9 @@
 <main>
   <h1>La última de cada app</h1>
   <ul id="fijas"><!-- direcciones que no cambian: cada publicar.mjs, en little-apps, pisa app/NOMBRE/ con la última y anota el número en app/NOMBRE.json -->
-    <li><a href="app/napodoro/"><img src="app/napodoro/arte/icono-192.png" alt=""><strong>Napodoro</strong><span data-app="napodoro">&nbsp;</span></a></li>
-    <li><a href="app/nahabit/"><img src="app/nahabit/arte/icono-192.png" alt=""><strong>Nahabit</strong><span data-app="nahabit">&nbsp;</span></a></li>
-    <li><a href="app/nomoni/"><img src="app/nomoni/arte/icono-192.png" alt=""><strong>Nomoni</strong><span data-app="nomoni">&nbsp;</span></a></li>
+    <li><a href="app/napodoro/"><img alt=""><strong>Napodoro</strong><span data-app="napodoro">&nbsp;</span></a></li>
+    <li><a href="app/nahabit/"><img alt=""><strong>Nahabit</strong><span data-app="nahabit">&nbsp;</span></a></li>
+    <li><a href="app/nomoni/"><img alt=""><strong>Nomoni</strong><span data-app="nomoni">&nbsp;</span></a></li>
   </ul>
   <h2>Pruebas</h2>
   <ul id="lista"></ul>
@@ -35,7 +35,7 @@
 </main>
 <script src="pruebas.js?v=29"></script>
 <script>
-  for (const e of document.querySelectorAll('[data-app]')) fetch(`app/${e.dataset.app}.json`, { cache: 'no-cache' }).then(r => r.json()).then(d => { e.textContent = 'Versión ' + d.n; }).catch(() => {});
+  for (const e of document.querySelectorAll('[data-app]')) fetch(`app/${e.dataset.app}.json`, { cache: 'no-cache' }).then(r => r.json()).then(d => { e.textContent = 'Versión ' + d.n; e.parentNode.querySelector('img').src = `app/${e.dataset.app}/arte/icono-192.png?v=${d.n}`; }).catch(() => {});
   for (const p of PRUEBAS) {
     const li = document.createElement('li'), a = document.createElement('a'), i = new Image(), d = document.createElement('div');
     const el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; };
