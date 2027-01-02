@@ -44,7 +44,7 @@ function anotado(g) {
   const k = `repite:${g.c}`, repite = g.d === hoy && C.vecesEnLaSemana(D.meses, g.c, hoy, semanaEmpieza) === 3 && !dichos.has(hoy + k); // las que cargan al usuario salen a la tercera de la semana, y una sola vez
   let f = repite && F.elegir([k], ahora); if (f) dichos.add(hoy + k); else f = F.elegir(['anota:' + g.c], ahora); decir(f); verHoy(); const caja = $('movidas'), b = caja.querySelector(`[data-g="${g.i}"]`);
   if (!b) return nota(t('anotado', { p: plata(g.m), c: t('cat_' + g.c) }), t('corregir'), () => An.corregir(g, hoy, ver)); // con una fecha vieja no entra en los tres últimos: ahí sí va el aviso
-  b.classList.add('recien'); b.querySelector('small').append(el('i', { textContent: t('corregir') })); caja.scrollTop = Math.max(0, b.getBoundingClientRect().bottom - caja.getBoundingClientRect().top + caja.scrollTop - caja.clientHeight + 10); // el aviso es el renglón mismo, a la vista y sin nada encima: tocarlo lo corrige o lo borra
+  b.classList.add('recien'); b.querySelector('small').append(' ', el('i', { textContent: t('corregir') })); caja.scrollTop = Math.max(0, b.getBoundingClientRect().bottom - caja.getBoundingClientRect().top + caja.scrollTop - caja.clientHeight + 10); // el aviso es el renglón mismo, a la vista y sin nada encima: tocarlo lo corrige o lo borra
 }
 function tildado(x) {
   const r = resumen(mes()), gastos = r.lista.filter(y => y.tipo === 'gasto'); decir(F.elegir(x.tipo === 'ingreso' ? ['cobra'] : gastos.length > 1 && !r.pendiente ? ['todo'] : ['tilda:' + x.clase, 'tilda'], ahora));
