@@ -1,6 +1,7 @@
 /* La lista de pruebas. Regla: cada versión nueva va en su propia carpeta y se agrega acá.
    Nunca se reemplaza ni se borra una anterior. */
 const PRUEBAS = [
+  { id: 'habitos-11', serie: 'habitos', nombre: 'Nahabit 11', fecha: '1 de enero, 21:36', nota: 'En la versión gratis se regala la primera escena que se gane, sea del hábito que sea, y queda para siempre; las demás siguen en la completa. Para verla sin esperar: Prueba, Marcar el tercer día, y marcá el hábito que quieras.' },
   { id: 'nomoni-6', serie: 'nomoni', nombre: 'Nomoni 6', fecha: '1 de enero, 19:40', nota: 'Al cerrar el mes, las diez categorías tienen su escena: se suman súper, transporte, casa, diversión, salud y cuidado, regalos y otros. Van en la completa. Y la X de las escenas ya no tiene círculo. Para verlas sin esperar: Prueba, Animaciones largas.' },
   { id: 'nomoni-animaciones-4', serie: 'nomoni', nombre: 'Nomoni: las siete del cierre de mes', fecha: '1 de enero, 15:36', nota: 'Siete largas, con su frase, para las categorías que no tenían: súper, transporte, casa, diversión, salud y cuidado, regalos y otros. De día y de noche. Todavía no están en la app.' },
   { id: 'nomoni-5', serie: 'nomoni', nombre: 'Nomoni 5', fecha: '1 de enero, 8:00', nota: 'Las animaciones, en su momento: la puerta giratoria al tildar el sueldo, el eco al pagar todos los fijos, y ropa, mascota o delivery al cerrar el mes. Las ocho cortas van con las frases. Y la noche es azul, como el descanso de Napodoro. Para verlas sin esperar: Prueba, Animaciones largas o Animaciones cortas.' },
