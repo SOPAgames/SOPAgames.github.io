@@ -8,6 +8,7 @@ const PRE = rapido ? 'fprapido:' : 'fp:';
 export const ahora = () => Date.now();
 export const idioma = () => (navigator.languages?.[0] || navigator.language || 'en');
 export const forzado = pide.get('idioma'); // para probar un idioma aunque le falten textos
+export const letra = +pide.get('letra') || 0; // para probar: el tamaño de letra del teléfono, en puntos. Lo normal es 17; el más grande, 53
 export const largo = pide.has('largo'); // para probar: textos 45% más largos, como en alemán
 
 // Datos. Son asíncronos porque en el teléfono van a serlo.
@@ -16,6 +17,7 @@ export function guardar(clave, valor) { // en la web queda escrito antes de que 
   try { localStorage.setItem(PRE + clave, JSON.stringify(valor)); return Promise.resolve(true); } catch { return Promise.resolve(false); }
 }
 export function copiarARapido() { for (const k of ['ajustes', 'etiquetas', 'relojes']) { const v = localStorage.getItem('fp:' + k); if (v) localStorage.setItem('fprapido:' + k, v); } }
+export function vaciarRapido() { if (rapido) for (const k of Object.keys(localStorage)) if (k.startsWith('fprapido:')) localStorage.removeItem(k); }
 export async function claves(prefijo) { return Object.keys(localStorage).filter(k => k.startsWith(PRE + prefijo)).map(k => k.slice(PRE.length)); }
 export function alCambiarAfuera(f) { addEventListener('storage', e => { if (e.key?.startsWith(PRE)) f(); }); }
 
@@ -27,9 +29,14 @@ const modo = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
 export const oscuro = () => !!modo?.matches; // el modo del teléfono, que puede cambiar solo por horario
 export const alCambiarModo = f => modo?.addEventListener('change', f);
 
-// Avisos con el teléfono bloqueado. PENDIENTE (Claude Code): @capacitor/local-notifications
-export function programarAviso(/* { fecha, titulo, texto } */) {}
-export function cancelarAviso() {}
+// Avisos. En la web salen solo si la app sigue andando atrás de otra ventana: con el teléfono bloqueado el navegador la frena. PENDIENTE (al empaquetar): que estas cuatro usen @capacitor/local-notifications, que lo programa en el teléfono
+const Av = globalThis.Notification; let tic = 0;
+export const puedeAvisar = () => !!Av || DESARROLLO; // en la prueba pregunta igual, para que se vea
+export async function pedirAviso() { try { return !!Av && (Av.permission === 'default' ? await Av.requestPermission() : Av.permission) === 'granted'; } catch { return false; } } // el permiso del teléfono: solo justo después de un toque
+export function programarAviso({ fecha, titulo, texto }) {
+  cancelarAviso(); if (Av?.permission === 'granted') tic = setTimeout(async () => { if (visible()) return; try { const r = await navigator.serviceWorker?.getRegistration(); if (r) await r.showNotification(titulo, { body: texto, icon: 'arte/icono-192.png', tag: 'fin' }); else new Av(titulo, { body: texto }); } catch { /* sin aviso: la campana suena igual */ } }, Math.min(2 ** 31 - 1, fecha - ahora()));
+}
+export const cancelarAviso = () => clearTimeout(tic);
 export function vibrar() { try { navigator.vibrate?.(200); } catch { /* el iPhone no deja desde la web */ } }
 
 // Reloj en la pantalla bloqueada y widgets. PENDIENTE (Claude Code): leen la sesión tal como la arma motor.js

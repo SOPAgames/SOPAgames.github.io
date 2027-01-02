@@ -1,0 +1,83 @@
+/* Dónde va cada cosa. Los colores, los bordes y las letras están en piel.css, para vestir la app después sin tocar esto. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font: 17px system-ui; font: -apple-system-body; height: 100%; -webkit-text-size-adjust: 100%; } /* así la letra sigue el tamaño que la persona eligió en el iPhone */
+body { margin: 0; height: 100%; display: flex; flex-direction: column; font-size: 1.06rem; line-height: 1.35; overflow: hidden; overscroll-behavior: none; }
+button, input, select { font: inherit; color: inherit; }
+button { margin: 0; padding: 0; border: 0; background: none; touch-action: manipulation; cursor: pointer; }
+[hidden] { display: none !important; }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+p, h1, h2, ul { margin: 0; padding: 0; } ul { list-style: none; }
+
+.vista { flex: 1; min-height: 0; width: 100%; max-width: 480px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+#reloj { display: flex; flex-direction: column; align-items: center; position: relative; } #reloj, #reloj button { touch-action: pan-y pinch-zoom; } /* lo que va de costado es nuestro */
+#detalle { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+#pagina { width: 100%; display: flex; flex-direction: column; align-items: center; margin-bottom: auto; will-change: transform; }
+html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los textos, para no mostrar botones vacíos */
+#piensa { margin-top: auto; flex: none; position: relative; z-index: 1; width: 100%; display: flex; justify-content: center; } #piensa, #proNube { --sueno: 176px; }
+#globo, .globo, #proNube { flex: none; position: relative; z-index: 1; text-align: center; text-wrap: balance; } .periodo bdi { display: inline-block; white-space: pre; } .nube span, .leyenda span { display: block; position: relative; } .nube .contorno { position: absolute; pointer-events: none; }
+.nube { margin: 0 0 -6px; padding: 16px 14px 40px; } .nube span { padding: 12px 22px; max-width: min(18.5rem, calc(100vw - 48px)); } .leyenda span { padding: 6px 0 4px; max-width: min(20rem, calc(100vw - 32px)); }
+.escena span { padding: 4px 16px; } .suenito { display: block; width: var(--sueno); height: calc(var(--sueno) * .66); } #piensa.alta { min-height: 118px; align-items: flex-end; }
+#mandar { position: absolute; right: 0; bottom: -38px; z-index: 2; } .avion { min-height: 44px; display: flex; align-items: center; gap: 5px; } #compartirPeriodo { margin: -14px auto 10px; } .avion svg { width: 21px; height: 21px; }
+#hora { position: relative; } #editar { position: absolute; left: calc(100% - 8px); top: 50%; width: 44px; height: 44px; margin-top: -24px; display: grid; place-items: center; }
+.escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.escenario canvas { display: block; flex: none; }
+#aviso { min-height: 1.35em; margin-top: 4px; text-align: center; } #aviso.callado { min-height: 0; height: 0; margin: 0; overflow: hidden; } /* su renglón pasa abajo, para que el personaje no salte */
+#tiempo { --n: min(27vw, 7.6rem); height: calc(var(--n) * 1); padding: 0 12px; line-height: .95; white-space: nowrap; } #tiempo.festejo { white-space: normal; text-wrap: balance; } #tiempo:disabled { pointer-events: none; } /* si no, se traga el toque que salta a la frase */
+#vuelta { min-height: 1.35em; margin-top: 6px; text-align: center; white-space: pre-line; } .festejo + #vuelta { min-height: calc(2.7em + 6px); }
+.pastillas { display: flex; justify-content: center; gap: 8px; margin-top: 20px; padding-bottom: 26px; min-height: 70px; max-width: 100%; }
+.pastilla { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; } .pastilla span { overflow: hidden; text-overflow: ellipsis; } .pastilla small { flex: none; } .pastilla small:empty { display: none; }
+ .redonda { width: 44px; padding: 0; justify-content: center; flex: none; } .redonda svg { width: 21px; height: 21px; }
+.abre::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: translateY(-2px) rotate(45deg); opacity: .5; flex: none; }
+.punto { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-block; }
+.boton { width: 100%; max-width: 340px; min-height: 58px; padding: 8px 20px; flex: none; }
+.enlace { min-height: 44px; padding: 0 12px; flex: none; }
+#segunda { height: 44px; } #segunda:empty { visibility: hidden; } /* guarda su lugar aunque esté vacío, para que nada se mueva al pausar */
+#paginas { flex: none; max-width: 100%; height: 44px; display: flex; justify-content: center; align-items: center; } .pagina { width: 26px; min-width: 12px; height: 44px; display: grid; place-items: center; } .pagina::after { content: ''; width: 8px; height: 8px; border-radius: 50%; } .mas { width: 44px; height: 44px; padding-bottom: 9px; }
+
+#registro { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
+.tramos { display: flex; } .tramos button { flex: 1; min-height: 38px; }
+.tramos button, .planes button, .legales .enlace, .colores button { position: relative; } :is(.tramos, .planes, .colores) button::before, .legales .enlace::before { content: ''; position: absolute; inset: -3px 0; } .colores button::before { inset: -2px; } .legales .enlace::before { inset: -4px 0; } /* se ven igual, pero el dedo tiene 44 puntos, que es lo que pide Apple */
+.periodo { display: flex; align-items: center; justify-content: space-between; margin: 10px -10px 0; } .periodo h1 { font-size: 1.2rem; text-align: center; text-wrap: balance; } #barras button:disabled { cursor: default; }
+.flecha { width: 44px; height: 44px; display: grid; place-items: center; } .flecha:disabled { opacity: .2; }
+#total { text-align: center; margin: 6px 0 18px; } #vacio { text-align: center; margin: 14px 0 20px; } #vacio .escenario { height: 230px; margin-bottom: 10px; }
+#barras { position: relative; display: flex; height: 174px; margin: 26px 0 22px; padding-bottom: 24px; } #barras canvas { position: absolute; left: 0; top: 0; width: 100%; height: 150px; } #barras:empty { display: none; }
+#barras button { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+#barras small { position: absolute; top: 100%; line-height: 24px; white-space: nowrap; }
+#barras .tope { position: absolute; left: 0; right: 0; top: 5px; } #barras .tope span { position: absolute; right: 0; bottom: 2px; }
+#reparto li, #lista button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; text-align: left; }
+#reparto span, #lista span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#reparto, #lista { margin-bottom: 14px; } #reparto:empty, #lista:empty { display: none; }
+#registro > .enlace { display: block; margin: 0 auto; }
+
+#opciones { overflow-y: auto; } #opciones h1 { margin: 8px 0 14px; min-height: 44px; display: flex; align-items: center; } #opciones p { text-align: center; }
+#bienvenida { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center; } #bienvenida > p:first-child { margin-top: auto; min-height: 134px; } #bienvenida .escenario { max-height: 270px; } #bienvenida .lema { margin: 26px 0 auto; } .nube.titulo span { padding: 14px 30px; }
+#pro { inset: 0; height: 100%; max-height: none; padding: calc(8px + env(safe-area-inset-top)) 22px calc(10px + env(safe-area-inset-bottom)); } #pro[open] { display: flex; flex-direction: column; align-items: center; } #proCerrar { position: absolute; left: 12px; top: calc(8px + env(safe-area-inset-top)); width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; z-index: 2; }
+#proEscena { flex: 1 1 90px; min-height: 90px; max-height: 200px; } #proNube { --sueno: 138px; min-height: 0; } #proNube.nube { margin: auto 0 -16px; padding-bottom: 32px; } #proNube.escena span { padding: 0 14px; } #proTexto { width: 100%; max-width: 360px; text-align: center; margin-bottom: auto; } #pro.pagado #proEscena { max-height: 300px; margin-top: auto; }
+.lleva { display: inline-block; text-align: left; margin: 4px 0 10px; } .lleva li { position: relative; padding-left: 26px; line-height: 1.4; } .lleva li::before { content: ''; position: absolute; left: 5px; top: .24em; width: 6px; height: 12px; border: solid currentColor; border-width: 0 2.4px 2.4px 0; transform: rotate(42deg); }
+.planes { display: grid; gap: 7px; margin-bottom: 10px; } .planes button { min-height: 46px; padding: 4px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; text-align: left; } .planes b { flex: 1; font-weight: inherit; white-space: nowrap; } .planes small { flex-basis: 100%; }
+#proTexto .boton { display: block; margin: 0 auto; } #proTexto > p { margin-top: 5px; text-wrap: balance; } .legales { display: flex; flex-wrap: wrap; justify-content: center; } .candado { width: 19px; height: 19px; }
+#prueba { position: relative; z-index: 6; } #sonando { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; padding: calc(12px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom)); overflow: hidden; } #prueba:not([hidden]) ~ #sonando { padding-top: calc(32px + env(safe-area-inset-top)); } #nubeSueno { flex: 1 1 0; min-height: 0; width: 100%; max-width: 560px; } #nubeSueno canvas { position: absolute; } #globitos { flex: none; width: 90px; height: 62px; margin: 0 0 -22px 60px; object-fit: cover; object-position: 0 0; } #globitos[data-duerme=cae] { margin-left: 130px; } #globitos[data-duerme=encama] { margin-left: -90px; } /* terminan arriba de su cabeza, según cómo duerme */ #nubeSueno, #globitos { position: relative; z-index: 1; } #durmiendo { flex: 0 1 25dvh; max-height: 230px; margin-bottom: 14px; } #masSuenos { margin-top: 4px; } #logrado { flex: none; margin-bottom: 4px; }
+nav { flex: none; display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); } nav button { flex: 0 1 200px; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+
+dialog { position: fixed; inset: auto 0 var(--teclado, 0px); margin: 0 auto; width: 100%; max-width: 480px; max-height: calc(88dvh - var(--teclado, 0px)); overflow-y: auto; border: 0; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); }
+.tapa { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px; } .tapa .enlace { margin-right: -12px; }
+.opciones button, .fila { width: 100%; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 4px 14px; text-align: left; } .opciones span, .fila > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fila > span:has(+ input[type=range]) { flex: none; } .fila > span + .suave { text-align: right; } .fila > .valor { flex: 0 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; } .valor::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); opacity: .5; flex: none; margin: 0 4px 0 2px; }
+.grupo { margin: 0 0 14px; }
+#adentro .tramos { margin-bottom: 14px; } #adentro > .boton { display: block; margin: 14px auto 0; } #adentro > .enlace { display: block; margin: 4px auto 0; } #adentro > p { text-align: center; padding: 14px 10px; }
+.fila select { border: 0; background: none; text-align: right; text-align-last: right; min-height: 44px; max-width: 62%; } .fila input:not([type=checkbox], [type=range]) { border: 0; background: none; text-align: right; min-height: 44px; min-width: 0; max-width: 62%; } .fila input[type=range] { flex: 2; min-width: 0; height: 44px; }
+.colores { display: flex; justify-content: space-between; padding: 10px min(14px, calc((100vw - 304px) / 2)); } .colores button { width: 40px; height: 40px; border-radius: 50%; }
+.llave { appearance: none; -webkit-appearance: none; width: 51px; height: 31px; border-radius: 16px; margin: 0; position: relative; flex: none; } .llave::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; } .llave:checked::after { left: 22px; }
+#nota { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 48px; z-index: 5; } #nota button:empty { display: none; }
+
+@media (max-height: 780px) { #tiempo { --n: min(27vw, max(14vh, 58px), 7.6rem); } .pastillas { margin-top: 12px; padding-bottom: 8px; min-height: 64px; } } /* con las barras del navegador queda bajo: lo que se achica no es el personaje */
+@media (max-height: 780px) { #piensa { --sueno: 140px; } #globo.nube { padding: 13px 4px 22px; margin-bottom: -14px; font-size: 1.1rem; } #globo.nube span { padding: 6px 20px; max-width: min(19.5rem, calc(100vw - 48px)); } #globo.escena span { padding: 0 14px; } #piensa.alta { min-height: 82px; } #tiempo.festejo { --n: min(20vw, max(10vh, 54px), 6rem); } .festejo + #vuelta { min-height: 2.7em; }
+  .pastillas:not(:has(> :not([hidden]))) { min-height: 20px; margin: 0; padding: 0; } } /* con la nubecita: que no le saque lugar al personaje */
+@media (max-height: 600px) { .pastillas { margin-top: 6px; padding-bottom: 6px; min-height: 56px; } .boton { min-height: 50px; } nav button { min-height: 48px; } }
+@media (max-height: 460px) { #reloj .escenario, #piensa { display: none; } #reloj { justify-content: center; } }
+@media (max-width: 380px) { #mandar { bottom: -56px; } } /* que no pise los globitos */
+:lang(ja) .tramos button { flex: 1 1 auto; padding: 0 4px; white-space: nowrap; } /* カウントダウン no entra en un tercio */
+@media (max-width: 340px) { :lang(ja) #adentro .tramos button { font-size: .88rem; } #lista button, #reparto li { gap: 8px; padding: 0 10px; } .boton { padding: 6px 12px; } #proTexto .boton { font-size: 1.25rem; } }
+@media (max-width: 400px) { .pastillas { gap: 6px; } .pastilla:not(.redonda) { padding: 0 11px; gap: 6px; } }
+#prueba { flex: none; min-height: 28px; text-align: center; padding: calc(4px + env(safe-area-inset-top)) 12px 4px; } #prueba:not([hidden]) ~ .vista { padding-top: 4px; }
+@media (max-height: 740px) { #proNube { --sueno: 104px; } #proNube.nube { margin-bottom: -20px; padding-top: 10px; } #proEscena { min-height: 74px; flex-basis: 74px; } .lleva { margin: 2px 0 7px; } #pro .lleva li { line-height: 1.22; } .planes { gap: 5px; margin-bottom: 6px; } .planes button { min-height: 40px; } #proTexto .boton { min-height: 50px; } #proTexto > p { line-height: 1.15; } .legales .enlace { min-height: 36px; } } /* el pop up tiene que entrar entero, también en un iPhone SE */

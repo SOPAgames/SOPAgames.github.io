@@ -1,0 +1,152 @@
+﻿id,donde,nota,en,es,ja,ko,de,zh-Hant,zh-Hans
+etiqueta1,Etiqueta que viene de fábrica,Hasta 14 letras,Study,Estudio,勉強,공부,Lernen,學習,学习
+etiqueta2,Etiqueta que viene de fábrica,Hasta 14 letras,Work,Trabajo,仕事,업무,Arbeit,工作,工作
+etiqueta3,Etiqueta que viene de fábrica,Hasta 14 letras,Reading,Lectura,読書,독서,Lesen,閱讀,阅读
+app,Nombre de la app y del personaje,No traducir,Napodoro,Napodoro,Napodoro,Napodoro,Napodoro,Napodoro,Napodoro
+reloj,Pestaña de abajo,Hasta 10 letras,Timer,Reloj,タイマー,타이머,Timer,計時器,计时器
+registro,Pestaña de abajo,Hasta 12 letras. La pantalla con las estadísticas de la persona,Your time,Tu tiempo,あなたの時間,내 시간,Deine Zeit,你的時間,你的时间
+empezar,Botón principal,Hasta 18 letras,Start,Empezar,開始,시작,Starten,開始,开始
+pausar,Botón principal,Hasta 18 letras,Pause,Pausar,一時停止,일시 정지,Pause,暫停,暂停
+seguir,"Botón principal, en pausa",Hasta 18 letras. Continuar,Resume,Seguir,再開,재개,Weiter,繼續,继续
+terminar,"Botón debajo del principal, en pausa",Hasta 22 letras,Finish,Terminar,終了,끝내기,Beenden,結束,结束
+listo,"Botón principal al terminar, y para cerrar una hoja",Hasta 12 letras,Done,Listo,完了,완료,Fertig,完成,完成
+descansar,"Botón principal, cuando él ya se despertó",Hasta 24 letras. Ahí empieza a correr el descanso,Start break,Empezar descanso,休憩を始める,휴식 시작,Pause starten,開始休息,开始休息
+descansarLargo,"Botón principal, cuando él ya se despertó y toca el descanso largo",Hasta 24 letras,Start long break,Empezar descanso largo,長い休憩を始める,긴 휴식 시작,Lange Pause starten,開始長休息,开始长休息
+saltarChico,"Debajo de Empezar descanso, chiquito: sigue de largo sin descansar",Hasta 14 letras,Skip,Saltar,スキップ,건너뛰기,Überspringen,略過,跳过
+saltar,"Botón principal, durante el descanso",Hasta 26 letras,Skip break,Saltar descanso,休憩をスキップ,휴식 건너뛰기,Pause überspringen,略過休息,跳过休息
+descanso,"Arriba de la hora, durante el descanso",Hasta 22 letras,Break,Descanso,休憩,휴식,Pause,休息,休息
+enPausa,Arriba de la hora,Hasta 22 letras,Paused,En pausa,一時停止中,일시 정지됨,Pausiert,已暫停,已暂停
+hecho,"En grande, al terminar",Hasta 14 letras. Festejo corto: cuanto más corto más grande sale,Well done,¡Listo!,完了！,완료!,Geschafft!,完成！,搞定！
+cortada,"En grande, si se cortó antes",Hasta 24 letras. El tiempo quedó guardado,Saved,Quedó anotado,記録済み,기록됨,Gespeichert,已記錄,已记录
+finDescanso,"Arriba de la hora, y en el aviso",Hasta 34 letras,Break is over,Se terminó el descanso,休憩は終わり,휴식 종료,Die Pause ist vorbei,休息結束了,休息结束了
+nada,Aviso que dura unos segundos,Hasta 60 letras,"Under a minute, so it wasn’t saved","Fue menos de un minuto, así que no se anotó",1分未満のため記録されませんでした,1분 미만이라 기록되지 않았어요,"Unter einer Minute, daher nicht gespeichert",未滿一分鐘，因此未記錄,不足一分钟，没有记录
+pomodoro,Botón y selector de modo,Hasta 12 letras. La técnica Pomodoro: usar el nombre con que se la conoce,Pomodoro,Pomodoro,ポモドーロ,뽀모도로,Pomodoro,番茄鐘,番茄钟
+cuenta,Botón y selector de modo,Hasta 14 letras. Cuenta hacia atrás desde un tiempo elegido,Countdown,Cuenta atrás,カウントダウン,카운트다운,Countdown,倒數計時,倒计时
+libre,Botón y selector de modo,"Hasta 12 letras. Cuenta hacia arriba, sin límite",Open,Libre,フリー,자유,Frei,自由,自由
+tiempo,Título de una hoja,Hasta 22 letras,Time,Tiempo,時間,시간,Zeit,時間,时间
+vueltaVa,"Debajo de la hora, corriendo","Hasta 30 letras. {n} y {m} son números. ""Pomodoro 2 de 4"": es la cuenta hasta el descanso largo",Pomodoro {n} of {m},Pomodoro {n} de {m},ポモドーロ {n}/{m},뽀모도로 {n}/{m},Pomodoro {n} von {m},第 {n}/{m} 個番茄鐘,第 {n}/{m} 个番茄钟
+faltan,"Debajo de la hora, sin correr",Hasta 38 letras. {n} va de 2 en adelante: cuántos pomodoros faltan hasta el descanso largo,{n} more until the long break,Faltan {n} para el descanso largo,長い休憩まであと{n}回,긴 휴식까지 {n}번 남음,Noch {n} bis zur langen Pause,再 {n} 次進入長休息,再 {n} 次进入长休息
+falta,"Debajo de la hora, sin correr",Hasta 38 letras. Lo mismo cuando {n} es 1,{n} more until the long break,Falta {n} para el descanso largo,長い休憩まであと{n}回,긴 휴식까지 {n}번 남음,Noch {n} bis zur langen Pause,再 {n} 次進入長休息,再 {n} 次进入长休息
+trabajo,Fila en la hoja Tiempo,Hasta 24 letras. El tramo de concentración,Focus,Concentración,集中,집중,Fokus,專注,专注
+corto,Fila en la hoja Tiempo,Hasta 24 letras,Break,Descanso,休憩,휴식,Pause,休息,休息
+largo,Fila en la hoja Tiempo,Hasta 24 letras,Long break,Descanso largo,長い休憩,긴 휴식,Lange Pause,長休息,长休息
+cada,Fila en la hoja Tiempo,"Hasta 26 letras. Sigue ""4 pomodoros"": cada cuántos toca el descanso largo",Long break every,Descanso largo cada,長い休憩の間隔,긴 휴식 간격,Lange Pause alle,長休息間隔,长休息间隔
+min,"Duraciones, en toda la app",Hasta 10 letras. {n} es un número. Abreviado,{n} min,{n} min,{n}分,{n}분,{n} Min,{n}分,{n}分
+hmin,"Duraciones, en toda la app",Hasta 16 letras. {h} horas y {n} minutos. Abreviado,{h} h {n} min,{h} h {n} min,{h}時間{n}分,{h}시간 {n}분,{h} Std {n} Min,{h}小時{n}分,{h}小时{n}分
+h,"Duraciones, en toda la app",Hasta 8 letras. {h} es un número de horas. Abreviado,{h} h,{h} h,{h}時間,{h}시간,{h} Std,{h}小時,{h}小时
+cadaN,Fila en la hoja Tiempo,"Hasta 18 letras. {n} va de 2 a 8, nunca 1",{n} pomodoros,{n} pomodoros,{n}ポモドーロ,뽀모도로 {n}회,{n} Pomodoros,{n} 個番茄鐘,{n} 个番茄钟
+libreDice,Explicación del modo libre,Hasta 60 letras,Counts up until you stop it.,Cuenta hacia arriba hasta que lo frenes.,止めるまでカウントアップします。,멈출 때까지 시간이 올라가요.,"Zählt hoch, bis du stoppst.",會持續正向計時，直到你停止。,会持续正计时，直到你停止。
+relojBorrado,Aviso que dura unos segundos,Hasta 40 letras. {r} es el nombre que le puso la persona,{r} deleted,Se borró {r},{r}を削除しました,{r} 삭제됨,{r} gelöscht,已刪除 {r},已删除 {r}
+otroReloj,"Botón para agregar un reloj, y título de su hoja",Hasta 20 letras,Another timer,Otro reloj,別のタイマー,다른 타이머,Weiterer Timer,新增計時器,添加计时器
+borrarReloj,"Botón, en rojo",Hasta 28 letras,Delete this timer,Borrar este reloj,このタイマーを削除,이 타이머 삭제,Diesen Timer löschen,刪除此計時器,删除此计时器
+cambiar,"Botón principal, cuando corre otro reloj",Hasta 24 letras. Deja el que corre y empieza el que se está viendo,Switch to this one,Cambiar a este,これに切り替え,이걸로 전환,Hierhin wechseln,切換至此計時器,切换到这个
+corriendoOtro,Debajo de la hora,"Hasta 34 letras. {r} es el nombre de otro reloj; {x}, su hora, como 24:59",{r} is still running: {x},{r} sigue corriendo: {x},{r}が実行中：{x},{r} 실행 중: {x},{r} läuft noch: {x},{r} 計時中：{x},{r} 运行中：{x}
+pausadoOtro,Debajo de la hora,"Hasta 34 letras. {r} es el nombre de otro reloj; {x}, su hora, como 24:59",{r} is paused: {x},{r} está en pausa: {x},{r}は一時停止中：{x},{r} 일시 정지: {x},{r} pausiert: {x},{r} 已暫停：{x},{r} 已暂停：{x}
+anotado,Aviso que dura unos segundos,"Hasta 40 letras. {d} es una duración; {r}, el nombre del reloj",{r}: {d} saved,Guardado: {d} de {r},{r}：{d}を記録,{r}: {d} 기록됨,{r}: {d} gespeichert,已記錄 {r}：{d},已记录 {r}：{d}
+relojN,Lector de pantalla,"Hasta 60 letras. {n} y {m} son números; {r}, el nombre",Timer {n} of {m}: {r},Reloj {n} de {m}: {r},タイマー {n}/{m}：{r},타이머 {n}/{m}: {r},Timer {n} von {m}: {r},計時器 {n}/{m}：{r},计时器 {n}/{m}：{r}
+etiqueta,Título de una hoja y fila,Hasta 14 letras. A qué le dedicaste el tiempo,Tag,Etiqueta,タグ,태그,Label,標籤,标签
+nueva,Botón y título de una hoja,Hasta 22 letras,New tag,Nueva etiqueta,新しいタグ,새 태그,Neues Label,新增標籤,新建标签
+editar,Botón y título de una hoja,Hasta 16 letras,Edit,Editar,編集,편집,Bearbeiten,編輯,编辑
+nombre,Fila de un formulario,Hasta 14 letras,Name,Nombre,名前,이름,Name,名稱,名称
+color,Lector de pantalla,Hasta 20 letras,Color,Color,カラー,색상,Farbe,顏色,颜色
+guardar,Botón principal,Hasta 18 letras,Save,Guardar,保存,저장,Sichern,儲存,存储
+archivar,Botón: la etiqueta deja de ofrecerse,Hasta 22 letras,Archive,Archivar,アーカイブ,보관,Archivieren,封存,归档
+archivada,Al lado de una etiqueta,Hasta 14 letras,Archived,Archivada,アーカイブ済み,보관됨,Archiviert,已封存,已归档
+recuperar,Botón: vuelve a ofrecerse,Hasta 22 letras,Restore,Recuperar,復元,복원,Wiederherstellen,恢復,恢复
+archivaDice,Explicación debajo de Archivar,Hasta 60 letras,Time saved with it stays.,Lo que anotaste con ella no se borra.,このタグの記録は消えません。,이 태그로 남긴 기록은 그대로 남아요.,Damit gespeicherte Zeiten bleiben erhalten.,以此標籤儲存的紀錄不會被刪除。,用此标签保存的记录不会被删除。
+sonido,Título de una hoja,Hasta 18 letras,Sound,Sonido,サウンド,사운드,Ton,聲音,声音
+silencio,Opción de sonido,Hasta 24 letras,No sound,Sin sonido,サウンドなし,소리 없음,Kein Ton,無聲音,无声音
+ruido,Opción de sonido,Hasta 24 letras,White noise,Ruido blanco,ホワイトノイズ,화이트 노이즈,Weißes Rauschen,白噪音,白噪音
+olas,Opción de sonido,Hasta 24 letras,Waves,Olas,波の音,파도,Wellen,海浪,海浪
+lluvia,Opción de sonido,Hasta 24 letras,Rain,Lluvia,雨,비,Regen,雨聲,雨声
+viento,Opción de sonido,Hasta 24 letras,Wind,Viento,風,바람,Wind,風聲,风声
+musica,Opción de sonido,Hasta 24 letras,Calm music,Música tranquila,穏やかな音楽,잔잔한 음악,Ruhige Musik,輕柔音樂,轻柔音乐
+volumen,Fila en la hoja Sonido,Hasta 18 letras,Volume,Volumen,音量,음량,Lautstärke,音量,音量
+campana,Fila en la hoja Sonido,Hasta 28 letras. Suena una campana cuando termina,Chime at the end,Sonar al terminar,終了時に鳴らす,종료 시 알림음,Ton am Ende,結束時響鈴,结束时响铃
+dia,Selector de período,Hasta 9 letras,Day,Día,日,일,Tag,日,日
+semana,Selector de período,Hasta 9 letras,Week,Semana,週,주,Woche,週,周
+mes,Selector de período,Hasta 9 letras,Month,Mes,月,월,Monat,月,月
+hoy,Título del día,Hasta 20 letras,Today,Hoy,今日,오늘,Heute,今天,今天
+ayer,Título del día,Hasta 20 letras,Yesterday,Ayer,昨日,어제,Gestern,昨天,昨天
+anterior,Lector de pantalla,Hasta 30 letras,Previous,Anterior,前へ,이전,Zurück,上一個,上一个
+siguiente,Lector de pantalla,Hasta 30 letras,Next,Siguiente,次へ,다음,Weiter,下一個,下一个
+agregar,Botón y título de una hoja,Hasta 26 letras,Add a session,Agregar una sesión,セッションを追加,세션 추가,Session hinzufügen,新增專注紀錄,添加专注记录
+exportar,Botón,Hasta 42 letras,Export everything to a spreadsheet,Exportar todo a una planilla,すべてをスプレッドシートに書き出す,전체 내역을 스프레드시트로 내보내기,Alles als Tabelle exportieren,全部匯出為試算表,全部导出为表格
+archivo,Nombre del archivo que se baja,Hasta 20 letras. Sin espacios ni signos,my-time,mi-tiempo,わたしの時間,나의시간,meine-zeit,我的時間,我的时间
+sesion,Título de una hoja,Hasta 18 letras,Session,Sesión,セッション,세션,Session,專注紀錄,专注记录
+empezo,Fila de un formulario,Hasta 14 letras. Hora en que empezó,Started,Empezó,開始時刻,시작,Beginn,開始時間,开始时间
+duracion,Fila de un formulario,Hasta 26 letras,Length (minutes),Duración (minutos),長さ（分）,시간(분),Dauer (Minuten),時長（分鐘）,时长（分钟）
+borrar,"Botón, en rojo",Hasta 22 letras,Delete,Borrar,削除,삭제,Löschen,刪除,删除
+borrada,Aviso que dura unos segundos,Hasta 34 letras,Session deleted,Sesión borrada,セッションを削除しました,세션 삭제됨,Session gelöscht,已刪除紀錄,已删除记录
+deshacer,Botón dentro de un aviso,Hasta 12 letras,Undo,Deshacer,取り消す,실행 취소,Widerrufen,還原,撤销
+futuro,Aviso que dura unos segundos,Hasta 60 letras,That session would end in the future,Esa sesión terminaría en el futuro,終了時刻が未来になってしまいます,종료 시간이 미래가 돼요,Diese Session würde in der Zukunft enden,此紀錄的結束時間會在未來,该记录的结束时间会在未来
+rango,Aviso que dura unos segundos,Hasta 60 letras,Length goes from 1 to 1440 minutes,La duración va de 1 a 1440 minutos,長さは1〜1440分で入力してください,시간은 1~1440분 사이로 입력해 주세요,Die Dauer liegt zwischen 1 und 1440 Minuten,時長範圍為 1 至 1440 分鐘,时长范围为 1 至 1440 分钟
+faltaFecha,Aviso que dura unos segundos,Hasta 60 letras,Add a start time,Falta la hora de inicio,開始時刻を入力してください,시작 시간을 입력해 주세요,Startzeit fehlt,請輸入開始時間,请填写开始时间
+olvidada,Título de una hoja: el reloj quedó corriendo horas,Hasta 30 letras,Were you still focusing?,¿Seguías en eso?,まだ続けていましたか？,계속 집중 중이었나요?,Warst du noch dabei?,你還在專注嗎？,你还在专注吗？
+olvidadaDice,Texto de esa hoja,Hasta 60 letras. {t} es una duración,The timer kept running: {t} so far.,El reloj quedó corriendo: van {t}.,タイマーが動いたままでした：{t}経過。,타이머가 계속 돌고 있었어요: {t} 경과.,Der Timer lief weiter: schon {t}.,計時器一直在跑：已經 {t} 了。,计时器一直在跑：已经 {t} 了。
+sigo,Botón de esa hoja,Hasta 26 letras,"Yes, keep going","Sí, sigo",はい、続けます,"네, 계속할게요","Ja, weiter geht's",對，繼續,嗯，继续
+corregir,Botón de esa hoja,Hasta 28 letras,"No, fix the time","No, corregir el tiempo",いいえ、時間を直します,"아니요, 시간 수정할게요","Nein, Zeit korrigieren",不，修正時間,不，修改时间
+falla,Aviso que dura unos segundos,Hasta 60 letras,Couldn’t save on this phone,No se pudo guardar en este teléfono,このiPhoneに保存できませんでした,이 기기에 저장할 수 없어요,Konnte auf diesem Telefon nicht sichern,無法儲存於此手機,无法在此手机上保存
+columna1,Encabezado de la planilla que se exporta,Hasta 20 letras,date,fecha,日付,날짜,Datum,日期,日期
+columna2,Encabezado de la planilla que se exporta,Hasta 20 letras,time,hora,時刻,시간,Uhrzeit,時間,时间
+columna3,Encabezado de la planilla que se exporta,Hasta 20 letras,minutes,minutos,分,분,Minuten,分鐘,分钟
+columna4,Encabezado de la planilla que se exporta,Hasta 20 letras,tag,etiqueta,タグ,태그,Label,標籤,标签
+opciones,Pestaña de abajo y título,Hasta 12 letras,Settings,Opciones,設定,설정,Optionen,設定,设置
+idioma,Fila en Opciones,Hasta 14 letras,Language,Idioma,言語,언어,Sprache,語言,语言
+aspecto,Fila en Opciones,Hasta 14 letras. Si la app se ve clara u oscura,Appearance,Aspecto,外観,화면 모드,Darstellung,外觀,外观
+automatico,Opción de idioma y de aspecto,Hasta 14 letras,Automatic,Automático,自動,자동,Automatisch,自動,自动
+deDia,Opción de aspecto,Hasta 14 letras. Fondo claro,Day,Día,昼,낮,Tag,白天,白天
+deNoche,Opción de aspecto,Hasta 14 letras. Fondo oscuro,Night,Noche,夜,밤,Nacht,夜晚,夜晚
+autoDice,Explicación al pie de Opciones,Hasta 60 letras,Automatic follows your phone.,Automático usa lo que tenga tu teléfono.,「自動」は端末の設定に合わせます。,자동은 기기 설정을 따라가요.,Automatisch folgt deinem Telefon.,「自動」會跟隨手機系統設定。,“自动”会跟随手机系统设置。
+lema,"Bienvenida, debajo de él. Habla el personaje",Hasta 40 letras,You work. I’ll sleep.,Vos trabajá. Yo duermo.,君は働いて。僕は寝る。,넌 일해. 난 잘게.,Du arbeitest. Ich schlafe.,你工作。我睡覺。,你干活。我睡觉。
+queEs,"En la página que abre un amigo, debajo del nombre. Para alguien que no conoce la app",Hasta 40 letras. El que duerme es él; no el reloj,He naps while you work.,Él duerme mientras vos trabajás.,君が働くあいだ、彼は昼寝する。,네가 일하는 동안 그는 낮잠을 자.,"Er schläft, während du arbeitest.",你工作時，他在睡午覺。,你工作时，他在睡午觉。
+editarReloj,Lector de pantalla: el lápiz al lado de la hora,Hasta 30 letras,Edit this timer,Editar este reloj,このタイマーを編集,이 타이머 편집,Diesen Timer bearbeiten,編輯此計時器,编辑此计时器
+despertame,"Botón, a pantalla completa: terminó el tiempo y él sigue soñando. Lo dice él",Hasta 24 letras,Wake me up!,¡Despertame!,起こして！,나 깨워줘!,Weck mich auf!,叫醒我！,叫醒我！
+masSuenos,"Debajo de ese botón, chiquito. Abre el pop up",Hasta 44 letras,More dreams in the full version,Más sueños en la versión completa,フルバージョンでもっと夢が見られる,전체 버전에서 더 많은 꿈 보기,Mehr Träume in der Vollversion,完整版有更多夢境,完整版有更多梦境
+mandar,"Botón: compartir la frase, o tu tiempo. Las dos cosas mandan un link",Hasta 12 letras,Share,Compartir,共有,공유,Teilen,分享,分享
+avance_dia,"El mensaje que acompaña al link, al compartir Tu tiempo. ""Lo"" es él",Hasta 50 letras. {t} es una duración,I let him sleep {t} today.,Hoy lo dejé dormir {t}.,今日は彼を{t}寝かせた。,오늘 그를 {t} 재웠어.,Heute hab ich ihn {t} schlafen lassen.,今天讓他睡了 {t}。,今天让他睡了 {t}。
+avance_semana,"El mensaje que acompaña al link, al compartir Tu tiempo. ""Lo"" es él",Hasta 50 letras. {t} es una duración,I let him sleep {t} this week.,Esta semana lo dejé dormir {t}.,今週は彼を{t}寝かせた。,이번 주에 그를 {t} 재웠어.,Diese Woche hab ich ihn {t} schlafen lassen.,這週讓他睡了 {t}。,这周让他睡了 {t}。
+avance_mes,"El mensaje que acompaña al link, al compartir Tu tiempo. ""Lo"" es él",Hasta 50 letras. {t} es una duración,I let him sleep {t} this month.,Este mes lo dejé dormir {t}.,今月は彼を{t}寝かせた。,이번 달에 그를 {t} 재웠어.,Diesen Monat hab ich ihn {t} schlafen lassen.,這個月讓他睡了 {t}。,这个月让他睡了 {t}。
+pasado_dia,"El mismo mensaje, para un día que ya pasó",Hasta 50 letras. {t} es una duración,I let him sleep {t} in one day.,En un día lo dejé dormir {t}.,1日で彼を{t}寝かせた。,하루 동안 그를 {t} 재웠어.,An einem Tag hab ich ihn {t} schlafen lassen.,一天內讓他睡了 {t}。,一天内让他睡了 {t}。
+pasado_semana,"El mismo mensaje, para una semana que ya pasó",Hasta 50 letras. {t} es una duración,I let him sleep {t} in one week.,En una semana lo dejé dormir {t}.,1週間で彼を{t}寝かせた。,일주일 동안 그를 {t} 재웠어.,In einer Woche hab ich ihn {t} schlafen lassen.,一週內讓他睡了 {t}。,一周内让他睡了 {t}。
+pasado_mes,"El mismo mensaje, para un mes que ya pasó",Hasta 50 letras. {t} es una duración,I let him sleep {t} in one month.,En un mes lo dejé dormir {t}.,1か月で彼を{t}寝かせた。,한 달 동안 그를 {t} 재웠어.,In einem Monat hab ich ihn {t} schlafen lassen.,一個月內讓他睡了 {t}。,一个月内让他睡了 {t}。
+pagina_dia,En la página que abre un amigo: lo dice él. Que se entienda sin conocer la app,Hasta 60 letras. {t} es una duración,Someone let me sleep {t} in one day.,Alguien me dejó dormir {t} en un día.,誰かが1日で僕を{t}寝かせてくれた。,누군가 하루 동안 나를 {t} 재워줬어.,Jemand hat mich {t} an einem Tag schlafen lassen.,有人在一天內讓我睡了 {t}。,有人在一天内让我睡了 {t}。
+pagina_semana,En la página que abre un amigo: lo dice él. Que se entienda sin conocer la app,Hasta 60 letras. {t} es una duración,Someone let me sleep {t} in one week.,Alguien me dejó dormir {t} en una semana.,誰かが1週間で僕を{t}寝かせてくれた。,누군가 일주일 동안 나를 {t} 재워줬어.,Jemand hat mich {t} in einer Woche schlafen lassen.,有人在一週內讓我睡了 {t}。,有人在一周内让我睡了 {t}。
+pagina_mes,En la página que abre un amigo: lo dice él. Que se entienda sin conocer la app,Hasta 60 letras. {t} es una duración,Someone let me sleep {t} in one month.,Alguien me dejó dormir {t} en un mes.,誰かが1か月で僕を{t}寝かせてくれた。,누군가 한 달 동안 나를 {t} 재워줬어.,Jemand hat mich {t} in einem Monat schlafen lassen.,有人在一個月內讓我睡了 {t}。,有人在一个月内让我睡了 {t}。
+copiado,Aviso que dura unos segundos: el link quedó copiado para pegarlo,Hasta 34 letras,Link copied,Link copiado,リンクをコピーしました,링크 복사됨,Link kopiert,已複製連結,已复制链接
+muyPronto,"En la página que abre un amigo, donde después va el botón de la tienda",Hasta 40 letras,Coming soon to the App Store,Muy pronto en el App Store,App Storeで近日公開,App Store 출시 예정,Bald im App Store,即將登上 App Store,即将登陆 App Store
+reenviar,En la página que abre un amigo: se lo manda a otro,Hasta 24 letras,Pass it on,Reenviar,転送する,전달하기,Weiterleiten,轉傳,转发
+completa,"Pop up de suscripción, título",Hasta 24 letras,Full version,Versión completa,フルバージョン,전체 버전,Vollversion,完整版,完整版
+esCompleta,"Aviso, si se toca algo pago con el reloj corriendo",Hasta 50 letras,That one is in the full version,Eso es de la versión completa,フルバージョンの機能です,전체 버전 기능이에요,Das ist Teil der Vollversion,這是完整版的功能,这是完整版的功能
+llevaTiempos,Pop up: qué te llevás,Hasta 38 letras,Breaks and cycles your way,Descansos y ciclos a tu gusto,休憩やサイクルを自由に設定,휴식과 주기를 내 마음대로,Pausen und Zyklen wie du willst,自訂休息時間與循環,自定义休息时间与循环
+llevaRelojes,Pop up: qué te llevás,Hasta 38 letras,As many timers as you like,Todos los relojes que quieras,タイマーをいくつでも作成,타이머를 원하는 만큼,"So viele Timer, wie du willst",無限建立計時器,无限创建计时器
+llevaSuenos,Pop up: qué te llevás. No prometer una cantidad,Hasta 38 letras,"Every dream, including new ones","Todos los sueños, y los que vengan",すべての夢と今後の新作も,모든 꿈과 앞으로 추가될 꿈까지,"Alle Träume, auch alle künftigen",所有夢境，包含未來新增,所有梦境，含未来新增
+llevaSonidos,Pop up: qué te llevás,Hasta 38 letras,Every ambient sound,Todos los sonidos ambientales,すべての環境音,모든 배경음,Alle Umgebungsgeräusche,所有環境音效,所有环境音效
+llevaHistorial,Pop up: qué te llevás,Hasta 38 letras,Tags and your full history,Etiquetas y tu historial completo,タグと全期間の履歴,태그와 전체 기록,Labels und dein voller Verlauf,標籤與完整歷史紀錄,标签与完整历史记录
+plan_anual,Pop up: nombre del plan,Hasta 12 letras,Yearly,Anual,年間プラン,연간,Jährlich,年繳,包年
+plan_mensual,Pop up: nombre del plan,Hasta 12 letras,Monthly,Mensual,月間プラン,월간,Monatlich,月繳,包月
+plan_unico,Pop up: nombre del plan,Hasta 12 letras,Forever,Pago único,買い切り,평생 소장,Einmalig,永久買斷,永久买断
+cuesta_anual,Pop up: precio,Hasta 26 letras. {p} es el precio,{p} a year,{p} por año,年額 {p},연 {p},{p} pro Jahr,每年 {p},每年 {p}
+cuesta_mensual,Pop up: precio,Hasta 26 letras. {p} es el precio,{p} a month,{p} por mes,月額 {p},월 {p},{p} pro Monat,每月 {p},每月 {p}
+cuesta_unico,Pop up: precio,Hasta 26 letras. {p} es el precio,{p} once,"{p}, una sola vez",{p}（1回のみ）,{p} (1회 결제),"{p}, einmalig",{p}，一次付清,{p}，一次付清
+boton_anual,Pop up: botón,Hasta 28 letras,Try 2 weeks free,Probar 2 semanas gratis,2週間無料で試す,2주 무료 체험,2 Wochen gratis testen,免費試用 2 週,免费试用 2 周
+boton_mensual,Pop up: botón,Hasta 28 letras,Subscribe,Suscribirme,サブスクリプション登録,구독하기,Abonnieren,訂閱,订阅
+boton_unico,Pop up: botón,Hasta 28 letras,Buy it once,Comprar,購入する,구매하기,Kaufen,購買,购买
+letra_anual,Pop up: debajo del botón,Hasta 80 letras. {p} es el precio,"After 2 weeks, {p} a year.","Después de 2 semanas, {p} por año.",2週間後は年額{p}。,2주 후 연 {p} 결제.,Nach 2 Wochen {p} pro Jahr.,2 週後每年 {p}。,2 周后每年 {p}。
+letra_mensual,Pop up: debajo del botón,Hasta 80 letras. {p} es el precio,{p} every month. Cancel anytime.,{p} cada mes. Se cancela cuando quieras.,毎月{p}。いつでも解約できます。,매월 {p}. 언제든 해지 가능.,{p} pro Monat. Jederzeit kündbar.,每月 {p}，隨時可取消。,每月 {p}，随时可取消。
+letra_unico,Pop up: debajo del botón,Hasta 80 letras. {p} es el precio,One payment of {p}.,Un solo pago de {p}.,{p}の1回限りの支払い。,{p} 1회 결제.,Einmalige Zahlung von {p}.,單次付款 {p}。,单次付款 {p}。
+gracias,"Pop up: después de pagar. Habla el personaje, que se da vuelta y sigue durmiendo",Hasta 40 letras,Great. Good night.,Buenísimo. Buenas noches.,いいね。おやすみ。,좋았어. 잘 자.,Super. Gute Nacht.,太好了。晚安。,挺好。晚安。
+restaurar,Enlace del pop up de suscripción,Hasta 24 letras. Para quien ya pagó,Restore purchase,Restaurar compra,購入を復元,구매 복원,Kauf wiederherstellen,恢復購買,恢复购买
+terminos,Enlace del pop up de suscripción,Hasta 16 letras,Terms,Términos,利用規約,이용약관,Bedingungen,使用條款,使用条款
+privacidad,Enlace del pop up de suscripción,Hasta 16 letras,Privacy,Privacidad,プライバシー,개인정보 보호,Datenschutz,隱私權,隐私
+todavia,Provisorio: aviso al tocar lo que no está,Hasta 60 letras,Not available yet: this is a preview,Todavía no anda: es una muestra,まだ使えません。お試し版です,아직 안 돼요. 미리보기예요,"Geht noch nicht, das ist eine Vorschau",目前還不能用，這是預覽版,暂时还不能用，这是预览版
+cancelar,Botón de una hoja,Hasta 14 letras,Cancel,Cancelar,キャンセル,취소,Abbrechen,取消,取消
+cerrar,Botón de una hoja,Hasta 14 letras,Close,Cerrar,閉じる,닫기,Schließen,關閉,关闭
+avisoPide,"Título de una hoja, la primera vez que se toca Empezar. Habla el personaje",Hasta 50 letras,Should I tell you when you’re done?,¿Te aviso cuando terminás?,終わったら知らせようか？,끝나면 알려줄까?,"Soll ich Bescheid sagen, wenn du fertig bist?",結束時要提醒你嗎？,结束时要提醒你吗？
+avisoDice,"Debajo de esa pregunta. Habla el personaje",Hasta 40 letras,I’ll be asleep.,Yo voy a estar dormido.,僕は寝てるけど。,난 자고 있을 거야.,Ich werde schlafen.,我會在睡覺。,我会在睡觉。
+avisoSi,"Botón de esa hoja. Después, el teléfono pide permiso",Hasta 24 letras,"Yes, tell me","Sí, avisame",うん、知らせて,"좋아, 알려줘","Ja, sag Bescheid",好，提醒我,好，提醒我
+avisoNo,Botón de esa hoja,Hasta 22 letras,No need,No hace falta,いらない,필요 없어,Nicht nötig,不用了,不用了
+hechoT,"Arriba del sueño, al terminar, y en el aviso del teléfono",Hasta 30 letras. {t} es una duración,Done! {t},¡Listo! {t},完了！{t},완료! {t},Geschafft! {t},完成！{t},搞定！{t}
+primero,"Debajo de la hora, hasta terminar el primer pomodoro",Hasta 38 letras. {n} y {m} son minutos,"{n} min of focus, {m} of rest",{n} min de foco y {m} de descanso,集中{n}分、休憩{m}分,"집중 {n}분, 휴식 {m}분","{n} Min Fokus, {m} Min Pause",專注{n}分，休息{m}分,专注{n}分，休息{m}分
+masTiempo,"Hoja Tiempo, en gratis: la única fila con candado",Hasta 38 letras,"Breaks, cycles and tags","Descansos, ciclos y etiquetas",休憩、サイクル、タグ,"휴식, 주기, 태그","Pausen, Zyklen und Labels",休息循環與標籤,休息循环与标签
+completaLuego,"Aviso, si se toca Versión completa en Opciones con el reloj corriendo. Habla el personaje",Hasta 50 letras,I’ll show you when the timer stops,Te la muestro cuando pare el reloj,タイマーが止まったら見せるね,타이머가 멈추면 보여줄게,"Zeig ich dir, wenn der Timer steht",等計時器停了再給你看,等计时器停了再给你看
