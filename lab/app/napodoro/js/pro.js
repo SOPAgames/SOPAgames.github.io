@@ -8,8 +8,8 @@ import { SUENOS } from './suenos.js';
 export const PRECIOS = { anual: 14.99, mensual: 2.99, unico: 24.99 }; // en dólares, los que fijó Roque
 const PLANES = ['anual', 'mensual', 'unico'], LLEVA = ['llevaTiempos', 'llevaRelojes', 'llevaSuenos', 'llevaSonidos', 'llevaHistorial'];
 const d = $('pro'); let elegido, alCerrar, espera = 0;
-export function ofrecer(cierra) { // con el reloj corriendo no aparece nunca
-  if (pago()) return cierra?.(); if (D.curso.sesion) return nota(t('esCompleta')); elegido = 'anual'; alCerrar = cierra; ver(); d.showModal(); d.scrollTop = 0; A.mudar($('proEscena')); A.mostrar('duerme', true); N.lugar($('proNube')); N.escena(SUENOS[Math.random() * SUENOS.length | 0]);
+export function ofrecer(cierra, no = 'esCompleta') { // con el reloj corriendo no aparece nunca: dice por qué
+  if (pago()) return cierra?.(); if (D.curso.sesion) return nota(t(no)); elegido = 'anual'; alCerrar = cierra; ver(); d.showModal(); d.scrollTop = 0; A.mudar($('proEscena')); A.mostrar('duerme', true); N.lugar($('proNube')); N.escena(SUENOS[Math.random() * SUENOS.length | 0]);
 }
 export let volver = () => {}; export const alVolver = f => { volver = f; };
 function ver() {

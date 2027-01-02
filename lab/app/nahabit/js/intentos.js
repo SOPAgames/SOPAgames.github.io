@@ -16,13 +16,12 @@ export const viene = (id, hoy) => INTENTOS.includes(id) && !anotado(id) && ganad
 export function alCumplir(id, hoy) { // espera un poco, para que se vea la marca
   if (INTENTOS.includes(id) && !anotado(id)) setTimeout(() => {
     if (anotado(id) || !ganado(id, hoy) || document.querySelector('dialog[open]') || A.haciendo('m-trofeo')) return; // si no sale ahora, sale la próxima vez que lo marque
-    anotar(id); mostrar(id);
+    anotar(id); if (entera(id)) ver(id, !pago()); else asomar(id);
   }, 900);
 }
-export const mostrar = id => entera(id) ? ver(id) : asomar(id);
 function abrir(id, opciones) { d.setAttribute('aria-label', nombre(id)); d.showModal(); A.quieto(); pasar($('toma'), id, { pie: 132, ...opciones }); }
-export function ver(id) {
-  d.className = ''; $('toma').onclick = null; abrir(id, { callado: !D.ajustes.frases, boton: boton(() => linkDe(id)), pie: 40, suelo: .76 });
+export function ver(id, regalo) { // regalo: la primera vez que se ve, en gratis. Cuando termina sale, abajo, la línea que lo dice
+  const r = $('intentoRegalo'); r.textContent = regalo && D.ajustes.frases ? t('intentoRegalo') : ''; r.className = ''; d.className = ''; $('toma').onclick = null; abrir(id, { callado: !D.ajustes.frases, boton: boton(() => linkDe(id)), pie: 40, suelo: .76, alFinal: () => { r.className = 'esta'; } });
 }
 export function asomar(id) { // el cuadro quieto, que igual respira. Tocar en cualquier lado abre el pago, y si paga, la escena sale ahí mismo
   const f = () => { d.close(); Pro.ofrecer(() => { if (pago()) ver(id); }, 'llevaIntentos'); }; d.className = 'asoma'; abrir(id, { callado: true, quieta: ESCENAS[id].FOTO, libre: $('intentoDice') });
@@ -39,7 +38,8 @@ export function cartel(h, nombreDe, hoy, rehacer) { // montar() va con la hoja y
   const pasa = () => pasar(aca, id, { suelo: .9, pie: -26, arriba: cuadro ? caja.querySelector('.tambien').offsetHeight + 10 : 112, callado: cuadro || !habla, quieta: cuadro ? ESCENAS[id].FOTO : undefined, libre: caja.querySelector('.tambien'), boton: boton(() => linkDe(id)) }); if (!sillon) aca.onclick = cuadro ? pagar : pasa;
   const alDia = otra => { if (!sillon) return; const f = F.delHabito(id, C.marca(D.marcas, id, hoy) === 1, hoy); A.mostrar(segun(f.gesto), true, otra); N.decir(habla ? f.texto : ''); abajoDe(nube, () => P.LINK + F.link(f)); }; // se vuelve a mirar al corregir un día
   const caja = el('div', { className: 'cartel con-' + que }, sillon ? nube : null, aca, cuadro ? el('div', { className: 'tambien' }, el('p', { textContent: t('intentoTambien', { h: nombreDe.toLowerCase() }) }), el('button', { type: 'button', className: 'enlace', textContent: t('intentoVer'), onclick: pagar })) : null), excusa = habla ? el('p', { className: 'excusa', textContent: t('lleva_' + id, { n: lleva(id, hoy) }).replace(/(\d) /, '$1\u00a0') }) : null;
-  return { que, caja, excusa, alDia, montar: () => { if (lugar) parar(lugar); lugar = aca; if (sillon) { A.mudar(aca); N.lugar(nube); alDia(true); } else { anotar(id); A.quieto(); pasa(); } } };
+  const regalo = que === 'escena' && !anotado(id) && !pago() && habla ? el('p', { className: 'suave regalo', textContent: t('intentoRegalo') }) : null; // ganada corrigiendo un día: se ve por primera vez acá
+  return { que, caja, regalo, excusa, alDia, montar: () => { if (lugar) parar(lugar); lugar = aca; if (sillon) { A.mudar(aca); N.lugar(nube); alDia(true); } else { anotar(id); A.quieto(); pasa(); } } };
 }
 $('intentoCerrar').setAttribute('aria-label', t('cerrar')); $('intentoCerrar').onclick = () => d.close();
 d.addEventListener('close', () => { if (d.open) return; parar(); document.body.append($('nota')); A.mover(); });

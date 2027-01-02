@@ -142,3 +142,11 @@ privacidad,Enlace del pop up de suscripción,Hasta 16 letras,Privacy,Privacidad,
 todavia,Provisorio: aviso al tocar lo que no está,Hasta 60 letras,Not available yet: this is a preview,Todavía no anda: es una muestra,まだ使えません。お試し版です,아직 안 돼요. 미리보기예요,"Geht noch nicht, das ist eine Vorschau",目前還不能用，這是預覽版,暂时还不能用，这是预览版
 cancelar,Botón de una hoja,Hasta 14 letras,Cancel,Cancelar,キャンセル,취소,Abbrechen,取消,取消
 cerrar,Botón de una hoja,Hasta 14 letras,Close,Cerrar,閉じる,닫기,Schließen,關閉,关闭
+avisoPide,"Título de una hoja, la primera vez que se toca Empezar. Habla el personaje",Hasta 50 letras,Should I tell you when you’re done?,¿Te aviso cuando terminás?,終わったら知らせようか？,끝나면 알려줄까?,"Soll ich Bescheid sagen, wenn du fertig bist?",結束時要提醒你嗎？,结束时要提醒你吗？
+avisoDice,"Debajo de esa pregunta. Habla el personaje",Hasta 40 letras,I’ll be asleep.,Yo voy a estar dormido.,僕は寝てるけど。,난 자고 있을 거야.,Ich werde schlafen.,我會在睡覺。,我会在睡觉。
+avisoSi,"Botón de esa hoja. Después, el teléfono pide permiso",Hasta 24 letras,"Yes, tell me","Sí, avisame",うん、知らせて,"좋아, 알려줘","Ja, sag Bescheid",好，提醒我,好，提醒我
+avisoNo,Botón de esa hoja,Hasta 22 letras,No need,No hace falta,いらない,필요 없어,Nicht nötig,不用了,不用了
+hechoT,"Arriba del sueño, al terminar, y en el aviso del teléfono",Hasta 30 letras. {t} es una duración,Done! {t},¡Listo! {t},完了！{t},완료! {t},Geschafft! {t},完成！{t},搞定！{t}
+primero,"Debajo de la hora, hasta terminar el primer pomodoro",Hasta 38 letras. {n} y {m} son minutos,"{n} min of focus, {m} of rest",{n} min de foco y {m} de descanso,集中{n}分、休憩{m}分,"집중 {n}분, 휴식 {m}분","{n} Min Fokus, {m} Min Pause",專注{n}分，休息{m}分,专注{n}分，休息{m}分
+masTiempo,"Hoja Tiempo, en gratis: la única fila con candado",Hasta 38 letras,"Breaks, cycles and tags","Descansos, ciclos y etiquetas",休憩、サイクル、タグ,"휴식, 주기, 태그","Pausen, Zyklen und Labels",休息循環與標籤,休息循环与标签
+completaLuego,"Aviso, si se toca Versión completa en Opciones con el reloj corriendo. Habla el personaje",Hasta 50 letras,I’ll show you when the timer stops,Te la muestro cuando pare el reloj,タイマーが止まったら見せるね,타이머가 멈추면 보여줄게,"Zeig ich dir, wenn der Timer steht",等計時器停了再給你看,等计时器停了再给你看

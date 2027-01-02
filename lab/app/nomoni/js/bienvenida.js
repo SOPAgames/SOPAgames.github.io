@@ -1,4 +1,4 @@
-// La primera vez: él con su carrito, con el nombre de la app en la nube. Después se eligen los fijos y se muestra una vez la pantalla de pago.
+// La primera vez: él con su carrito, con el nombre de la app en la nube. Después se muestra la pantalla de pago, y se entra.
 import { $, el, t } from './util.js';
 import * as A from './acompanante.js';
 import * as N from './nube.js';

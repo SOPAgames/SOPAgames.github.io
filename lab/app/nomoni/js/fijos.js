@@ -1,4 +1,4 @@
-// Los fijos: la pestaña, la lista para elegirlos la primera vez, y la hoja de cada uno. Cada mes vuelven a aparecer, y ninguno se da por pagado sin su tic.
+// Los fijos: la pestaña, la lista para sumar uno, y la hoja de cada uno. Cada mes vuelven a aparecer, y ninguno se da por pagado sin su tic.
 import { D, CLASES, FIJOS_GRATIS, vigentes, lleno, pago, guardarFijo, sacarFijo, tildar, destildar, resumen, delMes } from './datos.js';
 import { $, el, t, plata, corta, nota } from './util.js';
 import { TILDE } from './iconos.js';
@@ -48,14 +48,5 @@ export function hoja(f, x, hoy, cambio) {
   const dia = el('select', {}, ...Array.from({ length: 31 }, (_, i) => el('option', { value: i + 1, textContent: t('elDia', { n: i + 1 }) }))); dia.value = f?.dia || OTROS[clase] || 1; const fila = (k, c) => el('label', { className: 'fila' }, el('span', { textContent: t(k) }), c);
   const guardar = () => { if (!m.valor()) return m.falta(); guardarFijo(f, { tipo, clase, nombre: nombre.value.trim() || nombre.placeholder, monto: m.valor(), dia: +dia.value }, mes); H.cerrar(); cambio(); };
   const sacar = f && el('button', { type: 'button', className: 'enlace peligro', textContent: t('sacarFijo'), onclick: () => { const vuelve = sacarFijo(f, mes); H.cerrar(); alSacar(f); cambio(); nota(t('sacado', { n: f.nombre }), t('deshacer'), () => { vuelve(); cambio(); }); } });
-  H.abrir(f?.nombre || t(libre ? tipo === 'gasto' ? 'otroGasto' : 'otroIngreso' : 'fijo_' + clase), [el('div', { className: 'cuanto' }, m.numero), el('div', { className: 'grupo' }, fila('nombre', nombre), fila(tipo === 'gasto' ? 'diaVence' : 'diaEntra', dia)), m.teclas, el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: guardar }), sacar], null, 'cerrar', 'alta');
-}
-
-// ---------- la primera vez ----------
-export function elegir(hoy, seguir) {
-  const mes = C.mesDe(hoy), otra = () => elegir(hoy, seguir), mios = C.primeroEntra(vigentes(mes)), lugar = $('elegir');
-  lugar.replaceChildren(el('h1', { textContent: t('elegiFijos') }), el('p', { className: 'suave', textContent: t(pago() ? 'elegiAyudaPaga' : 'elegiAyuda', { n: FIJOS_GRATIS }) }),
-    mios.length ? el('div', { className: 'grupo elegidos' }, ...mios.map(f => el('button', { type: 'button', className: 'fila', onclick: () => hoja(f, {}, hoy, otra) }, el('span', { textContent: f.nombre }), el('em', { textContent: (f.tipo === 'ingreso' ? '+' : '') + plata(f.monto) })))) : '',
-    ...opciones(hoy, (x, no) => no ? Pro.ofrecer(otra) : hoja(null, x, hoy, otra)));
-  $('empezar').textContent = t(mios.length ? 'empezar' : 'saltear'); $('empezar').onclick = seguir; $('pie').hidden = false;
+  H.abrir(f?.nombre || t(libre ? tipo === 'gasto' ? 'otroGasto' : 'otroIngreso' : 'fijo_' + clase), [el('div', { className: 'cuanto' }, m.numero), el('div', { className: 'grupo' }, fila('nombre', nombre), fila(tipo === 'gasto' ? 'diaVence' : 'diaEntra', dia)), tipo === 'ingreso' ? el('p', { className: 'suave ayuda', textContent: t('dondeQueda') }) : null, m.teclas, el('button', { type: 'button', className: 'boton', textContent: t('guardar'), onclick: guardar }), sacar], null, 'cerrar', 'alta');
 }

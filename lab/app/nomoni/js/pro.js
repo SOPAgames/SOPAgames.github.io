@@ -5,11 +5,12 @@ import { $, el, t, nota, dolares } from './util.js';
 import * as A from './acompanante.js';
 import * as N from './nube.js';
 import * as P from './puente.js';
+import { diaDe } from './cuentas.js';
 export const PRECIOS = { anual: 14.99, mensual: 2.99, unico: 24.99 }; // en dólares, los mismos de Napodoro
 const PLANES = ['anual', 'mensual', 'unico'], LLEVA = ['llevaFijos', 'llevaMeses', 'llevaLargas'], n = FIJOS_GRATIS, d = $('pro');
 let elegido, alCerrar, espera = 0, volver = () => {}; export const alVolver = f => { volver = f; };
 export function ofrecer(cierra, dice = 'proDice') { // dice: qué piensa él, según desde dónde se llegó
-  if (pago()) return cierra?.(); elegido = 'anual'; alCerrar = cierra; guardarAjustes({ ofrecido: true }); ver(); d.showModal(); d.scrollTop = 0; A.mudar($('proEscena')); A.mostrar('palmea', true); N.lugar($('proNube')); N.decir(t(dice));
+  if (pago()) return cierra?.(); elegido = 'anual'; alCerrar = cierra; guardarAjustes({ ofrecido: diaDe(P.ahora()) }); ver(); d.showModal(); d.scrollTop = 0; A.mudar($('proEscena')); A.mostrar('palmea', true); N.lugar($('proNube')); N.decir(t(dice));
 }
 export const candado = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'candado'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', t('completa')); s.innerHTML = '<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'; return s; };
 function ver() {

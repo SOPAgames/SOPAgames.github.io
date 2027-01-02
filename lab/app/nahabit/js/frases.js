@@ -12,7 +12,8 @@ export const link = f => `${codigo}-${f.id}/`; // la frase va por su número: as
 export const nuevas = () => base.filter(x => x.id[0] === 'n'); // las 113 numeradas aparte, n1 a n113: para recorrerlas en Prueba
 // Al marcar, él hace la reacción de ese hábito. Estas frases dirían lo contrario de lo que se ve, y ahí no salen (siguen adentro del hábito): la 4 habla de las zapatillas que tiene puestas; la n39, de no dejar nada escrito; la n47, de no usar las dos manos
 // Lo mismo con los momentos: la n100 habla del café, y con la telaraña no tiene; la n95, de su taza de siempre, y con el trofeo la cambia
-const CHOCAN = { telarana: ['n100'], trofeo: ['n95'], ejercicio: ['4'], estirar: ['4'], diario: ['n39'], hilo: ['n47'] }; export const choca = (f, id) => !!CHOCAN[id]?.includes(f.id);
+// Y al marcar ayer, las que hablan de hoy o de mañana
+const CHOCAN = { ayer: ['1', '10', 'n72', 'n74'], telarana: ['n100'], trofeo: ['n95'], ejercicio: ['4'], estirar: ['4'], diario: ['n39'], hilo: ['n47'] }; export const choca = (f, id) => !!CHOCAN[id]?.includes(f.id);
 export const QUIETAS = ['16']; // "Yo no me moví": con esta no hay reacción, se queda con el gesto de la frase
 export const de = (...momentos) => todas().filter(x => momentos.some(m => x.cuando.includes(m)));
 export function delHabito(id, hecho, dia) { // la de la nube adentro de un hábito: de las que dice al marcarlo, si hoy ya está, o al saltearlo, si no. Una por día. La 2 no: habla de los días en la página 1, como la excusa que va abajo, y con otro número

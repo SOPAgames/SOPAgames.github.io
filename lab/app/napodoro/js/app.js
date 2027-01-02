@@ -37,15 +37,21 @@ function arrancar(tramo = 'trabajo') {
 function pausar() { guardarCurso({ sesion: M.pausar(ses(), P.ahora()) }); ver(); }
 function seguir() { S.preparar(); guardarCurso({ sesion: M.seguir(ses(), P.ahora()) }); ver(); }
 function despertar() { // lo despierta la persona; el descanso lo empieza después, cuando quiera
-  const c = D.curso.cierre; if (!D.historial.has(c?.id)) return ver(); S.preparar(); guardarCurso({ cierre: { ...c, despierto: true } }); ver();
+  const c = D.curso.cierre; if (!D.historial.has(c?.id)) return ver(); S.preparar(); guardarCurso({ cierre: { ...c, despierto: true } }); if (!D.ajustes.ofrecido) guardarAjustes({ ofrecido: 'falta' }); ver();
 }
-const ofreceria = () => !pago() && !D.ajustes.ofrecido; // la versión completa sale por segunda y última vez después del primer sueño; al cerrarla, se despierta
-function ofrecerYDespertar() { if (!ofreceria()) return despertar(); guardarAjustes({ ofrecido: true }); Pro.ofrecer(() => { despertar(); S.toque('despierta'); }); }
+function ofrecer() { // la versión completa sale por segunda y última vez cuando se terminó el descanso del primer sueño, lo haya hecho entero o lo haya saltado
+  if (pago() || D.ajustes.ofrecido !== 'falta' || ses() || pantalla !== 'reloj' || !P.visible() || document.querySelector('dialog[open]')) return; guardarAjustes({ ofrecido: true }); Pro.ofrecer();
+}
+const terminoDescanso = () => { if (D.curso.cierre?.tipo === 'descanso') setTimeout(() => { if (D.curso.cierre?.tipo === 'descanso') ofrecer(); }, 1800); }; // primero se ve que terminó
+function empezarA() { // el botón Empezar. La primera vez pregunta si avisa; el modo libre no termina solo, así que no hay qué avisar
+  if (D.ajustes.aviso || ses() || reloj().modo === 'libre' || !P.puedeAvisar()) return arrancar();
+  H.aviso(si => { guardarAjustes({ aviso: si ? 'si' : 'no' }); arrancar(); if (si) P.pedirAviso().then(ok => { if (ok) ver(); else if (P.DESARROLLO) nota('Muestra: el aviso llega con la app del iPhone'); }); });
+}
 const HACE_RATO = 30 * M.MIN;
 function limpio() { // sin sesión ni cierre: listo para empezar. Lo que estaba corriendo se anota, salvo un reloj libre que quedó olvidado
   const s = ses(); if (s && !M.libreOlvidado(s, P.ahora())) { const r = M.revisar(s, P.ahora()); asentar(r === s ? M.cerrar(s, P.ahora()) : r); } guardarCurso({ sesion: null, cierre: null }); fin = {}; quiere = situo = null; recien = true;
 }
-function terminar() { asentar(M.cerrar(ses(), P.ahora())); ver(); }
+function terminar() { const era = ses().tramo; asentar(M.cerrar(ses(), P.ahora())); ver(); if (era !== 'trabajo') ofrecer(); }
 function asentar(s) { // una sesión que se cerró, sola o a mano
   if (s.tramo !== 'trabajo') return guardarCurso({ sesion: null, cierre: s.estado === 'completa' ? { tipo: 'descanso', reloj: s.reloj, fin: s.fin } : null });
   if (s.dur < M.LIMITES.minimo) { guardarCurso({ sesion: null, cierre: null }); return nota(t('nada')); }
@@ -61,28 +67,28 @@ function alDia(avisar) { // pone la sesión en hora; true si se terminó recién
 function ver() {
   const r = reloj(), pm = pomoDe(r), son = sonidoDe(), en = ses(), s = aca(en), c = aca(D.curso.cierre), hecha = c?.tipo === 'trabajo' ? D.historial.get(c.id) : null, ahora = P.ahora(), ciclo = M.cicloVigente(D.curso.ciclo, ahora);
   const suena = !en && !!hecha && !c.cortada && !c.despierto; if (suena && (pantalla === 'registro' || pantalla === 'opciones')) return ir('reloj'); // terminó: se lo ve soñar a pantalla completa, hasta que la persona lo despierta
-  $('sonando').hidden = !suena || pantalla !== 'reloj'; $('reloj').inert = document.querySelector('nav').inert = suena; $('masSuenos').hidden = pago();
+  $('sonando').hidden = !suena || pantalla !== 'reloj'; $('reloj').inert = document.querySelector('nav').inert = suena; $('masSuenos').hidden = pago(); if (suena) poner('logrado', t('hechoT', { t: duracion(hecha.dur) }));
   const corriendo = s?.estado === 'corriendo', descansando = s && s.tramo !== 'trabajo', suelto = !s && !hecha; // suelto: listo para arrancar
   if (P.rapido) M.velocidad(descansando ? 10 : 60); if (en || hecha) recien = false;
   poner('aviso', s ? s.estado === 'pausa' ? t('enPausa') : descansando ? t('descanso') : '' : hecha ? t(c.cortada ? 'cortada' : 'hecho') : c ? t('finDescanso') : ''); $('aviso').classList.toggle('callado', !!hecha); // al terminar lo dice la letra grande; esto queda para el lector de pantalla
   $('tiempo').disabled = !suelto; $('editar').hidden = !suelto || !!en; const esPomo = (s || hecha || r).modo === 'pomodoro';
   const enVuelta = ciclo.hechos ? ciclo.hechos % pm.cada || (suelto || (s && !descansando) ? 0 : pm.cada) : 0;
   const falta = enVuelta ? pm.cada - enVuelta : 0;
-  vueltas = [hecha ? duracion(hecha.dur) : '', !esPomo ? '' : s && !descansando ? t('vueltaVa', { n: enVuelta + 1, m: pm.cada }) : falta ? t(falta === 1 ? 'falta' : 'faltan', { n: falta }) : ''].filter(Boolean).join('\n'); hora();
+  vueltas = [hecha ? duracion(hecha.dur) : '', !esPomo ? '' : s && !descansando ? t('vueltaVa', { n: enVuelta + 1, m: pm.cada }) : falta ? t(falta === 1 ? 'falta' : 'faltan', { n: falta }) : suelto && nuevo() ? t('primero', { n: pm.trabajo, m: pm.corto }) : ''].filter(Boolean).join('\n'); hora();
   const e = etiqueta(hecha ? hecha.etiqueta : s ? s.etiqueta : r.etiqueta);
   $('que').hidden = !!descansando || (!pago() && !suelto); $('que').firstElementChild.hidden = !pago(); $('sonido').hidden = !!hecha || !!descansando;
   const [bola, quien, modo] = $('que').children; bola.style.background = COLORES[e?.color ?? 0]; quien.textContent = pago() ? r.nombre || e?.nombre || t('etiqueta') : ''; modo.textContent = suelto ? t(r.modo) : ''; // un solo botón: de qué es, y cómo cuenta
   $('sonido').classList.toggle('suena', !!son); $('sonido').setAttribute('aria-label', `${t('sonido')}: ${t(son || 'silencio')}`);
   const [uno, f1, dos, f2] = s ? s.estado === 'pausa' ? [t('seguir'), seguir, t('terminar'), terminar] : descansando ? [t('saltar'), terminar] : [t('pausar'), pausar]
-    : hecha ? c.descansa ? [t(M.tramoDeDescanso(ciclo, pm) === 'largo' ? 'descansarLargo' : 'descansar'), () => arrancar(M.tramoDeDescanso(ciclo, pm)), t('saltarChico'), listo] : [t('listo'), listo] : [t(en ? 'cambiar' : 'empezar'), () => arrancar()];
+    : hecha ? c.descansa ? [t(M.tramoDeDescanso(ciclo, pm) === 'largo' ? 'descansarLargo' : 'descansar'), () => arrancar(M.tramoDeDescanso(ciclo, pm)), t('saltarChico'), listo] : [t('listo'), listo] : [t(en ? 'cambiar' : 'empezar'), empezarA];
   poner('principal', uno); $('principal').onclick = f1; poner('segunda', dos || ''); $('segunda').onclick = f2 || null; puntos();
   const [pose, cuando, clave] = situacion(en, hecha, c), mira = pantalla === 'reloj'; if (mira && !$('pro').open) { A.mudar($(suena ? 'durmiendo' : 'escenario')); if (suena) $('globitos').dataset.duerme = pose; if (suena) { N.rodear($('nubeSueno')); Su.correr($('soñado'), sonado(hecha.id), A.granoDe, true); } else Su.parar(); } if (mira) A.mostrar(pose, true); if (mira && clave !== situo) { situo = clave; pensar(cuando, pose, en); }
   Asp.momento(corre() ? concentrado() ? 'trabajo' : 'descanso' : null); if (!H.probando.si) S.fondo(concentrado() ? son : null);
-  const f = M.finPrevisto(en || {}); P.cancelarAviso(); if (f) P.programarAviso({ fecha: f, titulo: t('app'), texto: t(en.tramo !== 'trabajo' ? 'finDescanso' : 'listo') }); P.relojBloqueado(en);
+  const f = M.finPrevisto(en || {}); P.cancelarAviso(); if (f && D.ajustes.aviso === 'si') P.programarAviso({ fecha: f, titulo: t('app'), texto: en.tramo !== 'trabajo' ? t('finDescanso') : t('hechoT', { t: duracion(en.objetivo) }) }); P.relojBloqueado(en);
   pasaAlgo(); latir();
 }
 const pasaAlgo = () => { const b = pantalla === 'bienvenida'; Dt.mientras(P.visible() && !$('pro').open && (b || (corre() && pantalla === 'reloj')), b); }; // el viento y la mariposa
-function listo() { guardarCurso({ cierre: null }); ver(); }
+function listo() { const soño = D.curso.cierre?.despierto; guardarCurso({ cierre: null }); ver(); if (soño) ofrecer(); }
 let situo = null, guion = [];
 // Qué hace el personaje en cada situación. Van alternando, sin repetir la última; la que toco queda guardada con la sesión
 const GESTOS = { arranca: ['duerme', 'antifaz', 'cae', 'ovejas', 'infla'], pausa: ['pausa', 'espera'], corta: ['queja', 'espalda'], termina: ['contento', 'cama', 'sobresalto', 'despertador', 'pegada'], descanso: ['cafe', 'estira', 'riega', 'fideos', 'pajaro', 'baila', 'lee', 'yoyo'] }; let fijo = []; // fijo: los que pide el panel de prueba
@@ -109,13 +115,13 @@ function apurar() { // un toque en la pantalla salta derecho a la frase
   if (pantalla !== 'reloj' || situo !== 'fin ' + fin.id || fin.fase !== 1) return; guion.forEach(clearTimeout); guion = []; A.alFinal(); despierto();
 }
 function saltar(a) { // para probar: arma la situación de verdad, en los datos del tiempo rápido
-  const [que, cual, como] = a.split(':'); fijo = [cual, como]; guardarCurso({ sesion: null, cierre: null }); if (que === 'bienvenida') { guardarAjustes({ ofrecido: false }); return ir(que); } if (que === 'primera') guardarAjustes({ pago: null, ofrecido: false }); const r = reloj(); if (r.modo !== 'pomodoro') guardarReloj({ ...r, modo: 'pomodoro' }); if (pantalla !== 'reloj') ir('reloj'); situo = null;
+  const [que, cual, como] = a.split(':'); if (que === 'nueva') { P.vaciarRapido(); return location.reload(); } fijo = [cual, como]; guardarCurso({ sesion: null, cierre: null }); if (que === 'bienvenida') { guardarAjustes({ ofrecido: false }); return ir(que); } if (que === 'primera') guardarAjustes({ pago: null, ofrecido: false }); const r = reloj(); if (r.modo !== 'pomodoro') guardarReloj({ ...r, modo: 'pomodoro' }); if (pantalla !== 'reloj') ir('reloj'); situo = null;
   if (que === 'pro') { guardarAjustes({ pago: null }); recien = true; ver(); return Pro.ofrecer(); } if (que === 'mandar') { recien = true; ver(); return mandar(); }
   if (que === 'abre') { recien = true; return ver(); } if (que === 'descanso') return arrancar('corto'); M.velocidad(60);
   if (que === 'sueno') { arrancar('largo'); guardarCurso({ sesion: { ...ses(), sueno: cual } }); return ver(); }
   arrancar(); const atras = ms => guardarCurso({ sesion: { ...ses(), inicio: ses().inicio - ms } }); if (que === 'pausa') { atras(8000); pausar(); } if (que === 'corta') { atras(12000); terminar(); } if (que === 'termina' || que === 'primera') { atras(ses().objetivo / 60); alDia(false); ver(); A.alFinal(); }
 }
-let vueltas = '';
+let vueltas = ''; const nuevo = () => ![...D.historial.values()].some(s => s.modo === 'pomodoro' && s.estado === 'completa'); // hasta terminar el primero, debajo de la hora dice cómo es
 function hora() {
   const a = reloj(), en = ses(), s = aca(en), c = aca(D.curso.cierre), hecha = c?.tipo === 'trabajo' && D.historial.get(c.id), ahora = P.ahora();
   const va = en && M.reloj(en.objetivo ? M.restante(en, ahora) : M.transcurrido(en, ahora), !en.objetivo), x = s ? va : hecha ? t(c.cortada ? 'cortada' : 'hecho') : M.reloj((a.modo === 'pomodoro' ? a.pomo.trabajo : a.modo === 'cuenta' ? a.cuenta : 0) * M.MIN);
@@ -155,18 +161,19 @@ function latir() { // un latido por segundo, justo cuando cambia el número. Esc
   if (s.estado === 'pausa') return;
   const e = M.transcurrido(s, ahora), paso = (1000 - e % 1000) / M.velocidad() + 4; tic = setTimeout(late, P.visible() ? Math.max(40, paso) : f ? Math.min(2 ** 31 - 1, f - ahora + 20) : 2 ** 30);
 }
-function late() { if (alDia(true)) { ver(); if (pantalla === 'registro') R.ver(); } else { hora(); latir(); } }
+function late() { if (alDia(true)) { ver(); terminoDescanso(); if (pantalla === 'registro') R.ver(); } else { hora(); latir(); } }
 
 // ---------- salir y volver ----------
 function esconder() { const s = M.dormir(ses(), P.ahora()); if (s && s !== ses()) guardarCurso({ sesion: s }); A.quieto(); Su.parar(); Dt.mientras(false); latir(); }
 function volver() {
+  Asp.letra(); // pudo cambiar el tamaño de letra en los ajustes del teléfono
   const enCurso = ses(), abierta = enCurso || D.historial.get(D.curso.cierre?.id), [s] = M.despertar(abierta, P.ahora()); // pudo terminar mientras no se veía
   if (s !== abierta) enCurso ? guardarCurso({ sesion: s }) : guardarSesion(s);
   const olvido = M.libreOlvidado(ses(), P.ahora()); alDia(false); const c = D.curso.cierre, cuando = D.historial.get(c?.id)?.fin ?? c?.fin ?? 0; if (c && (c.tipo !== 'trabajo' || c.cortada || c.despierto) && P.ahora() - cuando > HACE_RATO) guardarCurso({ cierre: null }); // lo de hace rato ya no viene al caso: sin esto, la app abría en el "Quedó anotado" de la vez pasada
-  ver(); if (pantalla === 'registro') R.ver(); A.mover(); S.revivir();
+  ver(); if (pantalla === 'registro') R.ver(); A.mover(); S.revivir(); terminoDescanso();
   if (olvido) H.olvidada(duracion(M.transcurrido(s, P.ahora())), () => { const antes = P.ahora(); asentar(M.cerrar(ses(), antes)); const x = D.historial.get(D.curso.cierre?.id); ver(); if (x) H.sesion(x, () => ver()); });
 }
-function ir(p) { pantalla = p; $('reloj').hidden = p !== 'reloj'; $('registro').hidden = p !== 'registro'; $('opciones').hidden = p !== 'opciones'; $('bienvenida').hidden = p !== 'bienvenida'; $('sonando').hidden = true; $('reloj').inert = document.querySelector('nav').inert = false; document.querySelector('nav').hidden = p === 'bienvenida'; for (const [id, x] of [['irReloj', 'reloj'], ['irRegistro', 'registro'], ['irOpciones', 'opciones']]) $(id).toggleAttribute('aria-current', x === p); if (p !== 'bienvenida') Dt.lugar($('reloj'), $('escenario')); if (p !== 'reloj') { Su.parar(); if (p === 'registro') R.ver(true); else if (p === 'opciones') O.ver(aspecto); else { limpio(); B.ver(() => { guardarAjustes({ saludado: 2 }); limpio(); ir('reloj'); }); } pasaAlgo(); } else { N.lugar($('globo')); quiere?.(); ver(); } hora(); }
+function ir(p) { pantalla = p; $('reloj').hidden = p !== 'reloj'; $('registro').hidden = p !== 'registro'; $('opciones').hidden = p !== 'opciones'; $('bienvenida').hidden = p !== 'bienvenida'; $('sonando').hidden = true; $('reloj').inert = document.querySelector('nav').inert = false; document.querySelector('nav').hidden = p === 'bienvenida'; for (const [id, x] of [['irReloj', 'reloj'], ['irRegistro', 'registro'], ['irOpciones', 'opciones']]) $(id).toggleAttribute('aria-current', x === p); if (p !== 'bienvenida') Dt.lugar($('reloj'), $('escenario')); if (p !== 'reloj') { Su.parar(); if (p === 'registro') R.ver(true); else if (p === 'opciones') O.ver(aspecto); else { limpio(); B.ver(() => { guardarAjustes({ saludado: 2 }); limpio(); ir('reloj'); }); } pasaAlgo(); } else { N.lugar($('globo')); quiere?.(); ver(); terminoDescanso(); } hora(); }
 
 function aspecto() { if (Asp.poner()) { A.pintarDeNuevo(); N.dibujar(); N.rodear($('nubeSueno')); N.globitos($('globitos')); Bo.repasar(); if (pantalla === 'registro') R.ver(); } }
 function tocar() { // al reabrir con el reloj corriendo, el sonido vuelve recién con un toque: es regla del iPhone
@@ -178,15 +185,15 @@ async function empezar() {
   document.documentElement.lang = codigo; document.title = t('app');
   D.falla = () => nota(t('falla')); await Promise.all([cargar(varios('etiqueta')), F.cargar(codigo)]);
   if (D.ajustes.sonido && !S.FONDOS.includes(D.ajustes.sonido)) guardarAjustes({ sonido: D.ajustes.sonido === 'tormenta' ? 'lluvia' : null }); // un sonido que ya no está. La tormenta se sacó en la 23: sigue la lluvia
-  if (existe(ses()?.reloj)) guardarAjustes({ reloj: ses().reloj }); A.montar($('personaje')); Dt.montar($('detalle')); deslizar(); Asp.poner(); A.pintarDeNuevo(); N.globitos($('globitos')); P.alCambiarModo(aspecto); S.volumen(D.ajustes.volumen);
+  if (existe(ses()?.reloj)) guardarAjustes({ reloj: ses().reloj }); A.montar($('personaje')); Asp.letra(); addEventListener('resize', Asp.letra); Dt.montar($('detalle')); deslizar(); Asp.poner(); A.pintarDeNuevo(); N.globitos($('globitos')); P.alCambiarModo(aspecto); S.volumen(D.ajustes.volumen);
   $('irRegistro').lastElementChild.textContent = t('registro');
   $('irOpciones').lastElementChild.textContent = t('opciones'); $('irOpciones').onclick = () => ir('opciones'); $('irReloj').onclick = () => ir('reloj'); $('irRegistro').onclick = () => ir('registro');
-  $('tiempo').onclick = $('editar').onclick = () => H.tiempo(ver); $('editar').setAttribute('aria-label', t('editarReloj')); $('mandar').lastElementChild.textContent = t('mandar'); $('mandar').onclick = () => mandar(); $('despertame').textContent = t('despertame'); $('despertame').onclick = ofrecerYDespertar; $('masSuenos').textContent = t('masSuenos'); $('masSuenos').onclick = () => { guardarAjustes({ ofrecido: true }); Pro.ofrecer(); }; Pro.alVolver(() => { if (pantalla !== 'bienvenida') ir(pantalla); }); Bo.montar();
+  $('tiempo').onclick = $('editar').onclick = () => H.tiempo(ver); $('editar').setAttribute('aria-label', t('editarReloj')); $('mandar').lastElementChild.textContent = t('mandar'); $('mandar').onclick = () => mandar(); $('despertame').textContent = t('despertame'); $('despertame').onclick = despertar; $('masSuenos').textContent = t('masSuenos'); $('masSuenos').onclick = () => { guardarAjustes({ ofrecido: true }); Pro.ofrecer(); }; Pro.alVolver(() => { if (pantalla !== 'bienvenida') ir(pantalla); }); Bo.montar();
   $('que').onclick = () => { const s = aca(ses()), h = !s && aca(D.curso.cierre)?.id, r = reloj(); if (!s && !h) return H.tiempo(ver); if (!pago()) return; // listo para arrancar se elige todo; después, solo a qué va lo que se está contando
     H.etiquetas(s ? s.etiqueta : D.historial.get(h).etiqueta, id => { if (D.relojes.length < 2) guardarReloj({ ...r, etiqueta: id }); if (s) guardarCurso({ sesion: { ...ses(), etiqueta: id } }); else if (h) guardarSesion({ ...D.historial.get(h), etiqueta: id }); ver(); }); };
   $('sonido').onclick = () => H.sonido(ver, concentrado);
   R.montar(() => { if (D.curso.cierre?.id && !D.historial.has(D.curso.cierre.id)) guardarCurso({ cierre: null }); });
-  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(varios('etiqueta')); ver(); }); addEventListener('click', tocar); addEventListener('click', e => { const b = e.target.closest?.('.boton'); if (b) S.toque(b.id === 'despertame' && !ofreceria() ? 'despierta' : 'boton'); }, true); $('reloj').addEventListener('click', apurar); addEventListener('pointerup', tocar);
+  P.alEsconder(esconder); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(varios('etiqueta')); ver(); }); addEventListener('click', tocar); addEventListener('click', e => { const b = e.target.closest?.('.boton'); if (b) S.toque(b.id === 'despertame' ? 'despierta' : 'boton'); }, true); $('reloj').addEventListener('click', apurar); addEventListener('pointerup', tocar);
   ir('reloj'); volver(); if (sessionStorage.getItem('pantalla')) { ir(sessionStorage.getItem('pantalla')); sessionStorage.removeItem('pantalla'); } document.documentElement.toggleAttribute('data-lista', true); if (D.ajustes.saludado !== 2) ir('bienvenida'); Dev.montar(H, saltar, () => { situo = null; ir(pantalla); }); P.sinConexion();
 }
 empezar();

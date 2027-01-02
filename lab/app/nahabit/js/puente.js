@@ -31,7 +31,7 @@ export const oscuro = () => !!modo?.matches; // el modo del teléfono, que puede
 export const alCambiarModo = f => modo?.addEventListener('change', f);
 
 // "Recordármelo", uno por hábito. PENDIENTE (Claude Code): @capacitor/local-notifications, con el sonido por defecto del teléfono. Recibe la lista entera y reemplaza la anterior. En la web se guarda la hora y no suena
-export function programarAvisos(/* [{ id: 'leer', hora: '22:00', dias: [1, 1, 1, 1, 1, 1, 1], titulo, texto }], con dias desde el domingo */) {}
+export function programarAvisos(/* [{ id: 'leer', hora: '22:00', dias: [1, 1, 1, 1, 1, 1, 1], titulo, texto }], con dias desde el domingo, ya en días de almanaque. Al aceptarlo desde Hoy (ofrecerAviso, en app.js) hay que pedir ahí el permiso, y que no suene el día que ya está marcado */) {}
 
 // Mandar
 export const LINK = 'https://sopa.games/lab/habitos/'; // LA ÚNICA dirección de lo que se manda. Falta decidir si cuelga de Animalada o de SOPA: cambia los links ya mandados

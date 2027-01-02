@@ -1,6 +1,8 @@
 // Las cuentas de los días y las rachas. Sin pantalla ni reloj: reciben todo, y son lo que cubren las pruebas.
 // Una marca es 1 (hecho) o 0 (salteado); un día sin marca no está. Las fechas van escritas "2026-12-29", en la hora del lugar.
-export const diaDe = ms => { const d = new Date(ms); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10); };
+export const CIERRA = 3, madruga = ms => new Date(ms).getHours() < CIERRA; // el día cierra a las 3 de la mañana, no a medianoche: lo que se marca a las 00:30 es del día que termina
+export const diaDe = ms => { const d = new Date(ms); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - madruga(ms))).toISOString().slice(0, 10); };
+export const diasDeAviso = (dias, hora) => +hora.slice(0, 2) < CIERRA ? dias.map((_, i) => dias[(i + 6) % 7]) : dias; // un aviso de las 00:30 del lunes suena, en el almanaque, el martes
 export const mas = (dia, n) => new Date(Date.parse(dia + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 export const entre = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5); // días de a hasta b
 export const semana = dia => new Date(dia + 'T00:00:00Z').getUTCDay(); // 0 es domingo

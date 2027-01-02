@@ -42,8 +42,9 @@ function alCerrarElMes() { // espera un poco, para que se vea dónde está
 }
 function anotado(g) {
   const k = `repite:${g.c}`, repite = g.d === hoy && C.vecesEnLaSemana(D.meses, g.c, hoy, semanaEmpieza) === 3 && !dichos.has(hoy + k); // las que cargan al usuario salen a la tercera de la semana, y una sola vez
-  let f = repite && F.elegir([k], ahora); if (f) dichos.add(hoy + k); else f = F.elegir(['anota:' + g.c], ahora); decir(f); verHoy(); $('movidas').scrollTop = 0; $('movidas').querySelector(`[data-g="${g.i}"]`)?.classList.add('recien');
-  nota(t('anotado', { p: plata(g.m), c: t('cat_' + g.c) }), t('corregir'), () => An.corregir(g, hoy, ver));
+  let f = repite && F.elegir([k], ahora); if (f) dichos.add(hoy + k); else f = F.elegir(['anota:' + g.c], ahora); decir(f); verHoy(); const caja = $('movidas'), b = caja.querySelector(`[data-g="${g.i}"]`);
+  if (!b) return nota(t('anotado', { p: plata(g.m), c: t('cat_' + g.c) }), t('corregir'), () => An.corregir(g, hoy, ver)); // con una fecha vieja no entra en los tres últimos: ahí sí va el aviso
+  b.classList.add('recien'); b.querySelector('small').append(' ', el('i', { textContent: t('corregir') })); caja.scrollTop = Math.max(0, b.getBoundingClientRect().bottom - caja.getBoundingClientRect().top + caja.scrollTop - caja.clientHeight + 10); // el aviso es el renglón mismo, a la vista y sin nada encima: tocarlo lo corrige o lo borra
 }
 function tildado(x) {
   const r = resumen(mes()), gastos = r.lista.filter(y => y.tipo === 'gasto'); decir(F.elegir(x.tipo === 'ingreso' ? ['cobra'] : gastos.length > 1 && !r.pendiente ? ['todo'] : ['tilda:' + x.clase, 'tilda'], ahora));
@@ -88,10 +89,10 @@ function aspecto() { if (Asp.poner()) { A.pintarDeNuevo(); N.dibujar(); Bo.repas
 
 // ---------- ir, salir y volver ----------
 function empezar() { if (!D.ajustes.ofrecido && !pago()) return Pro.ofrecer(empezar); repaso = false; guardarAjustes({ empezo: D.ajustes.empezo || hoy, visto: hoy }); otraApertura(); ir('hoy'); } // el precio se muestra antes de entrar; si ya lo vio por un candado, no se repite
-function ver() { llenarCarrito(mes()); ({ bienvenida: () => B.ver(() => ir('elegir')), hoy: verHoy, elegir: () => Fi.elegir(hoy, empezar), fijos: () => Fi.ver(hoy, ver), fue: () => Fue.ver(hoy), ajustes: verAjustes })[pantalla](); mostrarlo(); }
+function ver() { llenarCarrito(mes()); ({ bienvenida: () => B.ver(empezar), hoy: verHoy, fijos: () => Fi.ver(hoy, ver), fue: () => Fue.ver(hoy), ajustes: verAjustes })[pantalla](); mostrarlo(); }
 function ir(p) {
-  pantalla = p; for (const x of ['bienvenida', 'elegir', 'hoy', 'fijos', 'fue', 'ajustes']) { $(x).hidden = x !== p; $('ir' + x[0].toUpperCase() + x.slice(1))?.toggleAttribute('aria-current', x === p); } $('pie').hidden = true; sinNota(); document.querySelector('nav').hidden = primera(); ver(); if (p !== 'hoy') $(p).scrollTop = 0;
-  if (p === 'fue' && !pago() && !D.ajustes.vioFue && resumen(mes()).pagado) { guardarAjustes({ vioFue: true }); Pro.ofrecer(); } // la segunda y última vez que sale sola: con algo para ver
+  pantalla = p; for (const x of ['bienvenida', 'hoy', 'fijos', 'fue', 'ajustes']) { $(x).hidden = x !== p; $('ir' + x[0].toUpperCase() + x.slice(1))?.toggleAttribute('aria-current', x === p); } sinNota(); document.querySelector('nav').hidden = primera(); ver(); if (p !== 'hoy') $(p).scrollTop = 0;
+  if (p === 'fue' && !pago() && !D.ajustes.vioFue && D.ajustes.ofrecido !== hoy && resumen(mes()).pagado) { guardarAjustes({ vioFue: true }); Pro.ofrecer(); } // la segunda y última vez que sale sola: con algo para ver, y nunca el mismo día que ya la vio
 }
 function volver() { if (C.diaDe(P.ahora()) !== hoy) { H.cerrar(); const m = mes(); abrirElDia(); if (m !== mes()) Fue.irA(mes()); ver(); alCerrarElMes(); } if (seFue && Date.now() - seFue > 6e4 && pantalla === 'hoy') { otraApertura(); llenarCarrito(mes()); } seFue = 0; A.mover(); } // más de un minuto afuera cuenta como volver a abrir
 async function arrancar() {
@@ -101,7 +102,7 @@ async function arrancar() {
   $('mandar').lastElementChild.textContent = t('mandar'); $('mandar').onclick = mandar; $('anotar').textContent = t('anotar'); $('anotar').onclick = () => An.nuevo(hoy, anotado);
   Fi.montar({ alTildar: tildado, alSacar: f => { if (f.clase === 'suscripcion') ahora = F.elegir(['cancela']); } });
   Fue.montar(llenarCarrito); Pro.alVolver(ver); ir(primera() ? 'bienvenida' : 'hoy'); document.documentElement.toggleAttribute('data-lista', true); alCerrarElMes();
-  Dev.montar({ decir: f => { ir('hoy'); decir(f); }, apertura: () => { repaso = true; guardarAjustes({ pago: null, ofrecido: false, vioFue: false }); ir('bienvenida'); }, cobrar: () => { guardarAjustes({ pago: null }); Pro.ofrecer(); }, cambio: ver, larga: id => La.abrir(id) });
+  Dev.montar({ decir: f => { ir('hoy'); decir(f); }, apertura: () => { repaso = true; guardarAjustes({ pago: null, ofrecido: null, vioFue: false }); ir('bienvenida'); }, cobrar: () => { guardarAjustes({ pago: null }); Pro.ofrecer(); }, cambio: ver, larga: id => La.abrir(id) });
   P.alEsconder(() => { A.quieto(); seFue ||= Date.now(); }); P.alVolver(volver); P.alCambiarAfuera(async () => { await cargar(); ver(); }); addEventListener('resize', entrar); document.fonts.ready.then(entrar); setInterval(() => { if (P.visible()) volver(); }, 60000); P.sinConexion();
 }
 arrancar();

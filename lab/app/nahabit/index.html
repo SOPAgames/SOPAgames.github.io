@@ -28,7 +28,7 @@
 <main id="hoy" class="vista">
   <div id="piensa"><p id="globo" class="" role="status"></p></div>
   <div id="escenario" class="escenario"><canvas id="personaje" aria-hidden="true"></canvas></div>
-  <h1 id="fecha"></h1>
+  <div id="dia" class="periodo"><h1 id="fecha" aria-live="polite"></h1></div>
   <div id="mios"><ul></ul><p id="pista" class="suave"></p></div>
 </main>
 <main id="elegir" class="vista" hidden>
@@ -55,7 +55,7 @@
   <button id="irAjustes" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17.5 7.500H20M4 16.500h2.500M11 16.500h9"/><circle cx="15.3" cy="7.5" r="2.3"/><circle cx="8.8" cy="16.5" r="2.3"/></svg><span></span></button>
 </nav>
 <dialog id="pro"><button id="proCerrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p id="proNube" class=""></p><div id="proEscena" class="escenario"></div><div id="proTexto"></div></dialog>
-<dialog id="intento"><div id="toma" class="toma"></div><p id="intentoDice"></p><button id="intentoCerrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="intentoMandar" class="boton" type="button"></button></dialog>
+<dialog id="intento"><div id="toma" class="toma"></div><p id="intentoDice"></p><p id="intentoRegalo" role="status"></p><button id="intentoCerrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="intentoMandar" class="boton" type="button"></button></dialog>
 <dialog id="hoja" aria-labelledby="titulo"><div class="tapa"><h2 id="titulo"></h2><button id="cerrar" class="enlace" type="button"></button></div><div id="adentro"></div></dialog>
 <div id="nota" role="status" hidden><span></span><button type="button" class="enlace"></button></div>
 <script src="arte/lapiz.js"></script>

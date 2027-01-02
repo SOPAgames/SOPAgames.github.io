@@ -17,16 +17,25 @@
   a:active { background: #f1eadb; } a:focus-visible { outline: 3px solid #4d63c4; outline-offset: 3px; }
   img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid #1e1b1f; background: #ece2d0; }
   div { padding: 12px 16px 16px; } strong { display: block; font-size: 20px; } span { display: block; color: #5d5760; font-size: 14px; } p { margin: 6px 0 0; }
+  h2 { font-size: 20px; margin: 30px 0 14px; }
+  #fijas { gap: 12px; grid-template-columns: repeat(3, 1fr); } #fijas a { text-align: center; padding: 14px 6px; } #fijas img { width: 64px; height: 64px; margin: 0 auto 8px; border: 0; border-radius: 15px; } #fijas strong { font-size: 17px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Pruebas</h1>
+  <h1>La última de cada app</h1>
+  <ul id="fijas"><!-- direcciones que no cambian: cada publicar.mjs, en little-apps, pisa app/NOMBRE/ con la última y anota el número en app/NOMBRE.json -->
+    <li><a href="app/napodoro/"><img src="app/napodoro/arte/icono-192.png" alt=""><strong>Napodoro</strong><span data-app="napodoro">&nbsp;</span></a></li>
+    <li><a href="app/nahabit/"><img src="app/nahabit/arte/icono-192.png" alt=""><strong>Nahabit</strong><span data-app="nahabit">&nbsp;</span></a></li>
+    <li><a href="app/nomoni/"><img src="app/nomoni/arte/icono-192.png" alt=""><strong>Nomoni</strong><span data-app="nomoni">&nbsp;</span></a></li>
+  </ul>
+  <h2>Pruebas</h2>
   <ul id="lista"></ul>
   <noscript>Esta lista necesita JavaScript.</noscript>
 </main>
 <script src="pruebas.js?v=29"></script>
 <script>
+  for (const e of document.querySelectorAll('[data-app]')) fetch(`app/${e.dataset.app}.json`, { cache: 'no-cache' }).then(r => r.json()).then(d => { e.textContent = 'Versión ' + d.n; }).catch(() => {});
   for (const p of PRUEBAS) {
     const li = document.createElement('li'), a = document.createElement('a'), i = new Image(), d = document.createElement('div');
     const el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; };

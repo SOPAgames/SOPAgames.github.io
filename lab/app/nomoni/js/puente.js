@@ -32,7 +32,7 @@ const modo = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
 export const oscuro = () => !!modo?.matches; // el modo del teléfono, que puede cambiar solo por horario
 export const alCambiarModo = f => modo?.addEventListener('change', f);
 
-// Mandar
+// Compartir
 export const LINK = 'https://sopa.games/lab/nomoni/'; // LA ÚNICA dirección de lo que se manda. Si cambia, se rompen los links ya mandados
 export async function compartirLink(url, text) { // false si solo se pudo copiar
   if (navigator.share) try { await navigator.share(text ? { text, url } : { url }); return true; } catch (e) { if (e.name === 'AbortError') return null; }
