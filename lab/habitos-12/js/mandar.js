@@ -1,4 +1,4 @@
-// "Mandar": el avioncito. Va siempre abajo de la nube, en el mismo lugar y a la misma distancia, en toda la app: lo pidió Roque. Vive adentro del renglón de la nube, así la sigue adonde vaya (habitos.css, "Mandar").
+// "Compartir" (hasta la 11, "Mandar"): el avioncito. Va siempre abajo de la nube, en el mismo lugar y a la misma distancia, en toda la app: lo pidió Roque. Vive adentro del renglón de la nube, así la sigue adonde vaya (habitos.css, "Compartir").
 import * as P from './puente.js';
 import { el, t, nota } from './util.js';
 const AVION = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4 3.5 10.6l6.4 2.6M20.5 4l-6 16-4.6-6.8M20.5 4 9.9 13.2"/></svg>';
