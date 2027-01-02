@@ -21,7 +21,7 @@ export function alCumplir(id, hoy) { // espera un poco, para que se vea la marca
 }
 function abrir(id, opciones) { d.setAttribute('aria-label', nombre(id)); d.showModal(); A.quieto(); pasar($('toma'), id, { pie: 132, ...opciones }); }
 export function ver(id, regalo) { // regalo: la primera vez que se ve, en gratis. Cuando termina sale, abajo, la línea que lo dice
-  const r = $('intentoRegalo'); r.textContent = regalo && D.ajustes.frases ? t('intentoRegalo') : ''; r.className = ''; d.className = ''; $('toma').onclick = null; abrir(id, { callado: !D.ajustes.frases, boton: boton(() => linkDe(id)), pie: r.textContent ? 72 : 40, suelo: .76, alFinal: () => { r.className = 'esta'; } });
+  const r = $('intentoRegalo'); r.textContent = regalo && D.ajustes.frases ? t('intentoRegalo') : ''; r.className = ''; d.className = ''; $('toma').onclick = null; abrir(id, { callado: !D.ajustes.frases, boton: boton(() => linkDe(id)), pie: 40, suelo: .76, alFinal: () => { r.className = 'esta'; } });
 }
 export function asomar(id) { // el cuadro quieto, que igual respira. Tocar en cualquier lado abre el pago, y si paga, la escena sale ahí mismo
   const f = () => { d.close(); Pro.ofrecer(() => { if (pago()) ver(id); }, 'llevaIntentos'); }; d.className = 'asoma'; abrir(id, { callado: true, quieta: ESCENAS[id].FOTO, libre: $('intentoDice') });
