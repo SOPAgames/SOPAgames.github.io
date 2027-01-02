@@ -9,9 +9,9 @@ export const hoja = () => noche ? NOCHE : DIA; // para dibujos con papel
 export const suelta = () => ({ opaque: false, grafito: noche ? NOCHE.tiza : DIA.grafito }); // para lo que va solo, sobre el fondo de la app
 export const color = k => getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
 const barra = () => { document.querySelector('meta[name=theme-color]').content = document.body ? getComputedStyle(document.body).backgroundColor : ''; }; // la franja de arriba del iPhone sigue al fondo
-const TOPE = .064; // la letra sigue el tamaño elegido en el iPhone hasta donde entra la pantalla del reloj: unos 25 puntos en uno común, contra 17 de fábrica. Los tamaños de Accesibilidad llegan a 53, y ahí el reloj se salía
+// la letra sigue el tamaño elegido en el iPhone hasta donde entra la pantalla del reloj: unos 25 puntos en uno común, contra 17 de fábrica. Los tamaños de Accesibilidad llegan a 53, y ahí el reloj se salía
 export function letra() {
-  const e = document.documentElement, tope = Math.max(17, Math.min(innerWidth, 480) * TOPE); e.style.fontSize = P.letra ? P.letra + 'px' : ''; if (parseFloat(getComputedStyle(e).fontSize) > tope) e.style.fontSize = tope + 'px';
+  const e = document.documentElement, tope = Math.max(17, Math.min(innerWidth * .064, innerHeight * .033, 30)); e.style.fontSize = P.letra ? P.letra + 'px' : ''; if (parseFloat(getComputedStyle(e).fontSize) > tope) e.style.fontSize = tope + 'px';
 }
 let pasos = 0;
 export function momento(k) { // 'trabajo' o 'descanso' con el reloj corriendo; si no, nada. El color cambia de a poco (piel.css), y la franja lo va siguiendo
