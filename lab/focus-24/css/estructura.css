@@ -17,7 +17,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 #globo, .globo, #proNube { flex: none; position: relative; z-index: 1; text-align: center; text-wrap: balance; } .periodo bdi { display: inline-block; white-space: pre; } .nube span, .leyenda span { display: block; position: relative; } .nube .contorno { position: absolute; pointer-events: none; }
 .nube { margin: 0 0 -6px; padding: 16px 14px 40px; } .nube span { padding: 12px 22px; max-width: min(18.5rem, calc(100vw - 48px)); } .leyenda span { padding: 6px 0 4px; max-width: min(20rem, calc(100vw - 32px)); }
 .escena span { padding: 4px 16px; } .suenito { display: block; width: var(--sueno); height: calc(var(--sueno) * .66); } #piensa.alta { min-height: 118px; align-items: flex-end; }
-#mandar { position: absolute; right: 0; bottom: -38px; z-index: 2; } .avion { min-height: 44px; display: flex; align-items: center; gap: 5px; } #compartirPeriodo { margin: -14px auto 10px; } .avion svg { width: 21px; height: 21px; }
+#mandar { position: absolute; right: 0; bottom: -38px; z-index: 2; } .avion { min-height: 44px; display: flex; align-items: center; gap: 5px; } #compartirPeriodo { margin: -14px auto 10px; position: relative; } /* si no, el renglón del total le tapa 8 puntos al dedo */ .avion svg { width: 21px; height: 21px; }
 #hora { position: relative; } #editar { position: absolute; left: calc(100% - 8px); top: 50%; width: 44px; height: 44px; margin-top: -24px; display: grid; place-items: center; }
 .escenario { flex: 1 1 0; min-height: 0; max-height: 350px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .escenario canvas { display: block; flex: none; }
@@ -47,7 +47,7 @@ html:not([data-lista]) body > * { visibility: hidden; } /* hasta tener los texto
 #reparto li, #lista button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; text-align: left; }
 #reparto span, #lista span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #reparto, #lista { margin-bottom: 14px; } #reparto:empty, #lista:empty { display: none; }
-#registro > .enlace { display: block; margin: 0 auto; }
+#registro > .enlace { display: block; margin: 0 auto; } #registro > #exportar { margin-top: 4px; }
 
 #opciones { overflow-y: auto; } #opciones h1 { margin: 8px 0 14px; min-height: 44px; display: flex; align-items: center; } #opciones p { text-align: center; margin-bottom: 18px; }
 #bienvenida { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center; } #bienvenida > p:first-child { margin-top: auto; min-height: 134px; } #bienvenida .escenario { max-height: 270px; } #bienvenida .lema { margin: 26px 0 auto; } .nube.titulo span { padding: 14px 30px; }
